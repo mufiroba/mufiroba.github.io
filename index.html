@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mufi · Dancewear</title>
+<meta name="description" content="Roba de ball per a tu i per al teu equip. Menys soroll, més moviment.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mufi">
+<meta property="og:title" content="mufi · Dancewear">
+<meta property="og:description" content="Roba de ball per a tu i per al teu equip. Menys soroll, més moviment.">
+<meta property="og:url" content="https://mufiroba.github.io/">
+<meta property="og:image" content="https://mufiroba.github.io/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icona.png">
+<link rel="apple-touch-icon" href="img/icona.png">
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Web de mostra d'una marca premium de roba de ball. Té portada amb zoom en fer scroll, col·lecció que es desplaça de costat, carrusel d'equipacions i un personalitzador de logo i nom sobre fotos de les peces.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=DM+Sans:wght@300;400;500&display=swap">
+<style>
+:root { --bg:#08090A; --panel:#101214; --ink:#F2F0EC; --soft:#9C9B98; --line:rgba(242,240,236,.16); --glow:#7CF7C8; color-scheme:dark; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--ink); font:300 17px/1.6 'DM Sans', Arial, sans-serif; overflow-x:clip; }
+h1,h2,h3 { font-family:'Tenor Sans', Georgia, serif; font-weight:400; line-height:1.05; text-wrap:balance; }
+h1 { font-size:clamp(46px,8.4vw,128px); letter-spacing:-.01em; }
+h2 { font-size:clamp(34px,5.4vw,76px); }
+h3 { font-size:clamp(20px,2vw,28px); }
+img { display:block; max-width:100%; }
+a { color:inherit; text-decoration:none; }
+:focus-visible { outline:2px solid var(--glow); outline-offset:3px; }
+.eyebrow { font-size:12px; letter-spacing:.36em; text-transform:uppercase; color:var(--soft); }
+.pad { padding-left:clamp(20px,6vw,96px); padding-right:clamp(20px,6vw,96px); }
+
+header { position:fixed; inset:0 0 auto 0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px clamp(20px,6vw,96px); background:rgba(8,9,10,.55); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
+header svg { width:78px; height:auto; display:block; }
+.btn.registre { padding:11px 18px; font-size:12px; }
+.compte-link { margin-left:auto; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); white-space:nowrap; }
+.compte-link:hover { color:var(--glow); }
+header nav + .compte-link { margin-left:0; }
+nav { display:flex; gap:32px; font-size:13px; letter-spacing:.18em; text-transform:uppercase; }
+nav a:hover { color:var(--glow); }
+.progress { position:absolute; left:0; bottom:-1px; height:1px; width:100%; background:var(--glow); transform-origin:left; transform:scaleX(0); }
+
+.btn { display:inline-block; font:400 13px 'DM Sans', Arial, sans-serif; letter-spacing:.2em; text-transform:uppercase; padding:17px 30px; border:1px solid var(--ink); background:transparent; color:var(--ink); cursor:pointer; transition:background .25s,color .25s; }
+.btn:hover, .btn.solid { background:var(--ink); color:var(--bg); }
+.btn.solid:hover { background:var(--glow); border-color:var(--glow); }
+
+.hero { height:210vh; position:relative; }
+.pin { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
+.hero .pin { background:#0b0c0f; }
+.hero img { position:absolute; left:0; right:0; bottom:0; top:72px; width:100%; height:calc(100% - 72px); object-fit:cover; object-position:76% 0%; transform-origin:75% 10%; will-change:transform; }
+.hero .shade { position:absolute; inset:0; background:linear-gradient(90deg,rgba(8,9,10,.85),rgba(8,9,10,.2) 60%,transparent); }
+.hero .copy { position:absolute; left:clamp(20px,6vw,96px); right:20px; bottom:11vh; display:flex; flex-direction:column; gap:26px; align-items:flex-start; max-width:860px; will-change:transform,opacity; }
+.hero .row { display:flex; flex-wrap:wrap; gap:12px; }
+
+.ticker { overflow:hidden; border-block:1px solid var(--line); padding:18px 0; white-space:nowrap; }
+.ticker div { display:inline-block; font-family:'Tenor Sans', serif; font-size:clamp(20px,2.6vw,34px); letter-spacing:.14em; animation:run 32s linear infinite; }
+.ticker span { margin:0 28px; color:var(--soft); }
+@keyframes run { to { transform:translateX(-50%); } }
+
+.zoom { height:340vh; position:relative; }
+.zoom .pin { background:#2c2c2d; display:flex; align-items:center; justify-content:center; }
+.shot { position:relative; height:92%; aspect-ratio:2/3; flex:none; transform-origin:50% 38.1%; }
+.shot img { width:100%; height:100%; -webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent); mask-image:radial-gradient(closest-side,#000 82%,transparent); }
+.shot svg { position:absolute; left:47.25%; top:37.5%; width:5.5%; height:auto; }
+.step { position:absolute; left:clamp(20px,6vw,96px); bottom:9vh; max-width:min(420px,80vw); opacity:0; transition:opacity .35s, transform .35s; transform:translateY(16px); text-shadow:0 2px 18px #000; display:flex; flex-direction:column; gap:12px; }
+.step.on { opacity:1; transform:none; }
+
+.slide { position:relative; }
+.slide .pin { display:flex; flex-direction:column; justify-content:center; gap:4vh; padding-top:70px; }
+.track { display:flex; gap:24px; width:max-content; padding:0 clamp(20px,6vw,96px); will-change:transform; }
+.item { width:min(32vw,44vh); min-width:240px; display:flex; flex-direction:column; gap:14px; }
+.item .frame, .card .frame { overflow:hidden; background:var(--panel); }
+.item img { width:100%; height:60vh; object-fit:cover; transition:transform .7s; }
+.item:hover img, .card:hover img { transform:scale(1.07); }
+.meta { display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--line); padding-top:12px; }
+.meta p { color:var(--soft); font-size:14px; }
+
+.teams { padding-top:120px; padding-bottom:120px; display:flex; flex-direction:column; gap:48px; }
+.head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px; }
+.head p { max-width:44ch; color:var(--soft); }
+.big { overflow:hidden; aspect-ratio:3/2; }
+.big img { width:100%; height:100%; object-fit:cover; will-change:transform; }
+.carousel { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+.carousel::-webkit-scrollbar { display:none; }
+.card { flex:0 0 min(78%,520px); scroll-snap-align:start; display:flex; flex-direction:column; gap:14px; min-width:0; }
+.card img { width:100%; height:520px; object-fit:cover; transition:transform .7s; }
+.arrows { display:flex; gap:10px; }
+.arrows button { width:52px; height:52px; border:1px solid var(--line); background:transparent; color:var(--ink); font-size:20px; cursor:pointer; }
+.arrows button:hover { border-color:var(--ink); }
+
+.lab { background:var(--panel); padding-top:120px; padding-bottom:120px; }
+.lab .wrap { display:flex; flex-wrap:wrap; gap:56px; align-items:flex-start; margin-top:48px; }
+.canvas { flex:1 1 340px; max-width:560px; position:relative; container-type:inline-size; }
+.vistes { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.vistes figure, .canvas .video { margin:0; text-align:center; }
+.vistes canvas, .canvas .video canvas { display:block; width:100%; height:auto; background:#fff; }
+.canvas .video { margin-top:12px; }
+/* Visor 3D del laboratori (per defecte): es gira amb el dit o el ratolí. */
+.vista-tria { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
+.vista-tria button { font:inherit; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:7px 14px; border:1px solid var(--line, #2a2b2e); background:transparent; color:inherit; border-radius:999px; cursor:pointer; }
+.vista-tria button[aria-pressed="true"] { background:var(--ink, #f2f0ea); color:var(--bg, #0b0c0e); border-color:transparent; }
+.vista3d { position:relative; aspect-ratio:1; width:100%; background:#fff; overflow:hidden; touch-action:pan-y; }
+.vista3d .peca3d-canvas { display:block; width:100%; height:100%; cursor:grab; }
+.vista3d .peca3d-canvas:active { cursor:grabbing; }
+.vista3d .pista { position:absolute; left:0; right:0; bottom:10px; margin:0; text-align:center; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8a877f; pointer-events:none; }
+.vista3d .carregant { position:absolute; inset:0; display:grid; place-items:center; font-size:12px; letter-spacing:.1em; color:#8a877f; }
+.chip .mostra { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:8px; vertical-align:-1px; border:1px solid rgba(255,255,255,.35); }
+[hidden] { display:none !important; }
+.lab .nota { color:var(--soft); font-size:14px; margin:0; }
+.lab .row { display:flex; flex-wrap:wrap; gap:10px; }
+.vistes figcaption { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); margin-top:8px; }
+.canvas .desc { color:var(--soft); font-size:15px; margin-top:14px; }
+.panel { flex:1 1 300px; display:flex; flex-direction:column; gap:28px; }
+.group { display:flex; flex-direction:column; gap:10px; }
+.opts { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { font:inherit; font-size:14px; padding:10px 20px; background:transparent; color:var(--ink); border:1px solid var(--line); cursor:pointer; }
+.chip[aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+input[type=text], input[type=file] { font:inherit; color:var(--ink); background:transparent; border:0; border-bottom:1px solid var(--line); padding:10px 0; width:100%; }
+input[type=range] { width:100%; accent-color:var(--ink); }
+.tria-mida { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; font-size:14px; }
+.tria-mida > span { width:100%; color:var(--soft); font-size:13px; }
+.tria-mida label { display:flex; align-items:center; gap:7px; cursor:pointer; }
+.tria-mida input { width:16px; height:16px; accent-color:var(--ink); margin:0; }
+
+.how { padding-top:120px; padding-bottom:120px; }
+.how ol { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:48px; }
+.how li { background:var(--bg); padding:34px 28px; display:flex; flex-direction:column; gap:10px; transition:background .3s; }
+.how li:hover { background:var(--panel); }
+.how li p { color:var(--soft); font-size:15px; }
+
+.contact { background:var(--panel); padding-top:120px; padding-bottom:120px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:64px; scroll-margin-top:0; }
+.intro { display:flex; flex-direction:column; gap:20px; }
+.intro > p:not(.eyebrow) { max-width:38ch; color:var(--soft); }
+.intro dl { display:flex; flex-direction:column; gap:18px; margin-top:20px; }
+#formProva { margin-top:8px; }
+#formProva[hidden] { display:none; }
+#form, #formProva { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:26px 24px; align-content:start; }
+#form label, #formProva label { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--soft); }
+#form .wide, #formProva .wide { grid-column:1 / -1; }
+#form input, #formProva input, textarea { font:inherit; font-size:17px; color:var(--ink); background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:10px 0; width:100%; resize:vertical; }
+#form input:focus, #formProva input:focus, textarea:focus { border-bottom-color:var(--ink); }
+#msg { margin-top:14px; color:var(--soft); font-size:14px; }
+#form .consent, #formProva .consent { flex-direction:row; align-items:flex-start; gap:12px; line-height:1.5; }
+#form .consent input, #formProva .consent input { width:18px; height:18px; flex:none; margin-top:1px; accent-color:var(--ink); }
+#form .consent a, #formProva .consent a { color:var(--ink); text-decoration:underline; }
+#form .trampa, #formProva .trampa { position:absolute; left:-9999px; }
+
+.faq { padding-top:120px; padding-bottom:120px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:48px 64px; align-items:start; }
+.faq h2 { font-size:clamp(28px,3.4vw,46px); }
+.faq details { border-bottom:1px solid var(--line); }
+.faq details:first-child { border-top:1px solid var(--line); }
+.faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:22px 0; }
+.faq summary::-webkit-details-marker { display:none; }
+.faq summary::after { content:"+"; font-size:22px; color:var(--soft); }
+.faq details[open] summary::after { content:"−"; }
+.faq details p { color:var(--soft); font-size:15px; padding-bottom:22px; max-width:52ch; }
+
+footer { border-top:1px solid var(--line); padding-top:40px; padding-bottom:40px; }
+footer .row { display:flex; flex-wrap:wrap; gap:24px; justify-content:space-between; align-items:center; color:var(--soft); font-size:13px; }
+footer svg { width:78px; height:auto; color:var(--ink); }
+
+@media (max-width:760px) {
+  nav { display:none; }
+  header { padding:12px 18px; gap:12px; }
+  header svg { width:54px; }
+  .compte-link { font-size:10px; letter-spacing:.14em; }
+  .btn.registre { padding:7px 11px; font-size:10px; letter-spacing:.14em; }
+  .hero img { top:52px; height:calc(100% - 52px); }
+  .item { width:76vw; }
+  .item img { height:56vh; }
+  .card img { height:420px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  .ticker div { animation:none; }
+  .hero { height:auto; }
+  .hero .pin { position:relative; }
+  .zoom { height:100vh; }
+}
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+<header>
+<a href="#top" aria-label="Mufi, inici"><svg viewBox="0 0 345 113" fill="#F2F0EC" aria-label="Mufi"><path d="M0.00 72.61 L0.00 106.29 L13.74 106.29 L13.74 72.61Z"/><path d="M64.12 72.61 L64.12 106.29 L77.86 106.29 L77.86 72.61Z"/><path d="M127.98 72.61 L127.98 106.29 L141.72 106.29 L141.72 72.61Z"/><path d="M159.50 41.09 L159.50 72.48 L173.24 72.48 L173.24 41.09Z"/><path d="M229.28 41.09 L229.28 72.48 L243.02 72.48 L243.02 41.09Z"/><path d="M263.77 32.74 L263.77 106.29 L277.51 106.29 L277.51 32.74Z"/><path d="M296.50 13.74 L307.01 13.74 L307.01 0.00 L296.50 0.00Z"/><path d="M270.64 51.19 L303.78 51.19 L303.78 37.45 L270.64 37.45Z"/><path d="M329.51 41.09 L329.51 106.29 L343.25 106.29 L343.25 41.09Z"/><path d="M0.00 72.61 A38.93 38.93 0 0 1 77.86 72.61 L64.12 72.61 A25.19 25.19 0 0 0 13.74 72.61Z"/><path d="M64.12 72.61 A38.80 38.80 0 0 1 141.72 72.61 L127.98 72.61 A25.06 25.06 0 0 0 77.86 72.61Z"/><path d="M243.02 72.48 A41.76 41.76 0 0 1 159.50 72.48 L173.24 72.48 A28.02 28.02 0 0 0 229.28 72.48Z"/><path d="M263.77 32.74 A32.74 32.74 0 0 1 296.50 0.00 L296.50 13.74 A18.99 18.99 0 0 0 277.51 32.74Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M300.14 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M296.91 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M327.76 13.61 a8.62 8.62 0 1 0 17.24 0 a8.62 8.62 0 1 0 -17.24 0Z"/></svg></a>
+<nav><a href="#lab">Personalitza</a><a href="#colleccio">Col·lecció</a><a href="#equips">Equips</a><a href="#contacte">Contacte</a></nav>
+<a class="compte-link" href="compte.html" data-clic="El meu compte (capçalera)">El meu compte</a><a class="btn registre" href="registre.html" data-clic="Registra't (capçalera)">Registra't</a>
+<div class="progress" id="progress"></div>
+</header>
+
+<section class="hero" id="top">
+<div class="pin">
+<img id="heroImg" src="img/hero.jpg" alt="Ballarina amb dessuadora negra Mufi">
+<div class="shade"></div>
+<div class="copy" id="heroCopy">
+<p class="eyebrow">Dancewear · Col·lecció 01</p>
+<h1>Menys soroll.<br>Més moviment.</h1>
+<div class="row"><a class="btn solid" href="#colleccio">La col·lecció</a><a class="btn" href="#lab">Prova el teu logo</a></div>
+</div>
+</div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>mufi<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span>mufi<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span>mufi<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span>mufi<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span></div></div>
+
+<section class="lab pad" id="lab">
+<p class="eyebrow">Laboratori</p>
+<h2>Prova el teu logo</h2>
+<div class="wrap">
+<div class="canvas"><div class="vista-tria" id="vistaTria" hidden><button type="button" id="b3d" aria-pressed="true">3D</button><button type="button" id="bFotos" aria-pressed="false">Fotos</button><button type="button" id="bDavant">Davant</button><button type="button" id="bDarrere">Darrere</button></div>
+<div class="vista3d" id="vista3d" hidden><div class="carregant">Carregant la peça en 3D…</div><p class="pista">Arrossega per girar-la</p></div>
+<div class="vistes" id="vistesLab"><figure><canvas id="vDavant" width="600" height="600" role="img" aria-label="Davant de la peça"></canvas><figcaption>Davant</figcaption></figure><figure><canvas id="vDarrere" width="600" height="600" role="img" aria-label="Darrere de la peça"></canvas><figcaption>Darrere</figcaption></figure></div>
+<figure class="video" id="caixaVideo" hidden><canvas id="vVideo" width="720" height="720" role="img" aria-label="La peça en moviment amb el teu logo"></canvas><figcaption>En moviment</figcaption></figure>
+<p class="desc" id="desc"></p></div>
+<div class="panel">
+<div class="group"><p class="eyebrow">Peça</p><div class="opts" id="optsPeca"></div></div>
+<div class="group"><p class="eyebrow">Color</p><div class="opts" id="optsColor"></div></div>
+<div class="group"><p class="eyebrow">On va el logo (pots triar-ne més d'un)</p><div class="opts" id="optsPos"></div></div>
+<div class="group"><label class="eyebrow" for="file">El teu logo (no surt del teu aparell)</label><input id="file" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"></div>
+<div class="group"><label class="eyebrow" for="name">O escriu el nom del grup</label><input id="name" type="text" maxlength="14" placeholder="mufi"></div>
+<div class="group"><label class="eyebrow" for="size">Mida</label><input id="size" type="range" min="60" max="140" step="1" value="100"><div class="tria-mida" id="triaMida" hidden></div></div>
+<div class="group"><div class="row"><button type="button" class="btn solid" id="aplica">Aplica el logo</button></div><p class="nota" id="labMsg" role="status">Puja el logo o escriu el nom i prem «Aplica el logo».</p></div>
+<div class="group" id="demanaPressupost"><p class="nota">T'agrada com queda? Demana'ns un pressupost sense compromís amb aquesta peça i el teu logo. Et diem el preu i ho concretem amb tu.</p><div class="row"><button type="button" class="btn solid" id="obreProva" data-clic="Pressupost sense compromís (laboratori)">Demana pressupost sense compromís</button></div>
+<form id="formProva" hidden novalidate>
+<label>Nom<input type="text" name="nom" autocomplete="name" maxlength="120" required></label>
+<label>Correu<input type="email" name="correu" autocomplete="email" maxlength="200" required></label>
+<label>Telèfon<input type="tel" name="telefon" autocomplete="tel" maxlength="40" required></label>
+<label>Escola o grup (opcional)<input type="text" name="grup" autocomplete="organization" maxlength="120"></label>
+<label>Quantes peces, més o menys? (mínim 10)<input type="number" name="unitats" min="10" max="10000" inputmode="numeric" required></label>
+<label class="wide">Alguna cosa més? (opcional)<textarea name="notes" rows="2" maxlength="2000" placeholder="Per exemple: talles, colors o per quan ho necessiteu"></textarea></label>
+<div class="trampa" aria-hidden="true"><input type="text" name="lloc" tabindex="-1" autocomplete="off"></div>
+<label class="wide consent"><input type="checkbox" name="consentiment" required><span>He llegit i accepto la <a href="privacitat.html" target="_blank">política de privacitat</a>.</span></label>
+<div class="wide"><button type="submit" class="btn solid" id="enviaProva">Enviar la petició</button><p class="nota" id="msgProva" role="status"></p></div>
+<p class="nota wide">Ja ho tens clar, amb talles i tot? <a href="compte.html#comanda" style="text-decoration:underline" data-clic="Comanda completa (laboratori)">Fes la comanda completa</a>.</p>
+</form></div>
+</div>
+</div>
+</section>
+
+<section class="zoom" id="zoom">
+<div class="pin">
+<div class="shot" id="shot"><img src="img/base.jpg" alt="Dessuadora negra Mufi"><svg viewBox="0 0 345 113" fill="#F2F0EC" aria-label="Mufi"><path d="M0.00 72.61 L0.00 106.29 L13.74 106.29 L13.74 72.61Z"/><path d="M64.12 72.61 L64.12 106.29 L77.86 106.29 L77.86 72.61Z"/><path d="M127.98 72.61 L127.98 106.29 L141.72 106.29 L141.72 72.61Z"/><path d="M159.50 41.09 L159.50 72.48 L173.24 72.48 L173.24 41.09Z"/><path d="M229.28 41.09 L229.28 72.48 L243.02 72.48 L243.02 41.09Z"/><path d="M263.77 32.74 L263.77 106.29 L277.51 106.29 L277.51 32.74Z"/><path d="M296.50 13.74 L307.01 13.74 L307.01 0.00 L296.50 0.00Z"/><path d="M270.64 51.19 L303.78 51.19 L303.78 37.45 L270.64 37.45Z"/><path d="M329.51 41.09 L329.51 106.29 L343.25 106.29 L343.25 41.09Z"/><path d="M0.00 72.61 A38.93 38.93 0 0 1 77.86 72.61 L64.12 72.61 A25.19 25.19 0 0 0 13.74 72.61Z"/><path d="M64.12 72.61 A38.80 38.80 0 0 1 141.72 72.61 L127.98 72.61 A25.06 25.06 0 0 0 77.86 72.61Z"/><path d="M243.02 72.48 A41.76 41.76 0 0 1 159.50 72.48 L173.24 72.48 A28.02 28.02 0 0 0 229.28 72.48Z"/><path d="M263.77 32.74 A32.74 32.74 0 0 1 296.50 0.00 L296.50 13.74 A18.99 18.99 0 0 0 277.51 32.74Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M300.14 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M296.91 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M327.76 13.61 a8.62 8.62 0 1 0 17.24 0 a8.62 8.62 0 1 0 -17.24 0Z"/></svg></div>
+<div class="step on"><p class="eyebrow">La peça</p><h2>Cotó amb cos</h2><p>Tall ample i còmode per assajar durant hores.</p></div>
+<div class="step"><p class="eyebrow">El detall</p><h2>Un logo que no crida</h2><p>Petit, centrat, i prou.</p></div>
+<div class="step"><p class="eyebrow">L'acabat</p><h2>Brodat</h2><p>La marca es veu quan t'hi acostes.</p></div>
+</div>
+</section>
+
+<section class="slide" id="colleccio">
+<div class="pin">
+<div class="head pad"><div><p class="eyebrow">Col·lecció Mufi</p><h2>El més venut.</h2></div><p>Segueix baixant i la col·lecció passa de costat.</p></div>
+<div class="track" id="track">
+<article class="item"><div class="frame"><img src="img/dessuadora.jpg" alt="Dessuadora negra"></div><div class="meta"><h3>Dessuadora 01</h3><p>Negre</p></div></article>
+<article class="item"><div class="frame"><img src="img/samarreta.jpg" alt="Samarreta blanca"></div><div class="meta"><h3>Samarreta 01</h3><p>Blanc trencat</p></div></article>
+<article class="item"><div class="frame"><img src="img/xandall.jpg" alt="Xandall gris"></div><div class="meta"><h3>Xandall 01</h3><p>Gris pedra</p></div></article>
+<article class="item"><div class="frame"><img src="img/hero.jpg" alt="Conjunt negre posat" style="object-position:77% 30%"></div><div class="meta"><h3>Total black</h3><p>Conjunt</p></div></article>
+</div>
+</div>
+</section>
+
+<section class="teams pad" id="equips">
+<div class="head"><div><p class="eyebrow">Mufi per a escoles</p><h2>El vostre nom.<br>La nostra peça.</h2></div><p>El logo del grup és el protagonista. Mufi queda a l'etiqueta. A la imatge, l'equipació de MITU Studio.</p></div>
+<div class="big" id="big"><img id="bigImg" src="img/equip-mitu.jpg" alt="Tres ballarins amb dessuadores de MITU Studio"></div>
+<div class="head"><h3>Equipacions</h3><div class="arrows"><button type="button" id="prev" aria-label="Anterior">&larr;</button><button type="button" id="next" aria-label="Següent">&rarr;</button></div></div>
+<div class="carousel" id="car">
+<article class="card"><div class="frame"><img src="img/esquena-mitu.jpg" alt="Esquena amb logo MITU Studio" style="object-position:50% 25%"></div><div class="meta"><h3>Esquena</h3><p>Estampat gran</p></div></article>
+<article class="card"><div class="frame"><img src="img/equip-mitu.jpg" alt="Equip amb logo al davant"></div><div class="meta"><h3>Tot el grup</h3><p>Davant</p></div></article>
+<article class="card"><div class="frame"><img src="img/dessuadora.jpg" alt="Dessuadora Mufi"></div><div class="meta"><h3>La base</h3><p>Dessuadora 01</p></div></article>
+<article class="card"><div class="frame"><img src="img/samarreta.jpg" alt="Samarreta Mufi"></div><div class="meta"><h3>La base</h3><p>Samarreta 01</p></div></article>
+</div>
+</section>
+
+
+<section class="how pad">
+<p class="eyebrow">Equips</p>
+<h2>De la idea a l'assaig</h2>
+<ol><li><p class="eyebrow">01</p><h3>Parlem</h3><p>Ens expliqueu el grup i què necessiteu.</p></li><li><p class="eyebrow">02</p><h3>Disseny</h3><p>Us enviem la proposta i l'aproveu.</p></li><li><p class="eyebrow">03</p><h3>Talles</h3><p>Mostrari per provar i un full amb talles i noms.</p></li><li><p class="eyebrow">04</p><h3>Reserva</h3><p>Paga i senyal per confirmar la comanda.</p></li><li><p class="eyebrow">05</p><h3>Producció</h3><p>Estampat o brodat i revisió peça a peça.</p></li><li><p class="eyebrow">06</p><h3>Entrega</h3><p>Tot el grup alhora.</p></li></ol>
+</section>
+
+<section class="contact pad" id="contacte">
+<div class="intro">
+<p class="eyebrow">Contacte</p>
+<h2>Parlem del teu equip</h2>
+<p>Explica'ns quants sou i què teniu al cap. Et responem amb una proposta.</p>
+<dl>
+<div><dt class="eyebrow">Correu</dt><dd><a href="mailto:mufiroba@gmail.com">mufiroba@gmail.com</a></dd></div>
+<div><dt class="eyebrow">Instagram</dt><dd>@mufidancewear</dd></div>
+</dl>
+<p>Ja treballem junts? <a href="registre.html" style="text-decoration:underline">Dona't d'alta com a client</a> amb les dades de facturació.</p>
+<p>Ja sabeu què voleu? <a href="compte.html#comanda" style="text-decoration:underline" data-clic="Comanda sense compte (contacte)">Fes la comanda sense registrar-te</a>.</p>
+</div>
+<form id="form">
+<label>Nom<input type="text" name="nom" autocomplete="name" required></label>
+<label>Correu<input type="email" name="correu" autocomplete="email" required></label>
+<label>Telèfon (opcional)<input type="tel" name="telefon" autocomplete="tel"></label>
+<label>Escola o grup (opcional)<input type="text" name="grup" autocomplete="organization"></label>
+<label class="wide">Missatge<textarea name="missatge" rows="3" required></textarea></label>
+<div class="trampa" aria-hidden="true"><input type="text" name="web" tabindex="-1" autocomplete="off"></div>
+<label class="wide consent"><input type="checkbox" name="consentiment" required><span>He llegit i accepto la <a href="privacitat.html" target="_blank">política de privacitat</a>.</span></label>
+<div class="wide"><button type="submit" class="btn solid" id="ask">Enviar</button><p id="msg" role="status"></p></div>
+</form>
+</section>
+
+<section class="faq pad">
+<h2>Preguntes freqüents</h2>
+<div>
+<details name="faq"><summary>Hi ha una comanda mínima?</summary><p>Depèn de la peça i de la tècnica. T'ho indiquem al pressupost, abans que decideixis res.</p></details>
+<details name="faq"><summary>Podem posar el logo de la nostra escola?</summary><p>Sí. El vostre logo és el protagonista, brodat o estampat, i Mufi queda a l'etiqueta.</p></details>
+<details name="faq"><summary>Quant triga una comanda?</summary><p>Depèn de la quantitat i de la personalització. La data d'entrega es confirma abans de produir.</p></details>
+<details name="faq"><summary>Puc provar les talles abans?</summary><p>La idea és deixar-vos un mostrari de talles perquè tothom encerti la seva.</p></details>
+<details name="faq"><summary>Es pot posar el nom de cada ballarí?</summary><p>Sí, es pot personalitzar peça per peça. Ens passeu la llista de noms i talles.</p></details>
+</div>
+</section>
+
+<footer class="pad">
+<div class="row"><svg viewBox="0 0 345 113" fill="#F2F0EC" aria-label="Mufi"><path d="M0.00 72.61 L0.00 106.29 L13.74 106.29 L13.74 72.61Z"/><path d="M64.12 72.61 L64.12 106.29 L77.86 106.29 L77.86 72.61Z"/><path d="M127.98 72.61 L127.98 106.29 L141.72 106.29 L141.72 72.61Z"/><path d="M159.50 41.09 L159.50 72.48 L173.24 72.48 L173.24 41.09Z"/><path d="M229.28 41.09 L229.28 72.48 L243.02 72.48 L243.02 41.09Z"/><path d="M263.77 32.74 L263.77 106.29 L277.51 106.29 L277.51 32.74Z"/><path d="M296.50 13.74 L307.01 13.74 L307.01 0.00 L296.50 0.00Z"/><path d="M270.64 51.19 L303.78 51.19 L303.78 37.45 L270.64 37.45Z"/><path d="M329.51 41.09 L329.51 106.29 L343.25 106.29 L343.25 41.09Z"/><path d="M0.00 72.61 A38.93 38.93 0 0 1 77.86 72.61 L64.12 72.61 A25.19 25.19 0 0 0 13.74 72.61Z"/><path d="M64.12 72.61 A38.80 38.80 0 0 1 141.72 72.61 L127.98 72.61 A25.06 25.06 0 0 0 77.86 72.61Z"/><path d="M243.02 72.48 A41.76 41.76 0 0 1 159.50 72.48 L173.24 72.48 A28.02 28.02 0 0 0 229.28 72.48Z"/><path d="M263.77 32.74 A32.74 32.74 0 0 1 296.50 0.00 L296.50 13.74 A18.99 18.99 0 0 0 277.51 32.74Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M300.14 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M296.91 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M327.76 13.61 a8.62 8.62 0 1 0 17.24 0 a8.62 8.62 0 1 0 -17.24 0Z"/></svg><p>@mufidancewear · mufi.shop · <a href="privacitat.html">Privacitat</a></p><p>Web de mostra. Imatges generades amb IA, encara no són productes reals.</p></div>
+</footer>
+
+<script src="peces.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = v => Math.min(1, Math.max(0, v));
+const progressOf = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight)); };
+const slide = $("colleccio"), track = $("track"), steps = document.querySelectorAll(".step");
+
+function size() {
+  const extra = Math.max(0, track.scrollWidth - innerWidth);
+  slide.style.height = still ? "auto" : (innerHeight + extra) + "px";
+  if (still) { slide.querySelector(".pin").style.cssText = "position:relative;height:auto;padding:100px 0"; track.style.cssText = "width:auto;overflow-x:auto"; }
+  frame();
+}
+
+function frame() {
+  const total = document.documentElement.scrollHeight - innerHeight;
+  $("progress").style.transform = "scaleX(" + clamp(scrollY / Math.max(1, total)) + ")";
+  if (still) return;
+  const h = progressOf($("top"));
+  $("heroImg").style.transform = "scale(" + (1 + h * 1.5) + ")";
+  $("heroCopy").style.transform = "translateY(" + (-h * 120) + "px)";
+  $("heroCopy").style.opacity = clamp(1 - h * 1.8);
+
+  const z = progressOf($("zoom")), shot = $("shot"), k = clamp((z - .08) / .84);
+  const dx = 0, dy = shot.offsetHeight * (0.5 - 0.381) * k;
+  shot.style.transform = "translate(" + dx + "px," + dy + "px) scale(" + (1 + k * 5.6) + ")";
+  const active = z < .34 ? 0 : z < .7 ? 1 : 2;
+  steps.forEach((s, i) => s.classList.toggle("on", i === active));
+
+  track.style.transform = "translateX(" + (-progressOf(slide) * Math.max(0, track.scrollWidth - innerWidth)) + "px)";
+
+  const r = $("big").getBoundingClientRect();
+  const b = clamp((innerHeight - r.top) / (innerHeight + r.height));
+  $("bigImg").style.transform = "scale(" + (1.22 - b * 0.22) + ")";
+}
+let ticking = false;
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } }, { passive:true });
+addEventListener("resize", size);
+addEventListener("load", size);
+size();
+
+const car = $("car");
+const move = d => car.scrollBy({ left: d * (car.querySelector(".card").offsetWidth + 20), behavior: still ? "auto" : "smooth" });
+$("prev").onclick = () => move(-1);
+$("next").onclick = () => move(1);
+
+// Laboratori: fotos reals de cada peça (peces.js). Primer surt on anirà el logo; amb «Aplica» s'hi posa el logo i el vídeo.
+const P = window.MUFI_PECES;
+const lab = { peca: "dessuadora", color: "negre", pos: ["centre"], logo: null, aplicat: false, escala: {}, fixos: [] };
+// Mida de cada logo: el lliscador només canvia els llocs marcats a sota (de primeres, tots).
+const escalaDe = k => lab.escala[k] ?? 1;
+const marcats = () => lab.pos.filter(k => !lab.fixos.includes(k));
+let torn = 0, aturaVideo = null;
+function xip(text, actiu, fer, mostra) {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", actiu); b.onclick = fer;
+  if (mostra) { const m = document.createElement("span"); m.className = "mostra"; m.style.background = mostra; b.append(m); }
+  b.append(text);
+  return b;
+}
+const logoLab = () => lab.aplicat ? (lab.logo ? { img: lab.logo } : ($("name").value.trim() ? { text: $("name").value.trim() } : null)) : null;
+async function pintaVista(id, vista, n, logo, mida) {
+  const c = document.createElement("canvas"); c.width = c.height = 600;
+  await P.pinta(c, lab.peca, lab.color, vista, lab.pos, logo, mida);
+  if (n !== torn) return;
+  const v = $(id), x = v.getContext("2d");
+  x.clearRect(0, 0, 600, 600); x.drawImage(c, 0, 0);
+}
+// Visor 3D (peca3d-real.js, models a models3d/): de moment apagat, es veuen les fotos de davant i darrere.
+// Per tornar-lo a posar, AMB_3D = true (i el mateix a compte.html).
+const AMB_3D = false;
+let en3d = AMB_3D && !!window.WebGLRenderingContext, v3d = null, carrega3d = null;
+function pinta3d(logo, mida) {
+  $("vistaTria").hidden = !AMB_3D || !window.WebGLRenderingContext;
+  $("vista3d").hidden = !en3d; $("vistesLab").hidden = en3d;
+  $("bDavant").hidden = $("bDarrere").hidden = !en3d;
+  $("b3d").setAttribute("aria-pressed", String(en3d)); $("bFotos").setAttribute("aria-pressed", String(!en3d));
+  if (!en3d) return;
+  const opc = { model: lab.peca, color: lab.color, llista: lab.pos, logo, mida };
+  carrega3d ||= import("./peca3d-real.js").then(({ crea }) => crea($("vista3d"), opc)).then(v => { v3d = v; $("vista3d").querySelector(".carregant")?.remove(); return v; });
+  carrega3d.then(v => v.actualitza(opc)).catch(() => { en3d = false; carrega3d = null; $("vistaTria").hidden = true; pintaLab(); });
+}
+$("b3d").onclick = () => { en3d = true; pintaLab(); };
+$("bFotos").onclick = () => { en3d = false; pintaLab(); };
+$("bDavant").onclick = () => v3d && v3d.gira("davant");
+$("bDarrere").onclick = () => v3d && v3d.gira("darrere");
+$("vista3d").addEventListener("pointerdown", () => $("vista3d").querySelector(".pista")?.remove(), { once: true });
+function pintaLab() {
+  const p = P.PECES[lab.peca];
+  lab.color = P.colorDe(lab.peca, lab.color);
+  $("optsPeca").replaceChildren(...Object.entries(P.PECES).map(([k, x]) => xip(x.nom, k === lab.peca, () => { lab.peca = k; lab.pos = [Object.keys(P.PECES[k].posicions)[0]]; lab.escala = {}; lab.fixos = []; pintaLab(); })));
+  $("optsColor").replaceChildren(...P.colorsDe(lab.peca).map(c => xip(c.nom, c.clau === lab.color, () => { lab.color = c.clau; pintaLab(); }, c.hex)));
+  $("optsPos").replaceChildren(...Object.entries(p.posicions).map(([k, x]) => xip(x.nom, lab.pos.includes(k), () => { lab.pos = lab.pos.includes(k) ? lab.pos.filter(y => y !== k) : [...lab.pos, k]; lab.fixos = lab.fixos.filter(y => y !== k); pintaLab(); })));
+  const tria = $("triaMida");
+  tria.hidden = lab.pos.length < 2;
+  tria.replaceChildren(...(lab.pos.length < 2 ? [] : [Object.assign(document.createElement("span"), { textContent: "La mida canvia el logo de:" }),
+    ...lab.pos.map(k => {
+      const l = document.createElement("label"), c = document.createElement("input");
+      c.type = "checkbox"; c.checked = !lab.fixos.includes(k);
+      c.onchange = () => { lab.fixos = c.checked ? lab.fixos.filter(y => y !== k) : [...lab.fixos, k]; const m = marcats(); if (m.length) $("size").value = Math.round(escalaDe(m[0]) * 100); };
+      l.append(c, p.posicions[k].nom);
+      return l;
+    })]));
+  const logo = logoLab(), mida = Object.fromEntries(lab.pos.map(k => [k, escalaDe(k)])), n = ++torn;
+  pintaVista("vDavant", "davant", n, logo, mida);
+  pintaVista("vDarrere", "darrere", n, logo, mida);
+  $("desc").textContent = p.descripcio;
+  if (aturaVideo) { aturaVideo(); aturaVideo = null; }
+  pinta3d(logo, mida);
+  $("caixaVideo").hidden = !logo || en3d;
+  if (logo && !en3d) P.anima($("vVideo"), lab.peca, lab.color, lab.pos, logo, mida).then(a => { if (n === torn) aturaVideo = a; else a(); });
+}
+const desaplica = () => { lab.aplicat = false; $("labMsg").textContent = "Prem «Aplica el logo» per veure’l a la peça."; pintaLab(); };
+$("file").onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { lab.logo = reader.result; desaplica(); };
+  reader.readAsDataURL(file);
+};
+$("name").oninput = () => { if (!lab.logo && lab.aplicat) desaplica(); };
+$("size").oninput = () => { for (const k of (lab.pos.length < 2 ? lab.pos : marcats())) lab.escala[k] = $("size").value / 100; pintaLab(); };
+$("aplica").onclick = () => {
+  if (!lab.logo && !$("name").value.trim()) { $("labMsg").textContent = "Primer puja el logo o escriu el nom del grup."; return; }
+  if (!lab.pos.length) { $("labMsg").textContent = "Tria almenys un lloc per al logo."; return; }
+  lab.aplicat = true;
+  $("labMsg").textContent = "Fet! Ara pots canviar de peça, color o lloc i el logo s’hi queda.";
+  pintaLab();
+};
+pintaLab();
+// El formulari entra directament al CRM de Mufi.
+const CRM = location.hostname === "localhost" ? "http://localhost:8788" : "https://mufi-crm.netlify.app";
+// Pressupost sense compromís des del laboratori: arriba al CRM com a «Pressupost de prova» amb la peça, el color, els llocs i el logo.
+$("obreProva").onclick = () => { $("formProva").hidden = false; $("formProva").nom.focus(); };
+const midaNom = f => (f < 0.85 ? "petit" : f > 1.15 ? "gran" : "mitja");
+async function miniaturaDe(url) {
+  const img = new Image(); img.src = url; await img.decode();
+  const c = document.createElement("canvas"), r = Math.min(1, 240 / Math.max(img.naturalWidth || 240, img.naturalHeight || 240));
+  c.width = Math.max(1, Math.round((img.naturalWidth || 240) * r)); c.height = Math.max(1, Math.round((img.naturalHeight || 240) * r));
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/png");
+}
+$("formProva").onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, msg = $("msgProva");
+  const nom = f.nom.value.trim(), correu = f.correu.value.trim(), telefon = f.telefon.value.trim(), unitats = Math.round(Number(f.unitats.value));
+  if (!nom || !correu || !telefon) { msg.textContent = "Posa el nom, el correu i el telèfon."; return; }
+  if (!(unitats > 0)) { msg.textContent = "Posa quantes peces necessitaríeu, més o menys."; return; }
+  if (unitats < 10) { msg.textContent = "Les peces amb logo es fan a partir de 10 peces."; return; }
+  if (!f.consentiment.checked) { msg.textContent = "Cal acceptar la política de privacitat."; return; }
+  const text = $("name").value.trim();
+  if (!lab.logo && !text) { msg.textContent = "Puja el logo o escriu el nom del grup a dalt."; return; }
+  if (!lab.pos.length) { msg.textContent = "Tria almenys un lloc per al logo."; return; }
+  $("enviaProva").disabled = true; msg.textContent = "Enviant…";
+  try {
+    const logos = [];
+    if (lab.logo) {
+      const [cap, dades] = lab.logo.split(","), tipus = (cap.match(/^data:([^;]+)/) || [])[1];
+      const fitxer = $("file").files[0];
+      logos.push({ clau: -1, tipus, dades, miniatura: await miniaturaDe(lab.logo), nom: (fitxer && fitxer.name) || "Logo" });
+    }
+    const peca = { model: lab.peca, color: lab.color, posicions: lab.pos, mides: Object.fromEntries(lab.pos.map(k => [k, midaNom(escalaDe(k))])), talles: { "Per decidir": unitats }, logo_id: lab.logo ? -1 : null };
+    const r = await fetch(CRM + "/api/publica/comanda", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      tipus: "prova", client: { nom, grup: f.grup.value.trim(), correu, telefon }, consentiment: true, lloc: f.lloc.value, logos,
+      text_logo: lab.logo ? "" : text, peces: [peca], notes: f.notes.value.trim() }) });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error);
+    f.reset(); f.hidden = true;
+    $("obreProva").textContent = "Petició enviada ✓";
+    $("obreProva").disabled = true;
+    msg.textContent = "";
+    $("demanaPressupost").querySelector(".nota").textContent = "Rebut! Et preparem el pressupost i et diem alguna cosa aviat per correu o per telèfon.";
+  } catch (err) {
+    msg.textContent = (err.name === "Error" && err.message) || "No s'ha pogut enviar. Escriu-nos a mufiroba@gmail.com.";
+  }
+  $("enviaProva").disabled = false;
+};
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, data = Object.fromEntries(new FormData(f));
+  data.consentiment = f.consentiment.checked;
+  $("ask").disabled = true;
+  $("msg").textContent = "Enviant…";
+  try {
+    const r = await fetch(CRM + "/api/publica/contacte", { method:"POST", headers:{ "content-type":"application/json" }, body:JSON.stringify(data) });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error);
+    f.reset();
+    $("msg").textContent = "Rebut. Et responem aviat.";
+  } catch (err) {
+    $("msg").textContent = (err.name === "Error" && err.message) || "No s'ha pogut enviar. Escriu-nos a mufiroba@gmail.com.";
+  }
+  $("ask").disabled = false;
+};
+document.querySelectorAll(".faq details").forEach(d => d.addEventListener("toggle", size));
+// Compta visites i clics al CRM de mufi. Sense galetes ni cap dada de la persona.
+(() => {
+  const p = new URLSearchParams(location.search);
+  let referent = "";
+  try { referent = document.referrer ? new URL(document.referrer).hostname : ""; } catch {}
+  const envia = d => navigator.sendBeacon && navigator.sendBeacon(CRM + "/api/publica/visita", JSON.stringify({ pagina: location.pathname, ...d }));
+  envia({ entrada: referent !== location.hostname, referent, font: p.get("utm_source") || "", mitja: p.get("utm_medium") || "", mobil: matchMedia("(max-width: 760px)").matches });
+  addEventListener("click", e => {
+    const el = e.target.closest("[data-clic], a, button, summary");
+    if (!el) return;
+    const nom = (el.dataset.clic || el.textContent || el.getAttribute("aria-label") || el.getAttribute("href") || "").replace(/\s+/g, " ").trim();
+    if (nom) envia({ clic: nom.slice(0, 80) });
+  }, true);
+})();
+</script>
+</body>
+</html>

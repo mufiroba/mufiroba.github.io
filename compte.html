@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El meu compte · mufi</title>
+<meta name="description" content="Segueix les teves comandes de mufi.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/icona.png">
+<link rel="apple-touch-icon" href="img/icona.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=DM+Sans:wght@300;400;500&display=swap">
+<style>
+:root { --bg:#08090A; --panel:#101214; --ink:#F2F0EC; --soft:#9C9B98; --line:rgba(242,240,236,.16); --glow:#7CF7C8; --error:#ff8f8f; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:300 17px/1.6 'DM Sans', Arial, sans-serif; }
+a { color:inherit; }
+h1, h2 { font-family:'Tenor Sans', Georgia, serif; font-weight:400; line-height:1.05; }
+h1 { font-size:clamp(38px,6vw,72px); margin:18px 0 14px; }
+.eyebrow { font-size:12px; letter-spacing:.36em; text-transform:uppercase; color:var(--soft); margin:0; }
+header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px clamp(20px,6vw,96px); border-bottom:1px solid var(--line); }
+header svg { width:78px; height:auto; display:block; }
+header a { font-size:13px; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; color:var(--soft); }
+header a:hover { color:var(--glow); }
+main { max-width:860px; margin:0 auto; padding:56px clamp(20px,5vw,40px) 96px; }
+.intro { color:var(--soft); max-width:52ch; margin:0 0 48px; }
+form { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:26px 24px; }
+fieldset { display:contents; }
+legend { grid-column:1 / -1; font-family:'Tenor Sans', Georgia, serif; font-size:26px; padding:28px 0 0; border-top:1px solid var(--line); width:100%; margin-top:12px; }
+legend:first-of-type { border-top:0; margin-top:0; padding-top:0; }
+.nota { grid-column:1 / -1; margin:-12px 0 0; font-size:14px; color:var(--soft); }
+label { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--soft); }
+label b { font-weight:400; color:var(--ink); }
+.wide { grid-column:1 / -1; }
+input, textarea, select { font:inherit; font-size:17px; color:var(--ink); background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:10px 0; width:100%; resize:vertical; }
+select option { background:var(--panel); }
+input:focus, textarea:focus, select:focus { outline:none; border-bottom-color:var(--ink); }
+input:user-invalid { border-bottom-color:var(--error); }
+.btn { display:inline-block; font:400 13px 'DM Sans', Arial, sans-serif; letter-spacing:.2em; text-transform:uppercase; padding:17px 30px; border:1px solid var(--ink); background:var(--ink); color:var(--bg); cursor:pointer; transition:background .25s, border-color .25s, color .25s; }
+.btn:hover { background:var(--glow); border-color:var(--glow); }
+.btn:disabled { opacity:.5; cursor:wait; }
+.cap .btn { padding:11px 18px; font-size:12px; }
+.btn.buit { background:transparent; color:var(--ink); }
+@media (max-width:760px) { header { padding:12px 18px; } header svg { width:54px; } header a { font-size:10px; letter-spacing:.14em; } header .btn { padding:7px 11px; font-size:10px; letter-spacing:.14em; } }
+.btn.buit:hover { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+#msg { margin:14px 0 0; color:var(--soft); font-size:15px; }
+#msg.error { color:var(--error); }
+.entrar { max-width:880px; }
+.entrar form { grid-template-columns:1fr; max-width:420px; }
+.opcions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:20px; margin-top:44px; }
+.opcio { border:1px solid var(--line); padding:26px 26px 28px; display:flex; flex-direction:column; gap:14px; }
+.opcio h2 { font-size:24px; margin:0; }
+.opcio p, .opcio li { color:var(--soft); font-size:15px; margin:0; }
+.opcio ul { margin:0; padding-left:18px; display:grid; gap:6px; }
+.opcio .btn { margin-top:auto; align-self:flex-start; text-decoration:none; }
+.entrar .peu { color:var(--soft); font-size:15px; margin-top:36px; }
+.entrar .peu a { color:var(--ink); }
+[hidden] { display:none !important; }
+.cap { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+.cap h1 { margin-bottom:4px; }
+.qui { color:var(--soft); margin:0; }
+.buida { color:var(--soft); border:1px solid var(--line); padding:28px; margin-top:40px; }
+.comanda { border:1px solid var(--line); background:var(--panel); padding:clamp(20px,4vw,34px); margin-top:28px; }
+.comanda h2 { font-size:clamp(24px,3vw,32px); margin:0 0 6px; }
+.comanda .data { color:var(--soft); font-size:14px; margin:0; }
+.passos { list-style:none; display:grid; grid-template-columns:repeat(5,1fr); gap:6px; padding:0; margin:28px 0 8px; }
+.passos li { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); border-top:2px solid var(--line); padding-top:10px; }
+.passos li.fet { color:var(--ink); border-top-color:var(--ink); }
+.passos li.ara { color:var(--glow); border-top-color:var(--glow); }
+.cancel { color:var(--error); margin-top:20px; }
+.dades { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:18px; margin:26px 0 0; }
+.dades div { border-left:1px solid var(--line); padding-left:14px; }
+.dades span { display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); }
+.dades strong { font-weight:400; font-size:20px; }
+.dades .avis strong { color:var(--glow); }
+table { width:100%; border-collapse:collapse; margin-top:26px; font-size:15px; }
+th { text-align:left; font-weight:400; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); padding:0 8px 8px 0; border-bottom:1px solid var(--line); }
+td { padding:10px 8px 10px 0; border-bottom:1px solid var(--line); }
+td.n, th.n { text-align:right; padding-right:0; }
+tfoot td { border-bottom:0; font-weight:500; }
+.pagaments { margin-top:30px; border-top:1px solid var(--line); padding-top:22px; }
+.pagaments h3 { font-family:'Tenor Sans', Georgia, serif; font-weight:400; font-size:22px; margin:0 0 4px; }
+.nota-pag { color:var(--soft); font-size:14px; margin:0 0 16px; }
+.pag { border-left:2px solid var(--line); padding:4px 0 4px 16px; margin-top:16px; }
+.pag.pendent { border-left-color:var(--glow); }
+.pag.pagat { border-left-color:var(--ink); }
+.pag-cap { display:flex; justify-content:space-between; gap:12px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); }
+.pag-cap strong { font-weight:400; font-size:18px; letter-spacing:0; color:var(--ink); text-transform:none; }
+.pag p { margin:6px 0 0; font-size:15px; }
+.pag.pendent p { color:var(--glow); }
+.enllac { background:none; border:0; padding:0; margin-top:8px; font:inherit; font-size:14px; color:var(--ink); text-decoration:underline; cursor:pointer; }
+tr.sub td { color:var(--soft); border-bottom:0; padding-top:4px; padding-bottom:4px; }
+tr.fila-logo td { color:var(--soft); font-size:.92em; }
+tr.fila-logo td:first-child { padding-left:18px; }
+.nota-logo { margin:10px 0 0; font-size:14px; color:var(--soft); }
+.nota-logo.avis-minim { color:#e8a13a; font-weight:600; }
+.unitats.llisa { margin-bottom:18px; }
+.capa-factura { position:fixed; inset:0; z-index:50; background:rgba(8,9,10,.92); display:flex; flex-direction:column; align-items:flex-end; gap:10px; padding:12px; }
+.capa-factura iframe { flex:1; width:100%; border:0; background:#eceae6; }
+.capa-factura .tancar { padding:11px 18px; font-size:12px; }
+.fiscals { margin-top:56px; color:var(--soft); font-size:15px; }
+.fiscals h2 { font-size:24px; color:var(--ink); }
+.fiscals p { margin:4px 0; }
+.fiscals a { color:var(--ink); }
+@media (max-width:560px) { .passos { grid-template-columns:repeat(5,1fr); } .passos li { font-size:9px; letter-spacing:.06em; } }
+.camp-clau { position:relative; display:block; }
+.camp-clau input { padding-right:76px; }
+.veure-clau { position:absolute; right:0; top:50%; transform:translateY(-50%); font:inherit; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); background:transparent; border:0; padding:8px 0 8px 12px; cursor:pointer; }
+.veure-clau:hover, .veure-clau:focus-visible { color:var(--ink); }
+.peca-boto { display:flex; align-items:center; gap:12px; font:inherit; color:inherit; background:none; border:0; padding:0; text-align:left; cursor:pointer; }
+.peca-boto span { text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line); }
+.peca-boto:hover span { text-decoration-color:var(--ink); }
+.peca-mini { width:48px; flex:none; border:1px solid var(--line); background:#fff; overflow:hidden; }
+.peca-mini canvas, .peca-gran canvas, .peca-video { display:block; width:100%; height:auto; background:#fff; }
+.fitxa-video { max-width:440px; margin:0 auto; }
+.fitxa-botons { margin-top:14px; }
+.fitxa-peca { width:min(720px, calc(100vw - 24px)); max-height:calc(100vh - 24px); padding:24px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+.fitxa-peca::backdrop { background:rgba(8,9,10,.85); }
+.fitxa-cap { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px; }
+.fitxa-cap .tancar { font:inherit; font-size:11px; letter-spacing:.18em; text-transform:uppercase; padding:10px 16px; color:var(--ink); background:transparent; border:1px solid var(--line); cursor:pointer; }
+.fitxa-cap h3 { margin:0; font-weight:400; font-size:22px; }
+.fitxa-vistes { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.fitxa-vistes figure { margin:0; text-align:center; }
+.fitxa-vistes figcaption { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); margin-top:6px; }
+.fitxa-peca dl { display:grid; grid-template-columns:auto 1fr; gap:6px 18px; margin:18px 0 8px; }
+.fitxa-peca dt { color:var(--soft); } .fitxa-peca dd { margin:0; }
+.fitxa-desc { color:var(--soft); font-size:15px; }
+/* Nova comanda */
+.cap-botons { display:flex; gap:10px; flex-wrap:wrap; }
+.tornar { background:none; border:0; padding:0; font:inherit; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); cursor:pointer; }
+.tornar:hover { color:var(--ink); }
+.sec { font-size:26px; margin:40px 0 18px; }
+.cataleg { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr)); gap:16px; }
+.carta { border:1px solid var(--line); background:var(--panel); display:flex; flex-direction:column; }
+.carta .foto { background:#fff; }
+.carta .foto canvas { display:block; width:100%; height:auto; }
+.carta div.txt { padding:14px 14px 16px; display:flex; flex-direction:column; gap:10px; flex:1; }
+.carta h3 { margin:0; font-family:'Tenor Sans', Georgia, serif; font-weight:400; font-size:20px; }
+.carta p { margin:0; font-size:13px; color:var(--soft); flex:1; }
+.carta .btn { padding:12px 14px; font-size:11px; letter-spacing:.16em; }
+.triada { border:1px solid var(--line); background:var(--panel); padding:clamp(18px,3.5vw,30px); margin-top:22px; }
+.triada-cap { display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+.triada-cap h3 { margin:0; font-family:'Tenor Sans', Georgia, serif; font-weight:400; font-size:26px; }
+.triada-cap button { background:none; border:0; font:inherit; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); cursor:pointer; }
+.triada-cap button:hover { color:var(--error); }
+.triada-cos { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:26px; margin-top:18px; }
+.vistes { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-self:start; }
+.vistes figure { margin:0; text-align:center; }
+.vistes canvas { display:block; width:100%; height:auto; background:#fff; }
+.zona-vista { display:flex; flex-direction:column; gap:8px; align-self:start; min-width:0; }
+.zona-vista .segment { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+.zona-vista .segment button { font:inherit; font-size:12px; letter-spacing:.08em; text-transform:uppercase; padding:6px 12px; border:1px solid var(--line, #d9d6cf); background:transparent; color:inherit; border-radius:999px; cursor:pointer; }
+.zona-vista .segment button[aria-pressed="true"] { background:var(--ink, #141517); color:var(--bg, #fff); border-color:transparent; }
+.vista3d { position:relative; aspect-ratio:1; width:100%; background:#fff; overflow:hidden; }
+.vista3d .peca3d-canvas { display:block; width:100%; height:100%; cursor:grab; }
+.vista3d .peca3d-canvas:active { cursor:grabbing; }
+.vista3d .pista { position:absolute; left:0; right:0; bottom:8px; text-align:center; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#8a877f; pointer-events:none; }
+.vista3d .carregant { position:absolute; inset:0; display:grid; place-items:center; font-size:12px; color:#8a877f; }
+.vistes figcaption { font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); margin-top:4px; }
+.opcio { margin:0 0 22px; }
+.opcio > span { display:block; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); margin-bottom:10px; }
+.mostres { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.mostra { width:32px; height:32px; border-radius:50%; border:1px solid var(--line); cursor:pointer; padding:0; outline-offset:3px; }
+.mostra[aria-pressed="true"] { outline:2px solid var(--ink); }
+.nom-color { font-size:15px; margin-left:4px; }
+.xips { display:flex; flex-wrap:wrap; gap:8px; }
+.xips label { flex-direction:row; align-items:center; gap:8px; border:1px solid var(--line); padding:8px 12px; font-size:14px; color:var(--ink); cursor:pointer; }
+.xips label:has(input:checked) { border-color:var(--ink); background:rgba(242,240,236,.08); }
+.xips input { width:auto; margin:0; accent-color:var(--glow); }
+.mides-logo { display:grid; gap:8px; margin-top:16px; }
+.mides-logo > span { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); }
+.mida-fila { display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; }
+.mida-fila > span { min-width:130px; font-size:14px; }
+.segment { display:flex; }
+.segment button { border:1px solid var(--line); background:none; color:var(--ink); padding:7px 12px; font:inherit; font-size:13px; cursor:pointer; }
+.segment button + button { border-left:0; }
+.segment button[aria-pressed="true"] { border-color:var(--ink); background:var(--ink); color:var(--bg, #141517); }
+.lloc-marca { border:1px solid var(--line); padding:12px 14px; display:grid; gap:10px; }
+.lloc-marca h4 { margin:0; font-size:15px; font-weight:400; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.lloc-marca h4 strong { font-weight:400; color:var(--glow, var(--ink)); }
+.lloc-marca .segment { flex-wrap:wrap; }
+.lloc-marca .segment button small { display:block; font-size:11px; color:inherit; opacity:.75; }
+.lloc-marca .explica { margin:0; font-size:13px; color:var(--soft); }
+.trams-peca span { display:inline-block; margin-right:12px; }
+.talles { display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:10px; }
+.talles label { align-items:center; font-size:13px; color:var(--ink); border:1px solid var(--line); padding:8px 6px 4px; }
+.talles input { text-align:center; font-size:18px; padding:4px 0; border-bottom:0; }
+.unitats { font-size:15px; color:var(--soft); margin:6px 0 0; }
+.unitats strong { color:var(--ink); font-weight:400; }
+.peu-comanda { margin-top:30px; display:grid; gap:22px; }
+.peu-comanda .botons { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+.total-comanda { font-size:18px; }
+#msgNova { margin:0; color:var(--soft); font-size:15px; }
+#msgNova.error { color:var(--error); }
+#msgCupo { margin:-6px 0 0; font-size:14px; color:var(--soft); }
+#msgCupo:empty { display:none; }
+#msgCupo.error { color:var(--error); }
+#msgCupo.ok { color:var(--glow); }
+tr.fila-descompte td { font-weight:600; }
+/* Logo de la comanda */
+.bloc-logo { border:1px solid var(--line); background:var(--panel); padding:clamp(18px,3.5vw,30px); margin-top:26px; }
+.bloc-logo h2 { margin:0 0 6px; font-size:24px; }
+.bloc-logo > p { margin:0 0 16px; color:var(--soft); font-size:15px; }
+.galeria-logos { display:flex; flex-wrap:wrap; gap:12px; align-items:stretch; }
+.logo-tria { width:104px; display:flex; flex-direction:column; gap:6px; align-items:center; padding:8px; border:1px solid var(--line); background:transparent; color:var(--ink); font:inherit; font-size:12px; cursor:pointer; }
+.logo-tria img { width:86px; height:86px; object-fit:contain; background:#fff; }
+.logo-tria .cap { width:86px; height:86px; display:grid; place-items:center; color:#777; background:#fff; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+.logo-tria span { max-width:86px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.logo-tria[aria-pressed="true"] { border-color:var(--ink); outline:2px solid var(--ink); outline-offset:-2px; }
+.logo-puja { width:104px; display:grid; place-items:center; text-align:center; border:1px dashed var(--soft); padding:8px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); cursor:pointer; min-height:126px; }
+.logo-puja:hover { border-color:var(--ink); }
+.logo-caixa { position:relative; display:flex; }
+.logo-treu { position:absolute; top:-9px; right:-9px; width:24px; height:24px; border-radius:50%; border:1px solid var(--line); background:#111; color:var(--ink); font-size:16px; line-height:1; cursor:pointer; display:grid; place-items:center; padding:0; }
+.logo-treu:hover, .logo-treu:focus-visible { background:#b3261e; border-color:#b3261e; color:#fff; }
+.logo-puja input { display:none; }
+.mode-logo { display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+#msgLogo { margin:10px 0 0; color:var(--soft); font-size:14px; min-height:1em; }
+#msgLogo.error { color:var(--error); }
+.galeria-logos.petita .logo-tria { width:80px; } .galeria-logos.petita .logo-tria img, .galeria-logos.petita .logo-tria .cap { width:62px; height:62px; }
+.galeria-logos.petita .logo-tria span { max-width:62px; }
+.sense-compte { border-top:1px solid var(--line); margin-top:36px; padding-top:28px; }
+.sense-compte h2 { font-size:24px; margin:0 0 6px; }
+.sense-compte p { color:var(--soft); font-size:15px; margin:0 0 18px; }
+.dades-convidat { border:1px solid var(--line); padding:22px 24px; margin:28px 0 8px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:22px 24px; }
+.dades-convidat h2 { grid-column:1 / -1; font-size:24px; margin:0; }
+.dades-convidat .nota { margin:-14px 0 0; }
+.consent { grid-column:1 / -1; flex-direction:row; align-items:flex-start; gap:12px; line-height:1.5; }
+.consent input { width:18px; height:18px; flex:none; margin-top:2px; accent-color:var(--ink); }
+.consent a, .feta a { color:var(--ink); }
+.trampa { position:absolute; left:-9999px; }
+.feta { border:1px solid var(--glow); padding:24px 28px; margin-top:28px; }
+.feta h2 { margin:0 0 8px; font-size:28px; }
+.feta p { margin:0; color:var(--soft); }
+.feta p + p { margin-top:10px; }
+.entrar .feta { margin:0 0 44px; }
+@media (max-width:640px) { .triada-cos { grid-template-columns:1fr; } }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
+</head>
+<body>
+<header>
+<a href="./" aria-label="mufi, inici"><svg viewBox="0 0 345 113" fill="#F2F0EC" aria-label="Mufi"><path d="M0.00 72.61 L0.00 106.29 L13.74 106.29 L13.74 72.61Z"/><path d="M64.12 72.61 L64.12 106.29 L77.86 106.29 L77.86 72.61Z"/><path d="M127.98 72.61 L127.98 106.29 L141.72 106.29 L141.72 72.61Z"/><path d="M159.50 41.09 L159.50 72.48 L173.24 72.48 L173.24 41.09Z"/><path d="M229.28 41.09 L229.28 72.48 L243.02 72.48 L243.02 41.09Z"/><path d="M263.77 32.74 L263.77 106.29 L277.51 106.29 L277.51 32.74Z"/><path d="M296.50 13.74 L307.01 13.74 L307.01 0.00 L296.50 0.00Z"/><path d="M270.64 51.19 L303.78 51.19 L303.78 37.45 L270.64 37.45Z"/><path d="M329.51 41.09 L329.51 106.29 L343.25 106.29 L343.25 41.09Z"/><path d="M0.00 72.61 A38.93 38.93 0 0 1 77.86 72.61 L64.12 72.61 A25.19 25.19 0 0 0 13.74 72.61Z"/><path d="M64.12 72.61 A38.80 38.80 0 0 1 141.72 72.61 L127.98 72.61 A25.06 25.06 0 0 0 77.86 72.61Z"/><path d="M243.02 72.48 A41.76 41.76 0 0 1 159.50 72.48 L173.24 72.48 A28.02 28.02 0 0 0 229.28 72.48Z"/><path d="M263.77 32.74 A32.74 32.74 0 0 1 296.50 0.00 L296.50 13.74 A18.99 18.99 0 0 0 277.51 32.74Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M300.14 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M296.91 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M327.76 13.61 a8.62 8.62 0 1 0 17.24 0 a8.62 8.62 0 1 0 -17.24 0Z"/></svg></a>
+<a href="./">← Tornar a la web</a>
+</header>
+<main>
+<section class="entrar" id="entrar" hidden>
+<p class="eyebrow">El meu compte</p>
+<h1>Entra</h1>
+<p class="intro">Segueix les teves comandes: en quin punt són, quan arribaran i què queda per pagar.</p>
+<form id="form" novalidate>
+<label>Correu<input type="email" name="correu" autocomplete="username" maxlength="200" required></label>
+<label>Contrasenya<input type="password" name="contrasenya" autocomplete="current-password" maxlength="200" required></label>
+<div><button type="submit" class="btn" id="boto">Entrar</button><p id="msg" role="status"></p></div>
+</form>
+<p class="peu">Si has oblidat la contrasenya, escriu-nos a <a href="mailto:mufiroba@gmail.com">mufiroba@gmail.com</a>.</p>
+<div class="opcions">
+<div class="opcio">
+<h2>Crea el teu compte</h2>
+<p>Encara no en tens? Amb el compte tens:</p>
+<ul><li>El teu perfil amb les dades de facturació.</li><li>Totes les comandes en un lloc, amb l'estat, l'entrega i el que queda per pagar.</li><li>El teu logo guardat per a les properes comandes.</li><li>Els pressupostos i les factures sempre a mà.</li></ul>
+<a class="btn" href="registre.html" data-clic="Registra't (El meu compte)">Crea el teu compte</a>
+</div>
+<div class="opcio">
+<h2>Sense compte</h2>
+<p>Demana el pressupost sense registrar-te. Només et demanarem el nom, el correu i el telèfon, i el pressupost te l'enviarem per correu. El logo el guardem només per a aquesta comanda.</p>
+<button type="button" class="btn buit" id="novaConvidat">Demana pressupost</button>
+</div>
+</div>
+</section>
+
+<section id="compte" hidden>
+<div class="cap">
+<div><p class="eyebrow">El meu compte</p><h1 id="hola"></h1><p class="qui" id="qui"></p></div>
+<div class="cap-botons"><button type="button" class="btn" id="nova">Crear nova comanda</button><button type="button" class="btn buit" id="sortir">Sortir</button></div>
+</div>
+<div id="avisFeta"></div>
+<div id="comandes"></div>
+<div class="fiscals" id="fiscals"></div>
+</section>
+
+<section id="seccioNova" hidden>
+<button type="button" class="tornar" id="tornar">← Les meves comandes</button>
+<p class="eyebrow" style="margin-top:28px">Nova comanda</p>
+<h1>Què necessiteu?</h1>
+<p class="intro">Tria les peces, el color, on va el vostre logo i quantes en voleu de cada talla. Quan l'enviïs, la revisarem i et farem el pressupost. Ara no pagues res.</p>
+<div class="bloc-logo" id="blocLogo">
+<h2>El vostre logo</h2>
+<p>Afegeix el logo que voleu a la roba (PNG, JPG, WEBP o SVG, fins a 5 MB). Si el teniu en alta qualitat, millor.</p>
+<div class="galeria-logos" id="galeriaLogos"></div>
+<div class="mode-logo xips" role="radiogroup" aria-label="Com es posa el logo">
+<label><input type="radio" name="modeLogo" value="tots" checked> El mateix logo a totes les peces</label>
+<label><input type="radio" name="modeLogo" value="peca"> Un logo diferent a cada peça</label>
+</div>
+<p id="msgLogo" role="status"></p>
+</div>
+<div id="triades"></div>
+<div id="blocCataleg">
+<h2 class="sec" id="titolCataleg">Tria una peça</h2>
+<div class="cataleg" id="cataleg"></div>
+</div>
+<div class="peu-comanda" id="peuComanda" hidden>
+<div class="botons"><button type="button" class="btn buit" id="mes">Afegir més roba</button></div>
+<div class="dades-convidat" id="dadesConvidat" hidden>
+<h2>Les teves dades</h2>
+<p class="nota">Per enviar-te el pressupost. No cal crear cap compte.</p>
+<label>Nom i cognoms<input type="text" id="cNom" autocomplete="name" maxlength="120" required></label>
+<label>Escola, grup o equip (opcional)<input type="text" id="cGrup" autocomplete="organization" maxlength="120"></label>
+<label>Correu<input type="email" id="cCorreu" autocomplete="email" maxlength="200" required></label>
+<label>Telèfon<input type="tel" id="cTelefon" autocomplete="tel" maxlength="40" required></label>
+<div class="trampa" aria-hidden="true"><input type="text" id="cLloc" tabindex="-1" autocomplete="off"></div>
+<label class="consent"><input type="checkbox" id="cConsent"><span>He llegit i accepto la <a href="privacitat.html" target="_blank">política de privacitat</a>.</span></label>
+</div>
+<label>Alguna cosa més? Per quan ho necessiteu, noms o números a l'esquena, dubtes…<textarea id="notes" rows="3" maxlength="2000"></textarea></label>
+<label>Codi de descompte (si en teniu)<input type="text" id="cupo" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+<p id="msgCupo" role="status"></p>
+<p class="total-comanda" id="totalComanda"></p>
+<div class="botons"><button type="button" class="btn" id="envia">Realitzar comanda</button><p id="msgNova" role="status"></p></div>
+</div>
+</section>
+</main>
+
+<script src="peces.js"></script>
+<script>
+// Botó per veure o amagar la contrasenya a cada camp de contrasenya.
+document.querySelectorAll('input[type="password"]').forEach(inp => {
+  const caixa = document.createElement("span"); caixa.className = "camp-clau";
+  inp.replaceWith(caixa); caixa.append(inp);
+  const b = Object.assign(document.createElement("button"), { type: "button", className: "veure-clau", textContent: "Mostra" });
+  b.setAttribute("aria-label", "Mostrar la contrasenya"); b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => {
+    const veure = inp.type === "password";
+    inp.type = veure ? "text" : "password";
+    b.textContent = veure ? "Amaga" : "Mostra";
+    b.setAttribute("aria-label", veure ? "Amagar la contrasenya" : "Mostrar la contrasenya");
+    b.setAttribute("aria-pressed", String(veure));
+    inp.focus();
+  });
+  caixa.append(b);
+  inp.form && inp.form.addEventListener("submit", () => { inp.type = "password"; b.textContent = "Mostra"; b.setAttribute("aria-pressed", "false"); });
+});
+const CRM = location.hostname === "localhost" ? "http://localhost:8788" : "https://mufi-crm.netlify.app";
+const PASSOS = [["sollicitud", "Sol·licitud"], ["pressupost", "Pressupost"], ["confirmada", "Confirmada"], ["produccio", "En producció"], ["entregada", "Entregada"]];
+const ORDRE = { sollicitud: 0, pressupost: 1, confirmada: 2, produccio: 3, entregada: 4, cobrada: 4 };
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...fills) => { const e = Object.assign(document.createElement(tag), props); e.append(...fills.flat().filter(f => f !== null && f !== undefined && f !== false)); return e; };
+const euros = c => (c / 100).toLocaleString("ca-ES", { style: "currency", currency: "EUR" });
+const data = d => d ? new Date(d.slice(0, 10) + "T12:00:00").toLocaleDateString("ca-ES", { day: "numeric", month: "long", year: "numeric" }) : "";
+const dies = d => Math.round((new Date(d.slice(0, 10) + "T12:00:00") - new Date(new Date().toDateString() + " 12:00")) / 864e5);
+let token = localStorage.getItem("mufi-compte") || "";
+
+async function crida(accio, cos) {
+  const r = await fetch(CRM + "/api/publica/portal/" + accio, {
+    method: cos ? "POST" : "GET",
+    headers: { "content-type": "application/json", ...(token ? { authorization: "Bearer " + token } : {}) },
+    body: cos ? JSON.stringify(cos) : undefined,
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(d.error || "No s'ha pogut connectar. Torna-ho a provar."); e.estat = r.status; throw e; }
+  return d;
+}
+
+function mostraEntrar() { $("compte").hidden = true; $("seccioNova").hidden = true; $("entrar").hidden = false; }
+
+let BANC = {};
+const ibanBonic = i => String(i || "").replace(/(.{4})/g, "$1 ").trim();
+// La factura s'obre a sobre de la pàgina; el seu botó permet imprimir-la o desar-la en PDF.
+async function obreFactura(ruta) {
+  try {
+    const { html } = await crida(ruta);
+    const marc = el("iframe", { title: "Factura", srcdoc: html });
+    const capa = el("div", { className: "capa-factura", role: "dialog", ariaModal: "true", ariaLabel: "Factura" },
+      el("button", { type: "button", className: "btn tancar", onclick: () => { capa.remove(); document.body.style.overflow = ""; } }, "Tancar"), marc);
+    document.body.append(capa);
+    document.body.style.overflow = "hidden";
+  } catch (e) { alert(e.message); }
+}
+// Reserva i pagament final: què toca pagar, quan i si ja està pagat.
+function pagament(nom, d, sense, doc, ruta) {
+  const f = d.document;
+  let estat, classe = "";
+  if (!f) estat = sense;
+  else if (f.pagada) { estat = "Pagat el " + data(f.pagada) + " per transferència"; classe = "pagat"; }
+  else { estat = `Pendent. Fes una transferència de ${euros(d.import_cents)} a l'IBAN ${ibanBonic(BANC.iban)}${BANC.titular ? " (" + BANC.titular + ")" : ""} amb el concepte ${f.codi}.`; classe = "pendent"; }
+  return el("div", { className: "pag " + classe },
+    el("div", { className: "pag-cap" }, el("span", {}, nom), el("strong", {}, euros(d.import_cents))),
+    el("p", {}, estat),
+    f && el("button", { type: "button", className: "enllac", onclick: () => obreFactura(ruta + "/" + f.id) }, `Veure ${doc} ${f.codi}`));
+}
+
+function comanda(c) {
+  const p = c.pagaments;
+  const pas = ORDRE[c.estat] ?? 0;
+  const xifres = [];
+  if (c.lliurament && c.estat !== "cancellada") {
+    const n = dies(c.lliurament);
+    const lliurada = c.estat === "entregada" || c.estat === "cobrada";
+    xifres.push(el("div", { className: !lliurada && n >= 0 && n <= 7 ? "avis" : "" }, el("span", {}, lliurada ? "Entregada" : "Entrega prevista"), el("strong", {}, data(c.lliurament)),
+      !lliurada && el("span", {}, n > 1 ? `Falten ${n} dies` : n === 1 ? "Demà" : n === 0 ? "Avui" : "Ens hi posem en contacte")));
+  } else if (c.estat !== "cancellada") {
+    xifres.push(el("div", {}, el("span", {}, "Entrega prevista"), el("strong", {}, "Per concretar")));
+  }
+  const pagat = (p.reserva.document && p.reserva.document.pagada ? p.reserva.import_cents : 0) + (p.final.document && p.final.document.pagada ? p.final.import_cents : 0);
+  if (p.imports.total) {
+    xifres.push(el("div", {}, el("span", {}, "Total (IVA inclòs)"), el("strong", {}, euros(p.imports.total))));
+    xifres.push(el("div", { className: pagat >= p.imports.total ? "" : "avis" }, el("span", {}, "Pagat"), el("strong", {}, pagat >= p.imports.total ? "Tot" : euros(pagat))));
+  }
+  const suma = c.linies.reduce((s, l) => s + l.quantitat * l.preu_cents, 0);
+  const senseUnitats = c.linies.filter(l => !l.descompte).reduce((s, l) => s + l.quantitat, 0);
+  const peu = p.preus_amb_iva
+    ? [el("tr", {}, el("td", { colSpan: 4 }, "Total (IVA inclòs)"), el("td", { className: "n" }, euros(p.imports.total)))]
+    : [el("tr", { className: "sub" }, el("td", { colSpan: 4 }, "Subtotal"), el("td", { className: "n" }, euros(suma))),
+       el("tr", { className: "sub" }, el("td", { colSpan: 4 }, `IVA ${p.iva_pct} %`), el("td", { className: "n" }, euros(p.imports.iva))),
+       el("tr", {}, el("td", { colSpan: 4 }, "Total"), el("td", { className: "n" }, euros(p.imports.total)))];
+  return el("article", { className: "comanda" },
+    el("h2", {}, c.titol),
+    el("p", { className: "data" }, "Comanda feta el " + data(c.creat)),
+    c.estat === "cancellada" ? el("p", { className: "cancel" }, "Aquesta comanda està cancel·lada.")
+      : el("ol", { className: "passos", ariaLabel: "Estat de la comanda" }, PASSOS.map(([k, t], i) => el("li", { className: i < pas || c.estat === "cobrada" ? "fet" : i === pas ? "ara" : "" }, t))),
+    xifres.length && el("div", { className: "dades" }, xifres),
+    c.estat !== "cancellada" && p.imports.total > 0 && el("div", { className: "pagaments" },
+      el("h3", {}, "Pagaments"),
+      el("p", { className: "nota-pag" }, `Es paga tot per transferència: el ${p.reserva_pct} % per reservar, que és el que posa la comanda en producció, i la resta quan la rebis.`),
+      pagament(`Reserva del ${p.reserva_pct} %`, p.reserva, "Quan preparem la comanda et farem el pressupost amb la reserva i el veuràs aquí.", "el pressupost", "pressupost"),
+      pagament("Pagament final", p.final, "Es paga quan rebis la comanda; aleshores tindràs la factura aquí.", "la factura", "factura")),
+    c.linies.length && el("table", {},
+      // Una fila per talla, amb el preu de cada unitat i l'import: si una talla val més, es veu.
+      el("thead", {}, el("tr", {}, el("th", {}, "Peça"), el("th", {}, "Talla"), el("th", { className: "n" }, "Unitats"), el("th", { className: "n" }, "Preu unitat"), el("th", { className: "n" }, "Import"))),
+      // Els logos van en una fila a sota de la peça: el preu de tots els logos de cada peça.
+      el("tbody", {}, c.linies.flatMap(l => {
+        // Cupó de descompte: una fila amb l'import en negatiu (si encara no hi ha preus, només el %).
+        if (l.descompte) return [el("tr", { className: "fila-descompte" }, el("td", { colSpan: 4 }, l.peca), el("td", { className: "n" }, l.preu_cents ? euros(l.preu_cents) : "—"))];
+        const llocs = l.posicions ? MUFI_PECES.nomPosicions(l.model, l.posicions) : [];
+        // Amb la tècnica i la mida de cada logo: «centre del pit (brodat petit), esquena (estampat gran)».
+        const textLlocs = MUFI_PECES.nomPosicions(l.model, l.posicions, l.mides, l.tecniques).map(x => x.toLowerCase()).join(", ");
+        const logos = llocs.length && l.logos_cents > 0 ? Math.min(l.logos_cents, l.preu_cents) : 0;
+        const peca = l.preu_cents - logos;
+        const files = [el("tr", {}, el("td", {}, cellaPeca(l)), el("td", {}, l.talla || "—"), el("td", { className: "n" }, String(l.quantitat)),
+          el("td", { className: "n" }, l.preu_cents ? euros(peca) : "—"), el("td", { className: "n" }, l.preu_cents ? euros(peca * l.quantitat) : "—"))];
+        if (logos) files.push(el("tr", { className: "fila-logo" }, el("td", {}, `+ ${llocs.length > 1 ? `${llocs.length} logos` : "Logo"}: ${textLlocs}`), el("td", {}, l.talla || "—"),
+          el("td", { className: "n" }, String(l.quantitat)), el("td", { className: "n" }, euros(logos)), el("td", { className: "n" }, euros(logos * l.quantitat))));
+        return files;
+      })),
+      el("tfoot", {}, suma ? peu : el("tr", {}, el("td", { colSpan: 2 }, "Ho revisem i et fem el pressupost"), el("td", { className: "n" }, String(senseUnitats)), el("td", { className: "n" }, "—"), el("td", { className: "n" }, "—")))));
+}
+
+// Peça mufi: miniatura i fitxa amb el davant, el darrere i on va el logo.
+let LOGO = null;
+let LOGOS = [];
+// Els logos esborrats que ja són en comandes velles arriben amb amagat = 1: només serveixen per ensenyar aquelles comandes.
+const VISIBLES = () => LOGOS.filter(f => !f.amagat);
+const logoAmbId = id => { const f = LOGOS.find(x => x.id === id); return f ? { img: f.miniatura } : null; };
+const logoLinia = l => (l.logo_id ? logoAmbId(l.logo_id) : null) || LOGO;
+function svgPeca(l, vista, classe) {
+  return el("div", { className: classe }, MUFI_PECES.vista(l.model, l.color, vista, MUFI_PECES.posicions(l.model, l.posicions), logoLinia(l), { px: classe === "peca-mini" ? 160 : 600, mida: l.mides }));
+}
+function cellaPeca(l) {
+  const P = window.MUFI_PECES;
+  if (!P || !l.model || !P.PECES[l.model]) return l.peca;
+  return el("button", { type: "button", className: "peca-boto", onclick: () => fitxaPeca(l) }, svgPeca(l, "davant", "peca-mini"), el("span", {}, l.peca));
+}
+function fitxaPeca(l) {
+  const P = MUFI_PECES, p = P.PECES[l.model];
+  const pos = P.nomPosicions(l.model, l.posicions, l.mides, l.tecniques);
+  const vistes = el("div", { className: "fitxa-vistes" }, ["davant", "darrere"].map(v => el("figure", {}, svgPeca(l, v, "peca-gran"), el("figcaption", {}, v === "davant" ? "Davant" : "Darrere"))));
+  const video = el("canvas", { className: "peca-video", width: 720, height: 720, ariaLabel: p.nom + " en moviment" });
+  const caixa = el("div", { className: "fitxa-video", hidden: true }, video);
+  let atura = null;
+  const boto = el("button", { type: "button", className: "btn buit", onclick: async () => {
+    const veure = caixa.hidden;
+    caixa.hidden = !veure; vistes.hidden = veure;
+    boto.textContent = veure ? "Veure davant i darrere" : "Veure-la en moviment";
+    if (atura) { atura(); atura = null; }
+    if (veure) atura = await P.anima(video, l.model, l.color, P.posicions(l.model, l.posicions), logoLinia(l), l.mides || 1);
+  } }, "Veure-la en moviment");
+  const d = el("dialog", { className: "fitxa-peca", ariaLabel: p.nom },
+    el("div", { className: "fitxa-cap" }, el("h3", {}, p.nom), el("button", { type: "button", className: "tancar", onclick: () => d.close() }, "Tancar")),
+    vistes, caixa, el("div", { className: "fitxa-botons" }, boto),
+    el("dl", {}, el("dt", {}, "Color"), el("dd", {}, P.nomColor(l.model, l.color)), l.talla ? [el("dt", {}, "Talla"), el("dd", {}, l.talla)] : null,
+      el("dt", {}, "Unitats"), el("dd", {}, String(l.quantitat)), el("dt", {}, "Logo"), el("dd", {}, pos.length ? pos.join(", ") : "Sense logo")),
+    el("p", { className: "fitxa-desc" }, p.descripcio),
+    logoLinia(l) ? null : el("p", { className: "fitxa-desc" }, "El requadre marca on anirà el vostre logo. Quan ens l’envieu, hi sortirà."));
+  d.addEventListener("close", () => { if (atura) atura(); d.remove(); });
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  document.body.append(d);
+  d.showModal();
+}
+
+async function mostraCompte() {
+  const { client: k, comandes, banc, logos, preu_logo, marcatge, peces } = await crida("compte");
+  BANC = banc || {};
+  PREU_LOGO = preu_logo || {};
+  if (marcatge) MARCATGE = marcatge;
+  if (peces) PREU_PECES = peces;
+  LOGOS = logos || [];
+  LOGO = k.logo ? { img: k.logo } : null;
+  $("hola").textContent = "Hola, " + (k.nom || "").split(" ")[0];
+  $("qui").textContent = [k.grup, k.rao_social].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(" · ");
+  $("comandes").replaceChildren(...(comandes.length ? comandes.map(comanda)
+    : [el("p", { className: "buida" }, "Encara no tens cap comanda. Quan ens en demanis una, la podràs seguir aquí.")]));
+  $("fiscals").replaceChildren(el("h2", {}, "Dades de facturació"),
+    ...[k.rao_social, k.nif && "NIF " + k.nif, k.adreca, [k.cp, k.poblacio].filter(Boolean).join(" "), [k.provincia, k.pais].filter(Boolean).join(", ")].filter(Boolean).map(t => el("p", {}, t)),
+    el("p", {}, "Per canviar-les, escriu-nos a ", el("a", { href: "mailto:mufiroba@gmail.com" }, "mufiroba@gmail.com"), "."));
+  $("entrar").hidden = true; $("seccioNova").hidden = true; $("compte").hidden = false;
+}
+
+// --- Nova comanda: catàleg, una secció per peça triada i enviar-la ---
+// Talles d'adult que té el proveïdor de cada peça (han de coincidir amb CATALEG_WEB del CRM).
+const TALLES = {
+  samarreta: ["S", "M", "L", "XL", "XXL", "3XL"], oversize: ["XS", "S", "M", "L", "XL", "XXL", "3XL"], crop: ["S", "M", "L", "XL", "XXL"],
+  dessuadora: ["XS", "S", "M", "L", "XL", "XXL", "3XL"], pantalo: ["S", "M", "L", "XL", "XXL", "3XL", "4XL"], gorra: ["Única"],
+};
+const TALLES_ROBA = ["S", "M", "L", "XL", "XXL"];
+let triades = [];
+// Comanda sense compte: els logos es queden al navegador (amb id negatiu) i s'envien amb la comanda.
+let convidat = false, properLogo = -1;
+// Logo: un per a totes les peces (logoTots) o un per peça (t.logo_id).
+let modeLogo = "tots", logoTots = null;
+let PREU_LOGO = {};
+// Preu de venda de cada tècnica i mida de logo (del CRM): { tecniques: { brodat: { petit: { minim, trams: [[1, 210], [100, 160]] } } } }.
+let MARCATGE = { tecniques: {} };
+// Preu de cada peça llisa per trams: { samarreta: { trams: [[1, 600], [5, 550], [100, 525]], gran: 150 } }.
+let PREU_PECES = {};
+// Trams com el proveïdor: el valor del tram de n.
+const tramDe = (trams, n) => { let v = trams && trams.length ? trams[0][1] : null; for (const [d, x] of trams || []) if (n >= d) v = x; return v; };
+// Preu per peça d'un logo quan n peces el porten: el proveïdor cobra un mínim per treball.
+const preuMarca = (r, n) => Math.ceil(Math.max(r.minim || 0, Math.max(1, n) * tramDe(r.trams, Math.max(1, n))) / Math.max(1, n));
+const nomTram = (trams, i) => (i < trams.length - 1 ? (trams[i + 1][0] - 1 === trams[i][0] ? `${trams[i][0]} u.` : `${trams[i][0]}–${trams[i + 1][0] - 1} u.`) : `${trams[i][0]} u. o més`);
+// Mida per defecte d'un lloc: la mitjana si hi cap; si no, la petita.
+const midaPer = (t, k) => t.mides[k] || (MUFI_PECES.midesDe(k).includes("mitja") ? "mitja" : "petit");
+const tecnicaPer = (t, k) => t.tecniques[k] || "estampat";
+// Preu per peça del logo d'un lloc: amb 50 peces o més, el preu de volum.
+// Cada logo es fa a partir d'un mínim de peces amb el mateix logo (el proveïdor cobra un mínim per feina).
+const minimLloc = (t, k) => ((MARCATGE.tecniques[tecnicaPer(t, k)] || {})[midaPer(t, k)] || {}).peces || 0;
+const minimPeca = t => (logoDe(t) != null ? Math.max(0, ...t.posicions.map(k => minimLloc(t, k))) : 0);
+// El preu del logo es calcula com a mínim amb la comanda mínima: per sota no es pot demanar.
+function preuLloc(t, k, n) {
+  const r = (MARCATGE.tecniques[tecnicaPer(t, k)] || {})[midaPer(t, k)];
+  if (r) return preuMarca(r, Math.max(n, r.peces || 0));
+  return PREU_LOGO[t.model] || 0;
+}
+const unitatsDe = t => Object.values(t.talles).reduce((s, x) => s + x, 0);
+// El que s'envia: tècnica i mida de cada lloc, explícites.
+const pecaEnviar = t => ({ model: t.model, color: t.color, posicions: t.posicions, mides: Object.fromEntries(t.posicions.map(k => [k, midaPer(t, k)])),
+  tecniques: Object.fromEntries(t.posicions.map(k => [k, tecnicaPer(t, k)])), talles: t.talles, logo_id: logoDe(t) ?? null });
+const logoDe = t => modeLogo === "tots" ? logoTots : t.logo_id;
+const logoVista = t => logoAmbId(logoDe(t));
+const repintaTot = () => { pintaCataleg(); triades.forEach(t => t.repinta && t.repinta()); };
+function botoLogo(id, triat, onclick) {
+  const f = LOGOS.find(x => x.id === id);
+  const b = el("button", { type: "button", className: "logo-tria", ariaPressed: String(triat), onclick },
+    f ? el("img", { src: f.miniatura, alt: "" }) : el("div", { className: "cap" }, "Sense logo"), el("span", {}, f ? f.nom : "Sense logo"));
+  b.dataset.id = f ? f.id : "";
+  return b;
+}
+async function esborraLogo(f) {
+  if (!confirm(`Vols esborrar el logo «${f.nom}»?`)) return;
+  const msg = $("msgLogo");
+  try {
+    if (convidat) LOGOS = LOGOS.filter(x => x !== f); else await crida("esborralogo", { id: f.id });
+    f.amagat = 1;
+    if (logoTots === f.id) logoTots = VISIBLES().length ? VISIBLES()[0].id : null;
+    triades.forEach(t => { if (t.logo_id === f.id) t.logo_id = null; });
+    if (LOGO && LOGO.img === f.miniatura) LOGO = VISIBLES().length ? { img: VISIBLES()[0].miniatura } : null;
+    msg.className = ""; msg.textContent = `Logo «${f.nom}» esborrat.`;
+    pintaLogos(); triades.forEach(t => t.pintaLogo && t.pintaLogo()); repintaTot();
+  } catch (e) {
+    msg.className = "error"; msg.textContent = e.message;
+    if (e.estat === 401) { token = ""; localStorage.removeItem("mufi-compte"); mostraEntrar(); }
+  }
+}
+function pintaLogos() {
+  const puja = el("label", { className: "logo-puja" }, "+ Afegir logo",
+    el("input", { type: "file", accept: "image/png,image/jpeg,image/webp,image/svg+xml,.svg", onchange: e => { const f = e.target.files[0]; e.target.value = ""; if (f) pujaLogo(f); } }));
+  const opcions = modeLogo === "tots" ? [null, ...VISIBLES().map(f => f.id)].map(id => botoLogo(id, id === logoTots, () => { logoTots = id; pintaLogos(); repintaTot(); })) : VISIBLES().map(f => {
+    const fig = botoLogo(f.id, false, null); fig.disabled = true; fig.style.cursor = "default"; return fig; });
+  // Cada logo pujat porta una creueta per esborrar-lo.
+  const ambCreu = opcions.map(b => {
+    const id = Number(b.dataset.id);
+    if (!id) return b;
+    const f = LOGOS.find(x => x.id === id);
+    return el("div", { className: "logo-caixa" }, b, el("button", { type: "button", className: "logo-treu", title: "Esborrar aquest logo", ariaLabel: `Esborrar el logo ${f.nom}`, onclick: () => esborraLogo(f) }, "×"));
+  });
+  $("galeriaLogos").replaceChildren(...ambCreu, puja);
+}
+function llegeix(fitxer) {
+  return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ko(new Error("No s'ha pogut llegir el fitxer.")); r.readAsDataURL(fitxer); });
+}
+async function miniaturaDe(url) {
+  const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error("Aquest fitxer no s'obre com a imatge.")); i.src = url; });
+  let w = img.naturalWidth || 600, h = img.naturalHeight || 600;
+  const k = Math.min(1, 600 / Math.max(w, h)); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
+  const c = Object.assign(document.createElement("canvas"), { width: w, height: h });
+  c.getContext("2d").drawImage(img, 0, 0, w, h);
+  let m = c.toDataURL("image/png");
+  if (m.length > 390000) m = c.toDataURL("image/webp", .9);
+  return m;
+}
+async function pujaLogo(fitxer) {
+  const msg = $("msgLogo");
+  const tipus = fitxer.type || (/\.svg$/i.test(fitxer.name) ? "image/svg+xml" : "");
+  if (!["image/png", "image/jpeg", "image/webp", "image/svg+xml"].includes(tipus)) { msg.className = "error"; msg.textContent = "El logo ha de ser una imatge PNG, JPG, WEBP o SVG."; return; }
+  if (fitxer.size > 5 * 1024 * 1024) { msg.className = "error"; msg.textContent = "El logo passa de 5 MB. Prova amb un fitxer més petit."; return; }
+  msg.className = ""; msg.textContent = "Pujant el logo…";
+  try {
+    const url = await llegeix(fitxer);
+    const miniatura = await miniaturaDe(url);
+    if (convidat && VISIBLES().length >= 3) throw new Error("Com a molt 3 logos per comanda. Escriu-nos si en necessites més.");
+    const f = convidat ? { id: properLogo--, nom: fitxer.name.replace(/\.[a-z0-9]{2,4}$/i, "") || "Logo", miniatura, tipus, dades: url.split(",")[1] }
+      : await crida("logo", { nom: fitxer.name, tipus, dades: url.split(",")[1], miniatura });
+    const primer = !VISIBLES().length;
+    LOGOS.unshift(f);
+    LOGO = LOGO || { img: f.miniatura };
+    if (modeLogo === "tots") logoTots = f.id;
+    // Si és el primer logo, les peces que ja estaven obertes sense logo se l'emporten.
+    if (primer) triades.forEach(t => { if (t.logo_id == null) t.logo_id = f.id; });
+    msg.textContent = modeLogo === "tots" ? "Logo afegit. Surt a totes les peces." : "Logo afegit. Tria'l a cada peça.";
+    // El logo nou surt de seguida a «Quin logo» de totes les peces que ja estan obertes.
+    pintaLogos(); triades.forEach(t => t.pintaLogo && t.pintaLogo()); repintaTot();
+  } catch (e) {
+    msg.className = "error"; msg.textContent = e.message;
+    if (e.estat === 401) { token = ""; localStorage.removeItem("mufi-compte"); mostraEntrar(); }
+  }
+}
+document.querySelectorAll('input[name="modeLogo"]').forEach(r => r.onchange = () => {
+  modeLogo = r.value;
+  // En passar a «una per peça», cada peça comença amb el logo que hi havia per a totes.
+  if (modeLogo === "peca") triades.forEach(t => { if (t.logo_id === undefined) t.logo_id = logoTots; });
+  $("msgLogo").className = ""; $("msgLogo").textContent = "";
+  pintaLogos(); triades.forEach(t => t.pintaLogo && t.pintaLogo()); repintaTot();
+});
+function pintaCataleg() {
+  const P = MUFI_PECES;
+  $("cataleg").replaceChildren(...Object.entries(P.PECES).map(([m, p]) => {
+    const color = Object.keys(p.colors)[0];
+    const pos = Object.keys(p.posicions).slice(0, 1);
+    return el("article", { className: "carta" },
+      el("div", { className: "foto" }, P.vista(m, color, "davant", pos, modeLogo === "tots" ? logoAmbId(logoTots) : null, { px: 360 })),
+      el("div", { className: "txt" }, el("h3", {}, p.nom), el("p", {}, `${Object.keys(p.colors).length} colors`),
+        el("button", { type: "button", className: "btn", onclick: () => afegeix(m) }, "Afegir a la comanda")));
+  }));
+}
+function afegeix(model) {
+  const P = MUFI_PECES, p = P.PECES[model];
+  const t = { model, color: Object.keys(p.colors)[0], posicions: Object.keys(p.posicions).slice(0, 1), mides: {}, tecniques: {}, talles: {}, logo_id: logoTots };
+  triades.push(t);
+  const vistes = el("div", { className: "vistes" });
+  // Vista en 3D (per defecte) o les dues fotos. El 3D es carrega només quan cal.
+  const caixa3d = el("div", { className: "vista3d" }, el("div", { className: "carregant" }, "Carregant la peça en 3D…"), el("p", { className: "pista" }, "Arrossega per girar-la"));
+  caixa3d.addEventListener("pointerdown", () => caixa3d.querySelector(".pista")?.remove(), { once: true });
+  // Visor 3D de moment apagat (vegeu AMB_3D a index.html): es veuen les fotos de davant i darrere.
+  const AMB_3D = false;
+  let v3d = null, carrega3d = null, en3d = AMB_3D && !!window.WebGLRenderingContext;
+  const opc3d = () => ({ model, color: t.color, llista: logoDe(t) != null ? t.posicions : [], logo: logoVista(t), mida: t.mides });
+  const engega3d = async () => {
+    // Només es crea un visor; mentre es crea, els canvis s'apliquen quan acaba.
+    carrega3d ||= import("./peca3d-real.js").then(({ crea }) => crea(caixa3d, opc3d())).then(v => {
+      v3d = v;
+      t.tanca3d = () => v.destrueix();
+      caixa3d.querySelector(".carregant")?.remove();
+      return v;
+    });
+    try { const v = await carrega3d; await v.actualitza(opc3d()); }
+    catch { en3d = false; boto3d.hidden = true; mostraVista(); }
+  };
+  const boto3d = el("button", { type: "button", onclick: () => { en3d = true; mostraVista(); } }, "3D");
+  const botoFotos = el("button", { type: "button", onclick: () => { en3d = false; mostraVista(); } }, "Fotos");
+  const botoDav = el("button", { type: "button", onclick: () => v3d && v3d.gira("davant") }, "Davant");
+  const botoDar = el("button", { type: "button", onclick: () => v3d && v3d.gira("darrere") }, "Darrere");
+  const mostraVista = () => {
+    caixa3d.hidden = !en3d; vistes.hidden = en3d; botoDav.hidden = botoDar.hidden = !en3d;
+    boto3d.setAttribute("aria-pressed", String(en3d)); botoFotos.setAttribute("aria-pressed", String(!en3d));
+    if (en3d) engega3d();
+  };
+  const zonaVista = el("div", { className: "zona-vista" }, el("div", { className: "segment", hidden: !AMB_3D }, boto3d, botoFotos, botoDav, botoDar), caixa3d, vistes);
+  // Sense logo la peça va llisa: no es demana on va ni es cobra. Amb logo, cada lloc suma el preu del logo a cada peça.
+  const caixaLlocs = el("div", { className: "opcio" }), llisa = el("p", { className: "unitats llisa" }, "Sense logo: la peça va llisa i no es cobra cap logo.");
+  const notaLogo = el("p", { className: "nota-logo" });
+  // Cada lloc amb la seva tècnica i mida, independents: per exemple, brodat petit al pit i estampat gran a l'esquena.
+  // Només es poden triar les mides que hi caben en aquell lloc, i cada opció ensenya el preu per peça.
+  const caixaMides = el("div", { className: "mides-logo" });
+  const segment = (etiqueta, opcions, actual, tria) => el("div", { className: "segment", role: "group", ariaLabel: etiqueta }, opcions.map(([v, text, petit]) => {
+    const b = el("button", { type: "button", onclick: () => { tria(v); repinta(); } }, text, petit ? el("small", {}, petit) : "");
+    b.setAttribute("aria-pressed", String(actual === v));
+    return b;
+  }));
+  const pintaMides = () => {
+    const n = unitatsDe(t);
+    caixaMides.replaceChildren(...(t.posicions.length ? [el("span", {}, t.posicions.length > 1 ? "Com va cada logo" : "Com va el logo")] : []),
+      ...t.posicions.map(k => {
+        const tec = tecnicaPer(t, k), preus = MARCATGE.tecniques;
+        const tecniques = Object.entries(P.TECNIQUES).filter(([v]) => preus[v] || !Object.keys(preus).length);
+        const preuDe = (v, m) => { const r = (preus[v] || {})[m]; return r ? preuMarca(r, Math.max(n, r.peces || 0)) : 0; };
+        return el("div", { className: "lloc-marca" },
+          el("h4", {}, p.posicions[k].nom, preuLloc(t, k, n) ? el("strong", {}, `+${euros(preuLloc(t, k, n))} per peça`) : ""),
+          segment(`Tècnica: ${p.posicions[k].nom}`, tecniques.map(([v, x]) => [v, x.nom]), tec, v => { t.tecniques[k] = v; }),
+          el("p", { className: "explica" }, P.TECNIQUES[tec].text),
+          segment(`Mida: ${p.posicions[k].nom}`, P.midesDe(k).map(m => [m, P.MIDES[m].nom, [P.TECNIQUES[tec].mides[m], preuDe(tec, m) ? `+${euros(preuDe(tec, m))}` : ""].filter(Boolean).join(" · ")]),
+            midaPer(t, k), m => { t.mides[k] = m; }));
+      }));
+  };
+  const pintaLlocs = () => {
+    pintaMides();
+    const hiHa = logoDe(t) != null;
+    caixaLlocs.hidden = !hiHa; llisa.hidden = hiHa;
+    const n = unitatsDe(t), total = t.posicions.reduce((s, k) => s + preuLloc(t, k, n), 0);
+    const volum = Object.keys(MARCATGE.tecniques).length ? (n ? ` Preu per a ${n} ${n === 1 ? "peça" : "peces"}: com més en feu, més barat surt cada logo.` : " Posa les unitats a sota i veuràs el preu exacte: com més peces, més barat surt cada logo.") : "";
+    const minim = minimPeca(t);
+    notaLogo.classList.toggle("avis-minim", hiHa && minim > 0 && n < minim);
+    notaLogo.textContent = hiHa && minim > 0 && n < minim
+      ? `Els logos es fan a partir de ${minim} peces amb el mateix logo${n ? ` (ara en tens ${n})` : ""}. Posa'n més o deixa la peça llisa. Amb ${minim} peces, el logo surt a +${euros(total)} per peça.`
+      : (total ? `Logos: +${euros(total)} a cada peça.${volum}` : "");
+  };
+  const repinta = () => { if (en3d) engega3d(); vistes.replaceChildren(...["davant", "darrere"].map(v => el("figure", {}, P.vista(model, t.color, v, logoDe(t) != null ? t.posicions : [], logoVista(t), { px: 420, mida: t.mides }), el("figcaption", {}, v === "davant" ? "Davant" : "Darrere")))); pintaLlocs(); };
+  t.repinta = repinta;
+  const caixaLogo = el("div", { className: "opcio" });
+  t.pintaLogo = () => {
+    caixaLogo.hidden = modeLogo !== "peca";
+    if (caixaLogo.hidden) return;
+    caixaLogo.replaceChildren(el("span", {}, "Quin logo"), VISIBLES().length
+      ? el("div", { className: "galeria-logos petita" }, [null, ...VISIBLES().map(f => f.id)].map(id => botoLogo(id, id === t.logo_id, () => { t.logo_id = id; t.pintaLogo(); repinta(); })))
+      : el("p", { className: "unitats" }, "Afegeix un logo a dalt i el podràs triar aquí."));
+  };
+  t.pintaLogo();
+  const nomColor = el("span", { className: "nom-color" }, P.nomColor(model, t.color));
+  const mostres = P.colorsDe(model).map(c => {
+    const b = el("button", { type: "button", className: "mostra", title: c.nom, ariaLabel: c.nom });
+    b.style.background = c.hex;
+    b.setAttribute("aria-pressed", String(c.clau === t.color));
+    b.onclick = () => { t.color = c.clau; mostres.forEach(x => x.setAttribute("aria-pressed", String(x === b))); nomColor.textContent = c.nom; repinta(); };
+    return b;
+  });
+  const llocs = Object.entries(p.posicions).map(([k, x]) => el("label", {},
+    el("input", { type: "checkbox", value: k, checked: t.posicions.includes(k), onchange: e => {
+      t.posicions = e.target.checked ? [...t.posicions, k] : t.posicions.filter(y => y !== k); repinta(); } }), x.nom));
+  caixaLlocs.append(el("span", {}, "On va el logo"), el("div", { className: "xips" }, llocs), caixaMides, notaLogo);
+  const unitats = el("p", { className: "unitats" });
+  // Preu de la peça per trams (com més unitats de cada talla i color, més barata) i el total aproximat.
+  const preuPeca = PREU_PECES[model];
+  const trams = el("p", { className: "unitats trams-peca" }, preuPeca ? ["Preu de la peça llisa (sense IVA), per unitats de cada talla: ",
+    ...preuPeca.trams.map((x, i) => el("span", {}, `${nomTram(preuPeca.trams, i)}: `, el("strong", {}, euros(x[1])))),
+    preuPeca.gran && (TALLES[model] || []).some(x => /^[34]XL$/.test(x)) ? el("span", {}, `3XL/4XL: +${euros(preuPeca.gran)}`) : ""] : "");
+  const compta = () => {
+    const n = unitatsDe(t);
+    unitats.replaceChildren("Unitats: ", el("strong", {}, String(n)));
+    if (preuPeca && n) {
+      const logos = logoDe(t) != null ? t.posicions.reduce((s, k) => s + preuLloc(t, k, n), 0) : 0;
+      const import_ = Object.entries(t.talles).reduce((s, [tl, q]) => s + q * (tramDe(preuPeca.trams, q) + (/^[34]XL$/.test(tl) ? preuPeca.gran : 0) + logos), 0);
+      unitats.append(" · Aproximat: ", el("strong", {}, euros(import_)), " + IVA");
+    }
+    // El preu dels logos depèn de les unitats: es torna a pintar.
+    pintaLlocs();
+    resum();
+  };
+  const talles = (TALLES[model] || TALLES_ROBA).map(tl => el("label", {}, tl === "Única" ? "Talla única" : tl,
+    el("input", { type: "number", min: 0, max: 10000, step: 1, inputMode: "numeric", placeholder: "0", ariaLabel: `${p.nom}, talla ${tl}`, oninput: e => {
+      const n = Math.max(0, Math.min(10000, Math.round(Number(e.target.value) || 0))); if (n) t.talles[tl] = n; else delete t.talles[tl]; compta(); } })));
+  const caixa = el("article", { className: "triada" },
+    el("div", { className: "triada-cap" }, el("h3", {}, p.nom),
+      el("button", { type: "button", onclick: () => { triades = triades.filter(x => x !== t); t.tanca3d && t.tanca3d(); caixa.remove(); estatNova(); } }, "Treure")),
+    el("div", { className: "triada-cos" }, zonaVista,
+      el("div", {},
+        el("div", { className: "opcio" }, el("span", {}, "Color"), el("div", { className: "mostres" }, mostres, nomColor)),
+        caixaLogo,
+        caixaLlocs, llisa,
+        el("div", { className: "opcio" }, el("span", {}, "Quantes de cada talla"), el("div", { className: "talles" }, talles), trams, unitats))));
+  mostraVista(); repinta(); compta();
+  $("triades").append(caixa);
+  estatNova();
+  caixa.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function resum() {
+  const n = triades.reduce((s, t) => s + Object.values(t.talles).reduce((a, x) => a + x, 0), 0);
+  $("totalComanda").textContent = `Total: ${n} ${n === 1 ? "peça" : "peces"}`;
+}
+// Sense peces es veu el catàleg; amb peces, el catàleg s'amaga fins que es prem «Afegir més roba».
+function estatNova(veureCataleg) {
+  const hi = triades.length > 0;
+  $("blocCataleg").hidden = hi && !veureCataleg;
+  $("peuComanda").hidden = !hi;
+  $("mes").hidden = Boolean(veureCataleg);
+  $("titolCataleg").textContent = hi ? "Afegeix una altra peça" : "Tria una peça";
+  resum();
+}
+function obreNova(comConvidat) {
+  convidat = comConvidat === true;
+  if (convidat) { LOGOS = []; LOGO = null; PREU_LOGO = PREU_LOGO || {}; }
+  $("dadesConvidat").hidden = !convidat;
+  $("tornar").textContent = convidat ? "← Tornar" : "← Les meves comandes";
+  $("blocLogo").querySelector("p").textContent = convidat
+    ? "Afegeix el logo que voleu a la roba (PNG, JPG, WEBP o SVG, fins a 5 MB). El guardem només per a aquesta comanda."
+    : "Afegeix el logo que voleu a la roba (PNG, JPG, WEBP o SVG, fins a 5 MB). Si el teniu en alta qualitat, millor.";
+  triades.forEach(t => t.tanca3d && t.tanca3d()); triades = []; $("triades").replaceChildren(); $("notes").value = ""; $("cupo").value = ""; $("msgCupo").textContent = ""; $("msgCupo").className = ""; $("msgNova").textContent = ""; $("msgNova").className = "";
+  modeLogo = "tots"; logoTots = VISIBLES().length ? VISIBLES()[0].id : null; document.querySelector('input[name="modeLogo"][value="tots"]').checked = true;
+  $("msgLogo").className = ""; $("msgLogo").textContent = "";
+  pintaLogos(); pintaCataleg(); estatNova();
+  $("compte").hidden = true; $("entrar").hidden = true; $("seccioNova").hidden = false; window.scrollTo(0, 0);
+}
+$("nova").onclick = () => obreNova(false);
+// Sense compte: els preus dels logos es demanen a part (no cal entrar).
+$("novaConvidat").onclick = async () => {
+  try { const r = await fetch(CRM + "/api/publica/preus"); if (r.ok) { const d = await r.json(); PREU_LOGO = d.preu_logo || {}; if (d.marcatge) MARCATGE = d.marcatge; if (d.peces) PREU_PECES = d.peces; } } catch {}
+  obreNova(true);
+};
+$("tornar").onclick = () => {
+  if (triades.length && !confirm("Vols sortir? La comanda que estàs fent no s'enviarà.")) return;
+  $("seccioNova").hidden = true;
+  if (convidat) { convidat = false; mostraEntrar(); } else $("compte").hidden = false;
+  window.scrollTo(0, 0);
+};
+// Codi de descompte: es comprova en sortir del camp; el descompte es veu al pressupost.
+$("cupo").onchange = async () => {
+  const codi = $("cupo").value.trim(), msg = $("msgCupo");
+  msg.className = ""; msg.textContent = "";
+  if (!codi) return;
+  try {
+    const r = await fetch(CRM + "/api/publica/cupo?codi=" + encodeURIComponent(codi));
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "No s'ha pogut comprovar el codi.");
+    const noms = d.models.map(k => MUFI_PECES.PECES[k] ? MUFI_PECES.PECES[k].nom.toLowerCase() : k);
+    if (d.altres) noms.push("altres peces");
+    msg.className = "ok";
+    msg.textContent = `✓ ${d.codi}: ${d.pct} % de descompte ${d.totes ? "a tota la comanda" : "a " + (noms.length > 1 ? noms.slice(0, -1).join(", ") + " i " + noms[noms.length - 1] : noms[0])}. El veuràs al pressupost.`;
+  } catch (e) { msg.className = "error"; msg.textContent = e.message; }
+};
+$("mes").onclick = () => { estatNova(true); $("blocCataleg").scrollIntoView({ behavior: "smooth", block: "start" }); };
+$("envia").onclick = async () => {
+  const msg = $("msgNova");
+  const buida = triades.find(t => !Object.keys(t.talles).length);
+  if (buida) { msg.className = "error"; msg.textContent = `Posa quantes en vols de cada talla a la ${MUFI_PECES.PECES[buida.model].nom.toLowerCase()}.`; return; }
+  const poques = triades.find(t => unitatsDe(t) < minimPeca(t));
+  if (poques) { msg.className = "error"; msg.textContent = `Els logos es fan a partir de ${minimPeca(poques)} peces amb el mateix logo. A la ${MUFI_PECES.PECES[poques.model].nom.toLowerCase()} n'hi ha ${unitatsDe(poques)}: posa'n més o deixa-la llisa.`; return; }
+  if (convidat) return enviaConvidat();
+  $("envia").disabled = true; msg.className = ""; msg.textContent = "Enviant…";
+  try {
+    await crida("comanda", { peces: triades.map(pecaEnviar), notes: $("notes").value.trim(), cupo: $("cupo").value.trim() });
+    triades.forEach(t => t.tanca3d && t.tanca3d()); triades = [];
+    await mostraCompte();
+    $("avisFeta").replaceChildren(el("div", { className: "feta", role: "status" }, el("h2", {}, "Comanda enviada"),
+      el("p", {}, "La revisarem i et farem el pressupost. El veuràs aquí, a la comanda, i t'escriurem si tenim cap dubte.")));
+    window.scrollTo(0, 0);
+  } catch (e) {
+    msg.className = "error"; msg.textContent = e.message;
+    if (e.estat === 401) { token = ""; localStorage.removeItem("mufi-compte"); mostraEntrar(); }
+  }
+  $("envia").disabled = false;
+};
+
+async function enviaConvidat() {
+  const msg = $("msgNova");
+  const error = (t, camp) => { msg.className = "error"; msg.textContent = t; if (camp) camp.focus(); };
+  const nom = $("cNom").value.trim(), correu = $("cCorreu").value.trim(), telefon = $("cTelefon").value.trim();
+  if (!nom) return error("Falta el teu nom.", $("cNom"));
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correu)) return error("Revisa el correu.", $("cCorreu"));
+  if (!telefon) return error("Falta el telèfon.", $("cTelefon"));
+  if (!$("cConsent").checked) return error("Cal acceptar la política de privacitat.", $("cConsent"));
+  const usats = new Set(triades.map(logoDe).filter(id => id != null));
+  const logos = LOGOS.filter(f => usats.has(f.id)).map(f => ({ clau: f.id, nom: f.nom, tipus: f.tipus, dades: f.dades, miniatura: f.miniatura }));
+  $("envia").disabled = true; msg.className = ""; msg.textContent = "Enviant…";
+  try {
+    const r = await fetch(CRM + "/api/publica/comanda", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
+      client: { nom, grup: $("cGrup").value.trim(), correu, telefon }, consentiment: true, lloc: $("cLloc").value, logos,
+      peces: triades.map(pecaEnviar), notes: $("notes").value.trim(), cupo: $("cupo").value.trim() }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "No s'ha pogut enviar. Torna-ho a provar.");
+    triades.forEach(t => t.tanca3d && t.tanca3d()); triades = []; convidat = false; LOGOS = [];
+    $("seccioNova").hidden = true; $("entrar").hidden = false;
+    $("entrar").prepend(el("div", { className: "feta", role: "status" }, el("h2", {}, "Comanda enviada"),
+      el("p", {}, `Gràcies, ${nom.split(" ")[0]}. La revisarem i t'enviarem el pressupost a ${correu}. Si tenim cap dubte, et trucarem o t'escriurem.`),
+      el("p", {}, "Vols poder seguir les comandes i que guardem el logo per a la propera? ", el("a", { href: "registre.html" }, "Crea't un compte"), ".")));
+    window.scrollTo(0, 0);
+  } catch (e) { error(e.message); }
+  $("envia").disabled = false;
+}
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const f = e.target, msg = $("msg");
+  msg.className = ""; msg.textContent = "Entrant…"; $("boto").disabled = true;
+  try {
+    token = "";
+    token = (await crida("entrar", { correu: f.correu.value.trim(), contrasenya: f.contrasenya.value })).token;
+    localStorage.setItem("mufi-compte", token);
+    f.contrasenya.value = ""; msg.textContent = "";
+    await mostraCompte();
+  } catch (err) { msg.className = "error"; msg.textContent = err.message; }
+  $("boto").disabled = false;
+};
+$("sortir").onclick = async () => {
+  try { await crida("sortir", {}); } catch {}
+  token = ""; localStorage.removeItem("mufi-compte"); mostraEntrar();
+};
+(async () => {
+  // compte.html#comanda (enllaç de la web): amb compte obre una comanda nova; sense, la comanda sense compte.
+  const comanda = location.hash === "#comanda";
+  if (token) {
+    try { await mostraCompte(); if (comanda) obreNova(false); return; }
+    catch (e) { if (e.estat === 401) { token = ""; localStorage.removeItem("mufi-compte"); } }
+  }
+  mostraEntrar();
+  if (comanda) $("novaConvidat").click();
+})();
+</script>
+</body>
+</html>

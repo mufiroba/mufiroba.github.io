@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alta de client · mufi</title>
+<meta name="description" content="Dona't d'alta com a client de mufi amb les dades de facturació.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mufi">
+<meta property="og:title" content="Alta de client · mufi">
+<meta property="og:image" content="https://mufiroba.github.io/img/compartir.png">
+<link rel="icon" href="img/icona.png">
+<link rel="apple-touch-icon" href="img/icona.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=DM+Sans:wght@300;400;500&display=swap">
+<style>
+:root { --bg:#08090A; --panel:#101214; --ink:#F2F0EC; --soft:#9C9B98; --line:rgba(242,240,236,.16); --glow:#7CF7C8; --error:#ff8f8f; color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:300 17px/1.6 'DM Sans', Arial, sans-serif; }
+a { color:inherit; }
+h1, h2 { font-family:'Tenor Sans', Georgia, serif; font-weight:400; line-height:1.05; }
+h1 { font-size:clamp(38px,6vw,72px); margin:18px 0 14px; }
+.eyebrow { font-size:12px; letter-spacing:.36em; text-transform:uppercase; color:var(--soft); margin:0; }
+header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px clamp(20px,6vw,96px); border-bottom:1px solid var(--line); }
+header svg { width:78px; height:auto; display:block; }
+header a { font-size:13px; letter-spacing:.18em; text-transform:uppercase; text-decoration:none; color:var(--soft); }
+header a:hover { color:var(--glow); }
+main { max-width:860px; margin:0 auto; padding:56px clamp(20px,5vw,40px) 96px; }
+.intro { color:var(--soft); max-width:52ch; margin:0 0 48px; }
+form { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:26px 24px; }
+fieldset { display:contents; }
+legend { grid-column:1 / -1; font-family:'Tenor Sans', Georgia, serif; font-size:26px; padding:28px 0 0; border-top:1px solid var(--line); width:100%; margin-top:12px; }
+legend:first-of-type { border-top:0; margin-top:0; padding-top:0; }
+.nota { grid-column:1 / -1; margin:-12px 0 0; font-size:14px; color:var(--soft); }
+label { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--soft); }
+label b { font-weight:400; color:var(--ink); }
+.wide { grid-column:1 / -1; }
+input, textarea, select { font:inherit; font-size:17px; color:var(--ink); background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:10px 0; width:100%; resize:vertical; }
+select option { background:var(--panel); }
+input:focus, textarea:focus, select:focus { outline:none; border-bottom-color:var(--ink); }
+input:user-invalid { border-bottom-color:var(--error); }
+.consent { flex-direction:row; align-items:flex-start; gap:12px; line-height:1.5; }
+.consent input { width:18px; height:18px; flex:none; margin-top:2px; accent-color:var(--ink); }
+.consent a, .nota a, .fet p a { color:var(--ink); }
+.trampa { position:absolute; left:-9999px; }
+.btn { display:inline-block; font:400 13px 'DM Sans', Arial, sans-serif; letter-spacing:.2em; text-transform:uppercase; padding:17px 30px; border:1px solid var(--ink); background:var(--ink); color:var(--bg); cursor:pointer; transition:background .25s, border-color .25s; }
+.btn:hover { background:var(--glow); border-color:var(--glow); }
+.btn:disabled { opacity:.5; cursor:wait; }
+#msg { margin:14px 0 0; color:var(--soft); font-size:15px; }
+#msg.error { color:var(--error); }
+.fet { display:none; }
+.enviat form, .enviat .intro { display:none; }
+.enviat .fet { display:block; }
+.fet p { color:var(--soft); max-width:46ch; }
+.fet .btn { margin-top:28px; text-decoration:none; background:transparent; color:var(--ink); }
+@media (max-width:760px) { header { padding:12px 18px; } header svg { width:54px; } header a { font-size:10px; letter-spacing:.14em; } header .btn { padding:7px 11px; font-size:10px; letter-spacing:.14em; } }
+.fet .btn:hover { background:var(--ink); color:var(--bg); }
+.camp-clau { position:relative; display:block; }
+.camp-clau input { padding-right:76px; }
+.veure-clau { position:absolute; right:0; top:50%; transform:translateY(-50%); font:inherit; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--soft); background:transparent; border:0; padding:8px 0 8px 12px; cursor:pointer; }
+.veure-clau:hover, .veure-clau:focus-visible { color:var(--ink); }
+</style>
+</head>
+<body>
+<header>
+<a href="./" aria-label="mufi, inici"><svg viewBox="0 0 345 113" fill="#F2F0EC" aria-label="Mufi"><path d="M0.00 72.61 L0.00 106.29 L13.74 106.29 L13.74 72.61Z"/><path d="M64.12 72.61 L64.12 106.29 L77.86 106.29 L77.86 72.61Z"/><path d="M127.98 72.61 L127.98 106.29 L141.72 106.29 L141.72 72.61Z"/><path d="M159.50 41.09 L159.50 72.48 L173.24 72.48 L173.24 41.09Z"/><path d="M229.28 41.09 L229.28 72.48 L243.02 72.48 L243.02 41.09Z"/><path d="M263.77 32.74 L263.77 106.29 L277.51 106.29 L277.51 32.74Z"/><path d="M296.50 13.74 L307.01 13.74 L307.01 0.00 L296.50 0.00Z"/><path d="M270.64 51.19 L303.78 51.19 L303.78 37.45 L270.64 37.45Z"/><path d="M329.51 41.09 L329.51 106.29 L343.25 106.29 L343.25 41.09Z"/><path d="M0.00 72.61 A38.93 38.93 0 0 1 77.86 72.61 L64.12 72.61 A25.19 25.19 0 0 0 13.74 72.61Z"/><path d="M64.12 72.61 A38.80 38.80 0 0 1 141.72 72.61 L127.98 72.61 A25.06 25.06 0 0 0 77.86 72.61Z"/><path d="M243.02 72.48 A41.76 41.76 0 0 1 159.50 72.48 L173.24 72.48 A28.02 28.02 0 0 0 229.28 72.48Z"/><path d="M263.77 32.74 A32.74 32.74 0 0 1 296.50 0.00 L296.50 13.74 A18.99 18.99 0 0 0 277.51 32.74Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M300.14 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M296.91 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M327.76 13.61 a8.62 8.62 0 1 0 17.24 0 a8.62 8.62 0 1 0 -17.24 0Z"/></svg></a>
+<a href="./">← Tornar a la web</a>
+</header>
+<main id="pagina">
+<p class="eyebrow">Alta de client</p>
+<h1>Registra't a mufi</h1>
+<p class="intro">Omple les dades una sola vegada i ja les tindrem per als pressupostos, les factures i els enviaments. Els camps amb * són obligatoris.</p>
+
+<form id="form" novalidate>
+<fieldset>
+<legend>Contacte</legend>
+<label>Persona de contacte *<input type="text" name="nom" autocomplete="name" maxlength="120" required></label>
+<label>Escola, grup o marca<input type="text" name="grup" autocomplete="organization" maxlength="120"></label>
+<label>Què sou?
+<select name="tipus">
+<option value="">—</option>
+<option value="escola">Escola de ball</option>
+<option value="grup">Grup o companyia</option>
+<option value="botiga">Botiga</option>
+<option value="empresa">Empresa o marca</option>
+<option value="particular">Particular</option>
+</select></label>
+<label>Correu *<input type="email" name="correu" autocomplete="email" maxlength="200" required></label>
+<label>Telèfon *<input type="tel" name="telefon" autocomplete="tel" maxlength="40" required></label>
+<label>Instagram<input type="text" name="instagram" maxlength="80" placeholder="@" autocapitalize="none"></label>
+<label>Web<input type="text" name="web" inputmode="url" maxlength="200" autocapitalize="none"></label>
+</fieldset>
+
+<fieldset>
+<legend>Dades de facturació</legend>
+<p class="nota">Tal com han de sortir a la factura.</p>
+<label>Nom fiscal o raó social *<input type="text" name="rao_social" maxlength="160" required></label>
+<label>NIF / CIF *<input type="text" name="nif" maxlength="20" autocapitalize="characters" required></label>
+<label class="wide">Adreça fiscal *<input type="text" name="adreca" autocomplete="street-address" maxlength="200" required></label>
+<label>Codi postal *<input type="text" name="cp" autocomplete="postal-code" inputmode="numeric" maxlength="12" required></label>
+<label>Població *<input type="text" name="poblacio" autocomplete="address-level2" maxlength="100" required></label>
+<label>Província *<input type="text" name="provincia" autocomplete="address-level1" maxlength="100" list="provincies" required></label>
+<label>País<input type="text" name="pais" autocomplete="country-name" maxlength="60" value="Espanya"></label>
+<label>Correu per a les factures<input type="email" name="correu_factura" maxlength="200" placeholder="Si és diferent"></label>
+<label>Com preferiu pagar?
+<select name="pagament">
+<option value="">—</option>
+<option value="transferencia">Transferència</option>
+<option value="bizum">Bizum</option>
+<option value="targeta">Targeta</option>
+<option value="efectiu">Efectiu</option>
+</select></label>
+</fieldset>
+
+<fieldset>
+<legend>El teu compte</legend>
+<p class="nota">Amb el correu i aquesta contrasenya podràs entrar a <a href="compte.html">El meu compte</a> i veure les teves comandes, quan arribaran i què queda per pagar. T'avisarem quan estigui activat.</p>
+<label>Contrasenya *<input type="password" name="contrasenya" autocomplete="new-password" minlength="10" maxlength="200" required></label>
+<label>Repeteix la contrasenya *<input type="password" name="contrasenya2" autocomplete="new-password" maxlength="200" required></label>
+</fieldset>
+
+<fieldset>
+<legend>Enviament</legend>
+<label class="wide">Adreça d'enviament, si és diferent de la fiscal<textarea name="enviament" rows="2" maxlength="400"></textarea></label>
+<label class="wide">Alguna cosa més que hàgim de saber?<textarea name="comentari" rows="3" maxlength="2000"></textarea></label>
+</fieldset>
+
+<div class="trampa" aria-hidden="true"><input type="text" name="lloc" tabindex="-1" autocomplete="off"></div>
+<label class="wide consent"><input type="checkbox" name="consentiment" required><span>He llegit i accepto la <a href="privacitat.html" target="_blank">política de privacitat</a>. *</span></label>
+<div class="wide"><button type="submit" class="btn" id="enviar">Registrar-me</button><p id="msg" role="status"></p></div>
+<datalist id="provincies"></datalist>
+</form>
+
+<div class="fet" role="status">
+<h2>Ja ets client de mufi</h2>
+<p>Hem rebut les teves dades. Quan ens demanis una comanda ja ho tindrem tot a punt. Revisarem l'alta i activarem el teu compte; a partir d'aquí podràs seguir les teves comandes des d'<a href="compte.html">El meu compte</a>. Si cal canviar alguna cosa, escriu-nos a <a href="mailto:mufiroba@gmail.com">mufiroba@gmail.com</a>.</p>
+<a class="btn" href="./">Tornar a la web</a>
+</div>
+</main>
+
+<script>
+// Botó per veure o amagar la contrasenya a cada camp de contrasenya.
+document.querySelectorAll('input[type="password"]').forEach(inp => {
+  const caixa = document.createElement("span"); caixa.className = "camp-clau";
+  inp.replaceWith(caixa); caixa.append(inp);
+  const b = Object.assign(document.createElement("button"), { type: "button", className: "veure-clau", textContent: "Mostra" });
+  b.setAttribute("aria-label", "Mostrar la contrasenya"); b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => {
+    const veure = inp.type === "password";
+    inp.type = veure ? "text" : "password";
+    b.textContent = veure ? "Amaga" : "Mostra";
+    b.setAttribute("aria-label", veure ? "Amagar la contrasenya" : "Mostrar la contrasenya");
+    b.setAttribute("aria-pressed", String(veure));
+    inp.focus();
+  });
+  caixa.append(b);
+  inp.form && inp.form.addEventListener("submit", () => { inp.type = "password"; b.textContent = "Mostra"; b.setAttribute("aria-pressed", "false"); });
+});
+const CRM = location.hostname === "localhost" ? "http://localhost:8788" : "https://mufi-crm.netlify.app";
+const PROVINCIES = "Àlaba,Albacete,Alacant,Almeria,Àvila,Badajoz,Illes Balears,Barcelona,Burgos,Càceres,Cadis,Castelló,Ciudad Real,Còrdova,La Corunya,Conca,Girona,Granada,Guadalajara,Guipúscoa,Huelva,Osca,Jaén,Lleó,Lleida,La Rioja,Lugo,Madrid,Màlaga,Múrcia,Navarra,Ourense,Astúries,Palència,Las Palmas,Pontevedra,Salamanca,Santa Cruz de Tenerife,Cantàbria,Segòvia,Sevilla,Sòria,Tarragona,Terol,Toledo,València,Valladolid,Biscaia,Zamora,Saragossa,Ceuta,Melilla".split(",");
+const f = document.getElementById("form"), msg = document.getElementById("msg"), boto = document.getElementById("enviar");
+document.getElementById("provincies").append(...PROVINCIES.map(p => Object.assign(document.createElement("option"), { value: p })));
+// Amb el codi postal ja s'omple la província.
+f.cp.addEventListener("input", () => {
+  const v = f.cp.value.trim();
+  if (/^\d{5}$/.test(v) && /^(espanya|españa)?$/i.test(f.pais.value.trim())) f.provincia.value = PROVINCIES[Number(v.slice(0, 2)) - 1] || f.provincia.value;
+});
+const error = t => { msg.textContent = t; msg.className = "error"; };
+f.onsubmit = async e => {
+  e.preventDefault();
+  const buit = [...f.querySelectorAll("[required]")].find(c => c.type === "checkbox" ? !c.checked : !c.value.trim());
+  if (buit) { buit.focus(); return error(buit.type === "checkbox" ? "Cal acceptar la política de privacitat." : "Falta omplir algun camp obligatori."); }
+  if (!f.correu.checkValidity()) { f.correu.focus(); return error("El correu no és vàlid."); }
+  if (f.contrasenya.value.length < 10) { f.contrasenya.focus(); return error("La contrasenya ha de tenir almenys 10 caràcters."); }
+  if (f.contrasenya.value !== f.contrasenya2.value) { f.contrasenya2.focus(); return error("Les dues contrasenyes no coincideixen."); }
+  const dades = Object.fromEntries(new FormData(f));
+  delete dades.contrasenya2;
+  dades.consentiment = f.consentiment.checked;
+  boto.disabled = true;
+  msg.className = "";
+  msg.textContent = "Enviant…";
+  try {
+    const r = await fetch(CRM + "/api/publica/registre", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(dades) });
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error || "");
+    document.getElementById("pagina").classList.add("enviat");
+    scrollTo(0, 0);
+  } catch (err) {
+    error(err.message || "No s'ha pogut enviar. Escriu-nos a mufiroba@gmail.com.");
+  }
+  boto.disabled = false;
+};
+// Compta visites i clics al CRM, sense galetes ni dades de la persona.
+(() => {
+  let referent = "";
+  try { referent = document.referrer ? new URL(document.referrer).hostname : ""; } catch {}
+  const p = new URLSearchParams(location.search);
+  const envia = d => navigator.sendBeacon && navigator.sendBeacon(CRM + "/api/publica/visita", JSON.stringify({ pagina: location.pathname, ...d }));
+  envia({ entrada: referent !== location.hostname, referent, font: p.get("utm_source") || "", mitja: p.get("utm_medium") || "", mobil: matchMedia("(max-width: 760px)").matches });
+  addEventListener("click", e => {
+    const el = e.target.closest("[data-clic], a, button");
+    if (!el) return;
+    const nom = (el.dataset.clic || el.textContent || el.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim();
+    if (nom) envia({ clic: nom.slice(0, 80) });
+  }, true);
+})();
+</script>
+</body>
+</html>
