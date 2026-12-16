@@ -59,9 +59,24 @@ input:user-invalid { border-bottom-color:var(--error); }
 .cap h1 { margin-bottom:4px; }
 .qui { color:var(--soft); margin:0; }
 .buida { color:var(--soft); border:1px solid var(--line); padding:28px; margin-top:40px; }
-.comanda { border:1px solid var(--line); background:var(--panel); padding:clamp(20px,4vw,34px); margin-top:28px; }
-.comanda h2 { font-size:clamp(24px,3vw,32px); margin:0 0 6px; }
-.comanda .data { color:var(--soft); font-size:14px; margin:0; }
+.comanda { border:1px solid var(--line); background:var(--panel); margin-top:14px; }
+.comanda > summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px clamp(16px,3vw,24px); }
+.comanda > summary::-webkit-details-marker { display:none; }
+.comanda > summary:hover { background:rgba(242,240,236,.04); }
+.comanda > summary:focus-visible { outline:2px solid var(--glow); outline-offset:-2px; }
+.comanda .resum-cap { min-width:0; }
+.comanda h2 { font-size:clamp(18px,2.2vw,22px); margin:0 0 4px; }
+.comanda .data { color:var(--soft); font-size:13px; margin:0; }
+.comanda .resum-peces { color:var(--soft); font-size:14px; margin:6px 0 0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.comanda .resum-dreta { display:flex; flex-direction:column; align-items:flex-end; gap:6px; flex-shrink:0; text-align:right; }
+.comanda .resum-total { font-size:18px; }
+.comanda .xip { font-size:11px; letter-spacing:.12em; text-transform:uppercase; border:1px solid var(--line); padding:4px 8px; color:var(--soft); white-space:nowrap; }
+.comanda .xip.ara { color:var(--glow); border-color:var(--glow); }
+.comanda .xip.cancel { color:var(--error); border-color:var(--error); }
+.comanda .fletxa { color:var(--soft); transition:transform .2s; display:inline-block; font-size:16px; line-height:1; }
+.comanda[open] .fletxa { transform:rotate(180deg); }
+.comanda .detall { padding:0 clamp(16px,3vw,24px) clamp(20px,3vw,28px); border-top:1px solid var(--line); }
+@media (max-width:560px) { .comanda .resum-peces { white-space:normal; } }
 .passos { list-style:none; display:grid; grid-template-columns:repeat(5,1fr); gap:6px; padding:0; margin:28px 0 8px; }
 .passos li { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--soft); border-top:2px solid var(--line); padding-top:10px; }
 .passos li.fet { color:var(--ink); border-top-color:var(--ink); }
@@ -410,9 +425,19 @@ function comanda(c) {
     : [el("tr", { className: "sub" }, el("td", { colSpan: 4 }, "Subtotal"), el("td", { className: "n" }, euros(suma))),
        el("tr", { className: "sub" }, el("td", { colSpan: 4 }, `IVA ${p.iva_pct} %`), el("td", { className: "n" }, euros(p.imports.iva))),
        el("tr", {}, el("td", { colSpan: 4 }, "Total"), el("td", { className: "n" }, euros(p.imports.total)))];
-  return el("article", { className: "comanda" },
-    el("h2", {}, c.titol),
-    el("p", { className: "data" }, "Comanda feta el " + data(c.creat)),
+  // Fitxa petita (títol, data, resum de peces, estat i total) que s'obre per veure-ho tot.
+  const estat = c.estat === "cancellada" ? el("span", { className: "xip cancel" }, "Cancel·lada")
+    : el("span", { className: "xip" + (c.estat === "entregada" || c.estat === "cobrada" ? "" : " ara") }, c.estat === "cobrada" ? "Entregada" : (PASSOS[pas] || PASSOS[0])[1]);
+  return el("details", { className: "comanda" },
+    el("summary", {},
+      el("div", { className: "resum-cap" },
+        el("h2", {}, titolComanda(c.titol)),
+        el("p", { className: "data" }, data(c.creat)),
+        resumPeces(c.linies) && el("p", { className: "resum-peces" }, resumPeces(c.linies))),
+      el("div", { className: "resum-dreta" }, estat,
+        p.imports.total ? el("strong", { className: "resum-total" }, euros(p.imports.total)) : el("span", { className: "data" }, "Pressupost per fer"),
+        el("span", { className: "fletxa", ariaHidden: "true" }, "▾"))),
+    el("div", { className: "detall" },
     c.estat === "cancellada" ? el("p", { className: "cancel" }, "Aquesta comanda està cancel·lada.")
       : el("ol", { className: "passos", ariaLabel: "Estat de la comanda" }, PASSOS.map(([k, t], i) => el("li", { className: i < pas || c.estat === "cobrada" ? "fet" : i === pas ? "ara" : "" }, t))),
     xifres.length && el("div", { className: "dades" }, xifres),
@@ -439,7 +464,23 @@ function comanda(c) {
           el("td", { className: "n" }, String(l.quantitat)), el("td", { className: "n" }, euros(logos)), el("td", { className: "n" }, euros(logos * l.quantitat))));
         return files;
       })),
-      el("tfoot", {}, suma ? peu : el("tr", {}, el("td", { colSpan: 2 }, "Ho revisem i et fem el pressupost"), el("td", { className: "n" }, String(senseUnitats)), el("td", { className: "n" }, "—"), el("td", { className: "n" }, "—")))));
+      el("tfoot", {}, suma ? peu : el("tr", {}, el("td", { colSpan: 2 }, "Ho revisem i et fem el pressupost"), el("td", { className: "n" }, String(senseUnitats)), el("td", { className: "n" }, "—"), el("td", { className: "n" }, "—"))))));
+}
+
+// «Comanda del compte · 12 de desembre» es diu simplement «Comanda 12 de desembre».
+const titolComanda = t => String(t || "Comanda").replace(/^Comanda del compte · /, "Comanda ");
+// Resum curt: «Samarreta blanc · 5 u. (M) · Dessuadora blanc · 4 u. (L, 3XL)».
+function resumPeces(linies) {
+  const P = window.MUFI_PECES, grups = new Map();
+  for (const l of linies || []) {
+    if (l.descompte) continue;
+    const nom = P && l.model && P.PECES[l.model] ? `${P.PECES[l.model].nom} ${P.nomColor(l.model, l.color).toLowerCase()}`.trim() : l.peca;
+    const g = grups.get(nom) || { n: 0, talles: [] };
+    g.n += l.quantitat;
+    if (l.talla && !g.talles.includes(l.talla)) g.talles.push(l.talla);
+    grups.set(nom, g);
+  }
+  return [...grups].map(([nom, g]) => `${nom} · ${g.n} u.${g.talles.length ? ` (${g.talles.join(", ")})` : ""}`).join(" · ");
 }
 
 // Peça mufi: miniatura i fitxa amb el davant, el darrere i on va el logo.
@@ -494,7 +535,9 @@ async function mostraCompte() {
   LOGO = k.logo ? { img: k.logo } : null;
   $("hola").textContent = "Hola, " + (k.nom || "").split(" ")[0];
   $("qui").textContent = [k.grup, k.rao_social].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(" · ");
-  $("comandes").replaceChildren(...(comandes.length ? comandes.map(comanda)
+  // Les més noves a dalt.
+  const perData = [...comandes].sort((a, b) => String(b.creat).localeCompare(String(a.creat)));
+  $("comandes").replaceChildren(...(perData.length ? perData.map(comanda)
     : [el("p", { className: "buida" }, "Encara no tens cap comanda. Quan ens en demanis una, la podràs seguir aquí.")]));
   $("fiscals").replaceChildren(el("h2", {}, "Dades de facturació"),
     ...[k.rao_social, k.nif && "NIF " + k.nif, k.adreca, [k.cp, k.poblacio].filter(Boolean).join(" "), [k.provincia, k.pais].filter(Boolean).join(", ")].filter(Boolean).map(t => el("p", {}, t)),
