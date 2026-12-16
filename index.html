@@ -121,7 +121,7 @@ nav a:hover { color:var(--glow); }
 .chip[aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
 input[type=text], input[type=file] { font:inherit; color:var(--ink); background:transparent; border:0; border-bottom:1px solid var(--line); padding:10px 0; width:100%; }
 input[type=range] { width:100%; accent-color:var(--ink); }
-.tria-mida { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; font-size:14px; }
+.tria-mida { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; font-size:14px; margin:2px 0 12px; }
 .tria-mida > span { width:100%; color:var(--soft); font-size:13px; }
 .tria-mida label { display:flex; align-items:center; gap:7px; cursor:pointer; }
 .tria-mida input { width:16px; height:16px; accent-color:var(--ink); margin:0; }
@@ -221,7 +221,7 @@ footer svg { width:78px; height:auto; color:var(--ink); }
 <div class="group"><p class="eyebrow">On va el logo (pots triar-ne més d'un)</p><div class="opts" id="optsPos"></div></div>
 <div class="group"><label class="eyebrow" for="file">El teu logo (no surt del teu aparell)</label><input id="file" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"></div>
 <div class="group"><label class="eyebrow" for="name">O escriu el nom del grup</label><input id="name" type="text" maxlength="14" placeholder="mufi"></div>
-<div class="group"><label class="eyebrow" for="size">Mida</label><input id="size" type="range" min="60" max="140" step="1" value="100"><div class="tria-mida" id="triaMida" hidden></div></div>
+<div class="group"><label class="eyebrow" for="size">Mida</label><div class="tria-mida" id="triaMida" hidden></div><input id="size" type="range" min="60" max="140" step="1" value="100"></div>
 <div class="group"><div class="row"><button type="button" class="btn solid" id="aplica">Aplica el logo</button></div><p class="nota" id="labMsg" role="status">Puja el logo o escriu el nom i prem «Aplica el logo».</p></div>
 <div class="group" id="demanaPressupost"><p class="nota">T'agrada com queda? Demana'ns un pressupost sense compromís amb aquesta peça i el teu logo. Et diem el preu i ho concretem amb tu.</p><div class="row"><button type="button" class="btn solid" id="obreProva" data-clic="Pressupost sense compromís (laboratori)">Demana pressupost sense compromís</button></div>
 <form id="formProva" hidden novalidate>
@@ -414,11 +414,12 @@ function pintaLab() {
   $("optsColor").replaceChildren(...P.colorsDe(lab.peca).map(c => xip(c.nom, c.clau === lab.color, () => { lab.color = c.clau; pintaLab(); }, c.hex)));
   $("optsPos").replaceChildren(...Object.entries(p.posicions).map(([k, x]) => xip(x.nom, lab.pos.includes(k), () => { lab.pos = lab.pos.includes(k) ? lab.pos.filter(y => y !== k) : [...lab.pos, k]; lab.fixos = lab.fixos.filter(y => y !== k); pintaLab(); })));
   const tria = $("triaMida");
-  tria.hidden = lab.pos.length < 2;
-  tria.replaceChildren(...(lab.pos.length < 2 ? [] : [Object.assign(document.createElement("span"), { textContent: "La mida canvia el logo de:" }),
+  // Just a sobre de la barra: quins logos es fan més grans o més petits (amb un sol lloc, només s'hi veu el nom).
+  tria.hidden = !lab.pos.length;
+  tria.replaceChildren(...(!lab.pos.length ? [] : [Object.assign(document.createElement("span"), { textContent: lab.pos.length < 2 ? "La barra fa més gran o més petit el logo de:" : "Tria quins logos fa més grans o més petits la barra:" }),
     ...lab.pos.map(k => {
       const l = document.createElement("label"), c = document.createElement("input");
-      c.type = "checkbox"; c.checked = !lab.fixos.includes(k);
+      c.type = "checkbox"; c.checked = lab.pos.length < 2 || !lab.fixos.includes(k); c.disabled = lab.pos.length < 2;
       c.onchange = () => { lab.fixos = c.checked ? lab.fixos.filter(y => y !== k) : [...lab.fixos, k]; const m = marcats(); if (m.length) $("size").value = Math.round(escalaDe(m[0]) * 100); };
       l.append(c, p.posicions[k].nom);
       return l;
