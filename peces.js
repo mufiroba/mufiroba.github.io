@@ -108,6 +108,10 @@
   // Gorra: només brodat. Pantaló: transfer o brodat. Dessuadora i mànigues: sense impressió directa.
   const tecniquesDe = (model, lloc) => (model === 'gorra' ? ['brodat'] : model === 'pantalo' ? ['transfer', 'brodat']
     : model === 'dessuadora' || lloc === 'maniga' || lloc === 'manigad' ? ['transfer', 'brodat', 'serigrafia'] : ['estampat', 'transfer', 'brodat', 'serigrafia']);
+  // Mida que deixa el proveïdor en alguns llocs, més petita que la general de la tècnica.
+  const midaText = (model, lloc, tec, mida) => (tec === 'transfer' && model === 'pantalo' ? 'fins a 6 × 6 cm'
+    : tec === 'transfer' && (lloc === 'maniga' || lloc === 'manigad') ? 'fins a 8 × 9 cm'
+    : tec === 'brodat' && model === 'gorra' ? 'fins a 9 × 5 cm' : TECNIQUES[tec].mides[mida]);
   const midesDe = (lloc) => Object.keys(MIDES).slice(0, Object.keys(MIDES).indexOf(MIDA_MAX[lloc] || 'petit') + 1);
   // Noms dels llocs; amb la tècnica i la mida, «Esquena (brodat gran)».
   const nomPosicions = (model, llista, mides, tecniques) => {
@@ -375,5 +379,5 @@
     return new Blob(trossos, { type: mime });
   }
 
-  window.MUFI_PECES = { COLORS, NOMS, PECES, MIDES, TECNIQUES, MIDA_MAX, tecniquesDe, midesDe, midaDe, colorDe, colorsDe, nomColor, foto, posicions, nomPosicions, pinta, vista, anima, grava };
+  window.MUFI_PECES = { COLORS, NOMS, PECES, MIDES, TECNIQUES, MIDA_MAX, tecniquesDe, midaText, midesDe, midaDe, colorDe, colorsDe, nomColor, foto, posicions, nomPosicions, pinta, vista, anima, grava };
 })();

@@ -598,7 +598,7 @@ const midaPer = (t, k) => t.mides[k] || (MUFI_PECES.midesDe(k).includes("mitja")
 const tecnicaPer = (t, k) => { const ok = MUFI_PECES.tecniquesDe(t.model, k); return ok.includes(t.tecniques[k]) ? t.tecniques[k] : ok[0]; };
 // Amplada del logo en cm per a cada tècnica i mida, i píxels que calen perquè surti bé (150 punts per polzada).
 const CM_LOGO = { petit: 10, mitja: 25, gran: 30 };
-const pxCal = (t, k) => (tecnicaPer(t, k) === "brodat" ? 0 : Math.round((t.model === "pantalo" ? 6 : CM_LOGO[midaPer(t, k)]) / 2.54 * 150));
+const pxCal = (t, k) => (tecnicaPer(t, k) === "brodat" ? 0 : Math.round((t.model === "pantalo" ? 6 : k === "maniga" || k === "manigad" ? 8 : CM_LOGO[midaPer(t, k)]) / 2.54 * 150));
 // Preu per peça del logo d'un lloc: amb 50 peces o més, el preu de volum.
 // Cada logo es fa a partir d'un mínim de peces amb el mateix logo (el proveïdor cobra un mínim per feina).
 const minimLloc = (t, k) => ((MARCATGE.tecniques[tecnicaPer(t, k)] || {})[midaPer(t, k)] || {}).peces || 0;
@@ -769,7 +769,7 @@ function afegeix(model) {
           el("h4", {}, p.posicions[k].nom, preuLloc(t, k, n) ? el("strong", {}, `+${euros(preuLloc(t, k, n))} per peça`) : ""),
           segment(`Tècnica: ${p.posicions[k].nom}`, tecniques.map(([v, x]) => [v, x.nom]), tec, v => { t.tecniques[k] = v; }),
           el("p", { className: "explica" }, P.TECNIQUES[tec].text),
-          segment(`Mida: ${p.posicions[k].nom}`, P.midesDe(k).map(m => [m, P.MIDES[m].nom, [P.TECNIQUES[tec].mides[m], preuDe(tec, m) ? `+${euros(preuDe(tec, m))}` : ""].filter(Boolean).join(" · ")]),
+          segment(`Mida: ${p.posicions[k].nom}`, P.midesDe(k).map(m => [m, P.MIDES[m].nom, [P.midaText(t.model, k, tec, m), preuDe(tec, m) ? `+${euros(preuDe(tec, m))}` : ""].filter(Boolean).join(" · ")]),
             midaPer(t, k), m => { t.mides[k] = m; }),
           (() => {
             // Si el logo és una imatge massa petita per a aquesta mida, es veurà borrós: millor una versió més gran o en vector.
