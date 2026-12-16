@@ -769,7 +769,7 @@ function afegeix(model) {
           el("h4", {}, p.posicions[k].nom, preuLloc(t, k, n) ? el("strong", {}, `+${euros(preuLloc(t, k, n))} per peça`) : ""),
           segment(`Tècnica: ${p.posicions[k].nom}`, tecniques.map(([v, x]) => [v, x.nom]), tec, v => { t.tecniques[k] = v; }),
           el("p", { className: "explica" }, P.TECNIQUES[tec].text),
-          segment(`Mida: ${p.posicions[k].nom}`, P.midesDe(k).map(m => [m, P.MIDES[m].nom, [P.midaText(t.model, k, tec, m), preuDe(tec, m) ? `+${euros(preuDe(tec, m))}` : ""].filter(Boolean).join(" · ")]),
+          segment(`Mida: ${p.posicions[k].nom}`, P.midesDe(k).map(m => [m, P.MIDES[m].nom, [(P.midaText ? P.midaText(t.model, k, tec, m) : P.TECNIQUES[tec].mides[m]), preuDe(tec, m) ? `+${euros(preuDe(tec, m))}` : ""].filter(Boolean).join(" · ")]),
             midaPer(t, k), m => { t.mides[k] = m; }),
           (() => {
             // Si el logo és una imatge massa petita per a aquesta mida, es veurà borrós: millor una versió més gran o en vector.
