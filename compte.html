@@ -108,6 +108,7 @@ tr.fila-logo td { color:var(--soft); font-size:.92em; }
 tr.fila-logo td:first-child { padding-left:18px; }
 .nota-logo { margin:10px 0 0; font-size:14px; color:var(--soft); }
 .nota-logo.avis-minim { color:#e8a13a; font-weight:600; }
+.avis-qualitat { margin:8px 0 0; font-size:13px; color:#e8a13a; }
 .unitats.llisa { margin-bottom:18px; }
 .capa-factura { position:fixed; inset:0; z-index:50; background:rgba(8,9,10,.92); display:flex; flex-direction:column; align-items:flex-end; gap:10px; padding:12px; }
 .capa-factura iframe { flex:1; width:100%; border:0; background:#eceae6; }
@@ -321,8 +322,20 @@ tr.fila-descompte td { font-weight:600; }
 <label>Escola, grup o equip (opcional)<input type="text" id="cGrup" autocomplete="organization" maxlength="120"></label>
 <label>Correu<input type="email" id="cCorreu" autocomplete="email" maxlength="200" required></label>
 <label>Telèfon<input type="tel" id="cTelefon" autocomplete="tel" maxlength="40" required></label>
+<label>Nom fiscal per a la factura (opcional)<input type="text" id="cRao" autocomplete="organization" maxlength="160" placeholder="Si la voleu a nom d'una escola, associació o empresa"></label>
+<label>NIF o CIF (opcional)<input type="text" id="cNif" maxlength="20" autocapitalize="characters"></label>
 <div class="trampa" aria-hidden="true"><input type="text" id="cLloc" tabindex="-1" autocomplete="off"></div>
 <label class="consent"><input type="checkbox" id="cConsent"><span>He llegit i accepto la <a href="privacitat.html" target="_blank">política de privacitat</a>.</span></label>
+</div>
+<div class="dades-convidat" id="dadesEntrega">
+<h2>On us ho enviem?</h2>
+<p class="nota">L'adreça on rebreu la roba.</p>
+<label>Adreça<input type="text" id="eAdreca" autocomplete="street-address" maxlength="200" required></label>
+<label>Codi postal<input type="text" id="eCp" autocomplete="postal-code" inputmode="numeric" maxlength="5" required></label>
+<label>Població<input type="text" id="ePoblacio" autocomplete="address-level2" maxlength="80" required></label>
+<label>Província<input type="text" id="eProvincia" autocomplete="address-level1" maxlength="80" required></label>
+<label>Qui ho rep (opcional)<input type="text" id="eNom" autocomplete="name" maxlength="120" placeholder="Si no ho poseu, a nom vostre"></label>
+<label>Telèfon per a l'entrega (opcional)<input type="tel" id="eTelefon" autocomplete="tel" maxlength="40"></label>
 </div>
 <label>Alguna cosa més? Per quan ho necessiteu, noms o números a l'esquena, dubtes…<textarea id="notes" rows="3" maxlength="2000"></textarea></label>
 <label>Codi de descompte (si en teniu)<input type="text" id="cupo" maxlength="30" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
@@ -533,6 +546,7 @@ async function mostraCompte() {
   if (peces) PREU_PECES = peces;
   LOGOS = logos || [];
   LOGO = k.logo ? { img: k.logo } : null;
+  PERFIL = k;
   $("hola").textContent = "Hola, " + (k.nom || "").split(" ")[0];
   $("qui").textContent = [k.grup, k.rao_social].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(" · ");
   // Les més noves a dalt.
@@ -554,7 +568,18 @@ const TALLES = {
 const TALLES_ROBA = ["S", "M", "L", "XL", "XXL"];
 let triades = [];
 // Comanda sense compte: els logos es queden al navegador (amb id negatiu) i s'envien amb la comanda.
-let convidat = false, properLogo = -1;
+let convidat = false, properLogo = -1, PERFIL = {};
+// Adreça d'entrega: obligatòria (el proveïdor envia la roba directament). Des del compte, ve omplerta amb la de facturació.
+const CAMPS_ENTREGA = { adreca: "eAdreca", cp: "eCp", poblacio: "ePoblacio", provincia: "eProvincia", nom: "eNom", telefon: "eTelefon" };
+function ompleEntrega(k) { for (const [c, id] of Object.entries(CAMPS_ENTREGA)) $(id).value = (c === "nom" || c === "telefon") ? "" : (k && k[c]) || ""; }
+function entregaValida(error) {
+  const e = Object.fromEntries(Object.entries(CAMPS_ENTREGA).map(([c, id]) => [c, $(id).value.trim()]));
+  if (!e.adreca) return error("Falta l'adreça on us enviem la roba.", $("eAdreca"));
+  if (!/^\d{5}$/.test(e.cp)) return error("El codi postal ha de tenir 5 números.", $("eCp"));
+  if (!e.poblacio) return error("Falta la població.", $("ePoblacio"));
+  if (!e.provincia) return error("Falta la província.", $("eProvincia"));
+  return e;
+}
 // Logo: un per a totes les peces (logoTots) o un per peça (t.logo_id).
 let modeLogo = "tots", logoTots = null;
 let PREU_LOGO = {};
@@ -569,7 +594,11 @@ const preuMarca = (r, n) => Math.ceil(Math.max(r.minim || 0, Math.max(1, n) * tr
 const nomTram = (trams, i) => (i < trams.length - 1 ? (trams[i + 1][0] - 1 === trams[i][0] ? `${trams[i][0]} u.` : `${trams[i][0]}–${trams[i + 1][0] - 1} u.`) : `${trams[i][0]} u. o més`);
 // Mida per defecte d'un lloc: la mitjana si hi cap; si no, la petita.
 const midaPer = (t, k) => t.mides[k] || (MUFI_PECES.midesDe(k).includes("mitja") ? "mitja" : "petit");
-const tecnicaPer = (t, k) => t.tecniques[k] || "estampat";
+// Només les tècniques que es poden fer en aquella peça i lloc; la primera, per defecte.
+const tecnicaPer = (t, k) => { const ok = MUFI_PECES.tecniquesDe(t.model, k); return ok.includes(t.tecniques[k]) ? t.tecniques[k] : ok[0]; };
+// Amplada del logo en cm per a cada tècnica i mida, i píxels que calen perquè surti bé (150 punts per polzada).
+const CM_LOGO = { petit: 10, mitja: 25, gran: 30 };
+const pxCal = (t, k) => (tecnicaPer(t, k) === "brodat" ? 0 : Math.round((t.model === "pantalo" ? 6 : CM_LOGO[midaPer(t, k)]) / 2.54 * 150));
 // Preu per peça del logo d'un lloc: amb 50 peces o més, el preu de volum.
 // Cada logo es fa a partir d'un mínim de peces amb el mateix logo (el proveïdor cobra un mínim per feina).
 const minimLloc = (t, k) => ((MARCATGE.tecniques[tecnicaPer(t, k)] || {})[midaPer(t, k)] || {}).peces || 0;
@@ -627,9 +656,11 @@ function pintaLogos() {
 function llegeix(fitxer) {
   return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => ko(new Error("No s'ha pogut llegir el fitxer.")); r.readAsDataURL(fitxer); });
 }
+let PX_LOGO = 0;
 async function miniaturaDe(url) {
   const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ko(new Error("Aquest fitxer no s'obre com a imatge.")); i.src = url; });
   let w = img.naturalWidth || 600, h = img.naturalHeight || 600;
+  PX_LOGO = /^data:image\/svg/.test(url) ? 0 : img.naturalWidth || 0;
   const k = Math.min(1, 600 / Math.max(w, h)); w = Math.max(1, Math.round(w * k)); h = Math.max(1, Math.round(h * k));
   const c = Object.assign(document.createElement("canvas"), { width: w, height: h });
   c.getContext("2d").drawImage(img, 0, 0, w, h);
@@ -650,6 +681,8 @@ async function pujaLogo(fitxer) {
     const f = convidat ? { id: properLogo--, nom: fitxer.name.replace(/\.[a-z0-9]{2,4}$/i, "") || "Logo", miniatura, tipus, dades: url.split(",")[1] }
       : await crida("logo", { nom: fitxer.name, tipus, dades: url.split(",")[1], miniatura });
     const primer = !VISIBLES().length;
+    // Amplada en píxels de la imatge (un SVG és vector: sempre surt bé).
+    if (PX_LOGO) f.px = PX_LOGO;
     LOGOS.unshift(f);
     LOGO = LOGO || { img: f.miniatura };
     if (modeLogo === "tots") logoTots = f.id;
@@ -730,14 +763,19 @@ function afegeix(model) {
     caixaMides.replaceChildren(...(t.posicions.length ? [el("span", {}, t.posicions.length > 1 ? "Com va cada logo" : "Com va el logo")] : []),
       ...t.posicions.map(k => {
         const tec = tecnicaPer(t, k), preus = MARCATGE.tecniques;
-        const tecniques = Object.entries(P.TECNIQUES).filter(([v]) => preus[v] || !Object.keys(preus).length);
+        const tecniques = Object.entries(P.TECNIQUES).filter(([v]) => P.tecniquesDe(t.model, k).includes(v) && (preus[v] || !Object.keys(preus).length));
         const preuDe = (v, m) => { const r = (preus[v] || {})[m]; return r ? preuMarca(r, Math.max(n, r.peces || 0)) : 0; };
         return el("div", { className: "lloc-marca" },
           el("h4", {}, p.posicions[k].nom, preuLloc(t, k, n) ? el("strong", {}, `+${euros(preuLloc(t, k, n))} per peça`) : ""),
           segment(`Tècnica: ${p.posicions[k].nom}`, tecniques.map(([v, x]) => [v, x.nom]), tec, v => { t.tecniques[k] = v; }),
           el("p", { className: "explica" }, P.TECNIQUES[tec].text),
           segment(`Mida: ${p.posicions[k].nom}`, P.midesDe(k).map(m => [m, P.MIDES[m].nom, [P.TECNIQUES[tec].mides[m], preuDe(tec, m) ? `+${euros(preuDe(tec, m))}` : ""].filter(Boolean).join(" · ")]),
-            midaPer(t, k), m => { t.mides[k] = m; }));
+            midaPer(t, k), m => { t.mides[k] = m; }),
+          (() => {
+            // Si el logo és una imatge massa petita per a aquesta mida, es veurà borrós: millor una versió més gran o en vector.
+            const f = LOGOS.find(x => x.id === logoDe(t)), cal = pxCal(t, k);
+            return f && f.px && cal && f.px < cal ? el("p", { className: "avis-qualitat" }, `El vostre logo fa ${f.px} px d'ample i a aquesta mida en necessitem uns ${cal.toLocaleString("ca-ES")}: sortiria borrós. Pugeu-lo més gran o en SVG, o feu-lo més petit.`) : "";
+          })());
       }));
   };
   const pintaLlocs = () => {
@@ -829,8 +867,10 @@ function obreNova(comConvidat) {
   $("dadesConvidat").hidden = !convidat;
   $("tornar").textContent = convidat ? "← Tornar" : "← Les meves comandes";
   $("blocLogo").querySelector("p").textContent = convidat
-    ? "Afegeix el logo que voleu a la roba (PNG, JPG, WEBP o SVG, fins a 5 MB). El guardem només per a aquesta comanda."
-    : "Afegeix el logo que voleu a la roba (PNG, JPG, WEBP o SVG, fins a 5 MB). Si el teniu en alta qualitat, millor.";
+    ? "Afegeix el logo que voleu a la roba (PNG, JPG, WEBP o SVG, fins a 5 MB). Millor en SVG o en una imatge gran (uns 2.000 px d'ample): així surt ben definit. El guardem només per a aquesta comanda."
+    : "Afegeix el logo que voleu a la roba (PNG, JPG, WEBP o SVG, fins a 5 MB). Millor en SVG o en una imatge gran (uns 2.000 px d'ample): així surt ben definit.";
+  ompleEntrega(convidat ? {} : PERFIL);
+  if (convidat) { $("cRao").value = ""; $("cNif").value = ""; }
   triades.forEach(t => t.tanca3d && t.tanca3d()); triades = []; $("triades").replaceChildren(); $("notes").value = ""; $("cupo").value = ""; $("msgCupo").textContent = ""; $("msgCupo").className = ""; $("msgNova").textContent = ""; $("msgNova").className = "";
   modeLogo = "tots"; logoTots = VISIBLES().length ? VISIBLES()[0].id : null; document.querySelector('input[name="modeLogo"][value="tots"]').checked = true;
   $("msgLogo").className = ""; $("msgLogo").textContent = "";
@@ -872,9 +912,11 @@ $("envia").onclick = async () => {
   const poques = triades.find(t => unitatsDe(t) < minimPeca(t));
   if (poques) { msg.className = "error"; msg.textContent = `Els logos es fan a partir de ${minimPeca(poques)} peces amb el mateix logo. A la ${MUFI_PECES.PECES[poques.model].nom.toLowerCase()} n'hi ha ${unitatsDe(poques)}: posa'n més o deixa-la llisa.`; return; }
   if (convidat) return enviaConvidat();
+  const entrega = entregaValida((t, camp) => { msg.className = "error"; msg.textContent = t; if (camp) camp.focus(); });
+  if (!entrega) return;
   $("envia").disabled = true; msg.className = ""; msg.textContent = "Enviant…";
   try {
-    await crida("comanda", { peces: triades.map(pecaEnviar), notes: $("notes").value.trim(), cupo: $("cupo").value.trim() });
+    await crida("comanda", { peces: triades.map(pecaEnviar), notes: $("notes").value.trim(), cupo: $("cupo").value.trim(), entrega });
     triades.forEach(t => t.tanca3d && t.tanca3d()); triades = [];
     await mostraCompte();
     $("avisFeta").replaceChildren(el("div", { className: "feta", role: "status" }, el("h2", {}, "Comanda enviada"),
@@ -894,14 +936,16 @@ async function enviaConvidat() {
   if (!nom) return error("Falta el teu nom.", $("cNom"));
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correu)) return error("Revisa el correu.", $("cCorreu"));
   if (!telefon) return error("Falta el telèfon.", $("cTelefon"));
+  const entrega = entregaValida(error);
+  if (!entrega) return;
   if (!$("cConsent").checked) return error("Cal acceptar la política de privacitat.", $("cConsent"));
   const usats = new Set(triades.map(logoDe).filter(id => id != null));
   const logos = LOGOS.filter(f => usats.has(f.id)).map(f => ({ clau: f.id, nom: f.nom, tipus: f.tipus, dades: f.dades, miniatura: f.miniatura }));
   $("envia").disabled = true; msg.className = ""; msg.textContent = "Enviant…";
   try {
     const r = await fetch(CRM + "/api/publica/comanda", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
-      client: { nom, grup: $("cGrup").value.trim(), correu, telefon }, consentiment: true, lloc: $("cLloc").value, logos,
-      peces: triades.map(pecaEnviar), notes: $("notes").value.trim(), cupo: $("cupo").value.trim() }) });
+      client: { nom, grup: $("cGrup").value.trim(), correu, telefon, rao_social: $("cRao").value.trim(), nif: $("cNif").value.trim() }, consentiment: true, lloc: $("cLloc").value, logos,
+      peces: triades.map(pecaEnviar), notes: $("notes").value.trim(), cupo: $("cupo").value.trim(), entrega }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || "No s'ha pogut enviar. Torna-ho a provar.");
     triades.forEach(t => t.tanca3d && t.tanca3d()); triades = []; convidat = false; LOGOS = [];

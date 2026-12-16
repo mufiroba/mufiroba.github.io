@@ -10,12 +10,14 @@
   };
 
   // Llocs del logo en % de la foto (x, y = centre; w = amplada; rot = graus).
+  // Són els mateixos llocs que el proveïdor sap marcar (el seu cotitzador, 17/12/2026): a la foto de davant,
+  // l'esquerra de qui la porta queda a la dreta de la foto.
   const SAMARRETA = (y, pit, maniga) => ({
     centre: { nom: 'Centre del pit', vista: 'davant', x: 50, y, w: 30 },
     pit: { nom: 'Pit esquerre', vista: 'davant', x: pit[0], y: pit[1], w: 10 },
-    maniga: { nom: 'Màniga', vista: 'davant', x: maniga[0], y: maniga[1], w: 8, rot: maniga[2] },
+    maniga: { nom: 'Màniga esquerra', vista: 'davant', x: maniga[0], y: maniga[1], w: 8, rot: maniga[2] },
+    manigad: { nom: 'Màniga dreta', vista: 'davant', x: 100 - maniga[0], y: maniga[1], w: 8, rot: -maniga[2] },
     esquena: { nom: 'Esquena', vista: 'darrere', x: 50, y: y - 2, w: 34 },
-    clatell: { nom: 'Clatell', vista: 'darrere', x: 50, y: 10, w: 11 },
   });
   const PECES = {
     samarreta: {
@@ -43,9 +45,9 @@
       posicions: {
         centre: { nom: 'Centre del pit', vista: 'davant', x: 50, y: 42, w: 30 },
         pit: { nom: 'Pit esquerre', vista: 'davant', x: 63, y: 28, w: 10 },
-        maniga: { nom: 'Màniga', vista: 'davant', x: 84, y: 56, w: 12, rot: 90 },
+        maniga: { nom: 'Màniga esquerra', vista: 'davant', x: 84, y: 56, w: 12, rot: 90 },
+        manigad: { nom: 'Màniga dreta', vista: 'davant', x: 16, y: 56, w: 12, rot: -90 },
         esquena: { nom: 'Esquena', vista: 'darrere', x: 50, y: 55, w: 34 },
-        caputxa: { nom: 'Caputxa', vista: 'darrere', x: 50, y: 17, w: 13 },
       },
     },
     pantalo: {
@@ -53,11 +55,10 @@
       descripcio: 'Pantaló jogger de felpa de 280 g (60% cotó, 40% polièster). Cintura elàstica amb cordó, butxaques amb cremallera i punys al turmell.',
       colors: { negre: ['02', '#1c1c1c'], mari: ['55', '#171b24'], jaspiat: ['58', '#9f9fa1'] },
       posicions: {
-        cuixa: { nom: 'Cuixa esquerra', vista: 'davant', x: 58, y: 25, w: 10 },
-        lateral: { nom: 'Lateral de la cama', vista: 'davant', x: 63, y: 45, w: 16, rot: 90 },
-        turmell: { nom: 'Turmell', vista: 'davant', x: 59, y: 87, w: 7 },
-        cul: { nom: 'Cul', vista: 'darrere', x: 58, y: 20, w: 10 },
-        cintura: { nom: 'Cintura darrere', vista: 'darrere', x: 50, y: 4, w: 10 },
+        cuixa: { nom: 'Cama esquerra (dalt)', vista: 'davant', x: 58, y: 25, w: 9 },
+        cuixad: { nom: 'Cama dreta (dalt)', vista: 'davant', x: 42, y: 25, w: 9 },
+        turmell: { nom: 'Cama esquerra (baix)', vista: 'davant', x: 59, y: 72, w: 7 },
+        turmelld: { nom: 'Cama dreta (baix)', vista: 'davant', x: 41, y: 72, w: 7 },
       },
     },
     gorra: {
@@ -102,7 +103,11 @@
     serigrafia: { nom: 'Serigrafia', text: 'Tinta plana d’un sol color. Surt a compte en comandes grans.', mides: { petit: '1 color', mitja: '1 color', gran: '1 color' } },
   };
   // Mida més gran que hi cap a cada lloc (al pit o a la màniga no hi cap un logo gran).
-  const MIDA_MAX = { centre: 'gran', esquena: 'gran', cul: 'mitja' };
+  const MIDA_MAX = { centre: 'gran', esquena: 'gran' };
+  // Tècniques que el proveïdor fa a cada peça i lloc (igual que tecniquesDe de src/index.js). La primera va per defecte.
+  // Gorra: només brodat. Pantaló: transfer o brodat. Dessuadora i mànigues: sense impressió directa.
+  const tecniquesDe = (model, lloc) => (model === 'gorra' ? ['brodat'] : model === 'pantalo' ? ['transfer', 'brodat']
+    : model === 'dessuadora' || lloc === 'maniga' || lloc === 'manigad' ? ['transfer', 'brodat', 'serigrafia'] : ['estampat', 'transfer', 'brodat', 'serigrafia']);
   const midesDe = (lloc) => Object.keys(MIDES).slice(0, Object.keys(MIDES).indexOf(MIDA_MAX[lloc] || 'petit') + 1);
   // Noms dels llocs; amb la tècnica i la mida, «Esquena (brodat gran)».
   const nomPosicions = (model, llista, mides, tecniques) => {
@@ -370,5 +375,5 @@
     return new Blob(trossos, { type: mime });
   }
 
-  window.MUFI_PECES = { COLORS, NOMS, PECES, MIDES, TECNIQUES, MIDA_MAX, midesDe, midaDe, colorDe, colorsDe, nomColor, foto, posicions, nomPosicions, pinta, vista, anima, grava };
+  window.MUFI_PECES = { COLORS, NOMS, PECES, MIDES, TECNIQUES, MIDA_MAX, tecniquesDe, midesDe, midaDe, colorDe, colorsDe, nomColor, foto, posicions, nomPosicions, pinta, vista, anima, grava };
 })();
