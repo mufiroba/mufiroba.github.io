@@ -3,21 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>mufi · Dancewear</title>
-<meta name="description" content="Roba de ball per a tu i per al teu equip. Menys soroll, més moviment.">
+<title>MUFIK | Roba personalitzada per a escoles de ball</title>
+<meta name="description" content="Dessuadores, samarretes i pantalons per a escoles i grups de ball, amb el vostre logo brodat o estampat. Prova el teu logo i demana pressupost.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://mufiroba.github.io/">
+<link rel="alternate" hreflang="ca" href="https://mufiroba.github.io/">
+<link rel="alternate" hreflang="es" href="https://mufiroba.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://mufiroba.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="mufi">
-<meta property="og:title" content="mufi · Dancewear">
-<meta property="og:description" content="Roba de ball per a tu i per al teu equip. Menys soroll, més moviment.">
+<meta property="og:site_name" content="MUFIK">
+<meta property="og:title" content="MUFIK | Roba personalitzada per a escoles de ball">
+<meta property="og:description" content="Dessuadores, samarretes i pantalons per a escoles i grups de ball, amb el vostre logo brodat o estampat. Prova el teu logo i demana pressupost.">
 <meta property="og:url" content="https://mufiroba.github.io/">
 <meta property="og:image" content="https://mufiroba.github.io/img/compartir.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/icona.png">
-<link rel="apple-touch-icon" href="img/icona.png">
-<meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="Web de mostra d'una marca premium de roba de ball. Té portada amb zoom en fer scroll, col·lecció que es desplaça de costat, carrusel d'equipacions i un personalitzador de logo i nom sobre fotos de les peces.">
+<link rel="icon" href="/img/icona.png">
+<link rel="apple-touch-icon" href="/img/icona.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mufiroba.github.io/#org", "name": "MUFIK", "url": "https://mufiroba.github.io/", "logo": "https://mufiroba.github.io/img/icona.png", "email": "mufikroba@gmail.com", "sameAs": ["https://www.instagram.com/mufikroba/"]}, {"@type": "WebSite", "@id": "https://mufiroba.github.io/#web", "name": "MUFIK", "url": "https://mufiroba.github.io/", "inLanguage": ["ca", "es"], "publisher": {"@id": "https://mufiroba.github.io/#org"}}]}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=DM+Sans:wght@300;400;500&display=swap">
 <style>
 :root { --bg:#08090A; --panel:#101214; --ink:#F2F0EC; --soft:#9C9B98; --line:rgba(242,240,236,.16); --glow:#7CF7C8; color-scheme:dark; }
@@ -65,7 +69,7 @@ nav a:hover { color:var(--glow); }
 .zoom .pin { background:#2c2c2d; display:flex; align-items:center; justify-content:center; }
 .shot { position:relative; height:92%; aspect-ratio:2/3; flex:none; transform-origin:50% 38.1%; }
 .shot img { width:100%; height:100%; -webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent); mask-image:radial-gradient(closest-side,#000 82%,transparent); }
-.shot svg { position:absolute; left:47.25%; top:37.5%; width:5.5%; height:auto; }
+.shot svg { position:absolute; left:46.65%; top:37.5%; width:6.7%; height:auto; }
 .step { position:absolute; left:clamp(20px,6vw,96px); bottom:9vh; max-width:min(420px,80vw); opacity:0; transition:opacity .35s, transform .35s; transform:translateY(16px); text-shadow:0 2px 18px #000; display:flex; flex-direction:column; gap:12px; }
 .step.on { opacity:1; transform:none; }
 
@@ -181,30 +185,51 @@ footer svg { width:78px; height:auto; color:var(--ink); }
   .hero .pin { position:relative; }
   .zoom { height:100vh; }
 }
+
+h1.eyebrow { font-family:inherit; font-size:15px; letter-spacing:.02em; text-transform:none; line-height:1.4; color:var(--ink); }
+.lema { font-family:'Tenor Sans', Georgia, serif; font-size:clamp(46px,8.4vw,128px); line-height:1.05; letter-spacing:-.01em; }
+.menu { display:none; }
+.idioma { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); white-space:nowrap; } .idioma:hover { color:var(--glow); }
+.que { padding-top:120px; padding-bottom:120px; }
+.llista { list-style:none; margin-top:40px; }
+.llista a { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:6px 40px; padding:24px 0; border-top:1px solid var(--line); }
+.llista li:last-child a { border-bottom:1px solid var(--line); }
+.llista a:hover h3 { color:var(--glow); } .llista p { color:var(--soft); font-size:16px; }
+.que > .btn { margin-top:36px; }
+@media (max-width:1100px) {
+  header nav { display:none; }
+  .menu { display:block; position:relative; } .menu summary { list-style:none; cursor:pointer; font-size:13px; padding:6px 0; } .menu summary::-webkit-details-marker { display:none; }
+  .menu div { position:absolute; left:0; top:calc(100% + 14px); width:min(270px,82vw); background:var(--panel); border:1px solid var(--line); padding:8px 0; }
+  .menu div a { display:block; padding:12px 20px; font-size:15px; }
+  header .compte-link { display:none; } header .idioma { margin-left:auto; }
+}
+@media (max-width:620px) { .llista a { grid-template-columns:1fr; } }
 </style>
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
 <header>
-<a href="#top" aria-label="Mufi, inici"><svg viewBox="0 0 345 113" fill="#F2F0EC" aria-label="Mufi"><path d="M0.00 72.61 L0.00 106.29 L13.74 106.29 L13.74 72.61Z"/><path d="M64.12 72.61 L64.12 106.29 L77.86 106.29 L77.86 72.61Z"/><path d="M127.98 72.61 L127.98 106.29 L141.72 106.29 L141.72 72.61Z"/><path d="M159.50 41.09 L159.50 72.48 L173.24 72.48 L173.24 41.09Z"/><path d="M229.28 41.09 L229.28 72.48 L243.02 72.48 L243.02 41.09Z"/><path d="M263.77 32.74 L263.77 106.29 L277.51 106.29 L277.51 32.74Z"/><path d="M296.50 13.74 L307.01 13.74 L307.01 0.00 L296.50 0.00Z"/><path d="M270.64 51.19 L303.78 51.19 L303.78 37.45 L270.64 37.45Z"/><path d="M329.51 41.09 L329.51 106.29 L343.25 106.29 L343.25 41.09Z"/><path d="M0.00 72.61 A38.93 38.93 0 0 1 77.86 72.61 L64.12 72.61 A25.19 25.19 0 0 0 13.74 72.61Z"/><path d="M64.12 72.61 A38.80 38.80 0 0 1 141.72 72.61 L127.98 72.61 A25.06 25.06 0 0 0 77.86 72.61Z"/><path d="M243.02 72.48 A41.76 41.76 0 0 1 159.50 72.48 L173.24 72.48 A28.02 28.02 0 0 0 229.28 72.48Z"/><path d="M263.77 32.74 A32.74 32.74 0 0 1 296.50 0.00 L296.50 13.74 A18.99 18.99 0 0 0 277.51 32.74Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M300.14 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M296.91 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M327.76 13.61 a8.62 8.62 0 1 0 17.24 0 a8.62 8.62 0 1 0 -17.24 0Z"/></svg></a>
-<nav><a href="#lab">Personalitza</a><a href="#colleccio">Col·lecció</a><a href="#equips">Equips</a><a href="#contacte">Contacte</a></nav>
-<a class="compte-link" href="compte.html" data-clic="El meu compte (capçalera)">El meu compte</a><a class="btn registre" href="registre.html" data-clic="Registra't (capçalera)">Registra't</a>
+<details class="menu"><summary>Menú</summary><div><a href="/roba-escoles-ball/">Escoles de ball</a><a href="/dessuadores-personalitzades/">Dessuadores</a><a href="/samarretes-personalitzades/">Samarretes</a><a href="/xandalls-ball/">Xandalls</a><a href="/equipacions-competicio-ball/">Competició</a><a href="/guies/">Guies</a><a href="/contacte/">Contacte</a><a href="/compte.html">El meu compte</a></div></details>
+<a href="#top" aria-label="MUFIK, inici"><svg xmlns="http://www.w3.org/2000/svg" viewBox="240.25 215.75 779.5 214" fill="none" stroke="currentColor" stroke-width="25.5" stroke-linecap="round" role="img" aria-label="MUFIK"><path d="M254 351.5L254 414 M373 351.5L373 414 M491.5 351.5L491.5 414 M550 293L550 351.25 M679.5 293L679.5 351.25 M743.5 277.5L743.5 414 M791.5 229.5L811 229.5 M743.5 299L805 299 M865.5 293L865.5 414 M932 229.5L932 414 M1002 293L932 358 M961 331L1006 414 M254.0 351.5A59.5 59.5 0 0 1 373.0 351.5 M373.0 351.5A59.25 59.25 0 0 1 491.5 351.5 M679.5 351.25A64.75 64.75 0 0 1 550.0 351.25 M743.5 277.5A48 48 0 0 1 791.5 229.5"/><circle cx="865.5" cy="242" r="16" fill="currentColor" stroke="none"/></svg></a>
+<nav><a href="/roba-escoles-ball/">Escoles de ball</a><a href="/dessuadores-personalitzades/">Dessuadores</a><a href="/samarretes-personalitzades/">Samarretes</a><a href="/guies/">Guies</a><a href="/contacte/">Contacte</a></nav>
+<a class="idioma" href="/es/" hreflang="es" aria-label="Castellano">ES</a>
+<a class="compte-link" href="/compte.html" data-clic="El meu compte (capçalera)" style="margin-left:0">El meu compte</a><a class="btn registre" href="/contacte/" data-clic="Pressupost (capçalera)">Pressupost</a>
 <div class="progress" id="progress"></div>
 </header>
 
 <section class="hero" id="top">
 <div class="pin">
-<img id="heroImg" src="img/hero.jpg" alt="Ballarina amb dessuadora negra Mufi">
+<img id="heroImg" src="/img/hero.jpg" alt="Ballarina amb dessuadora negra MUFIK">
 <div class="shade"></div>
 <div class="copy" id="heroCopy">
-<p class="eyebrow">Dancewear · Col·lecció 01</p>
-<h1>Menys soroll.<br>Més moviment.</h1>
+<h1 class="eyebrow">Roba personalitzada per a escoles i grups de ball</h1>
+<p class="lema">Menys soroll.<br>Més moviment.</p>
 <div class="row"><a class="btn solid" href="#colleccio">La col·lecció</a><a class="btn" href="#lab">Prova el teu logo</a></div>
 </div>
 </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div>mufi<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span>mufi<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span>mufi<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span>mufi<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span></div></div>
+<div class="ticker" aria-hidden="true"><div>MUFIK<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span>MUFIK<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span>MUFIK<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span>MUFIK<span>/</span>ASSAJA<span>/</span>COMPETEIX<span>/</span>BALLA<span>/</span></div></div>
 
 <section class="lab pad" id="lab">
 <p class="eyebrow">Laboratori</p>
@@ -220,7 +245,7 @@ footer svg { width:78px; height:auto; color:var(--ink); }
 <div class="group"><p class="eyebrow">Color</p><div class="opts" id="optsColor"></div></div>
 <div class="group"><p class="eyebrow">On va el logo (pots triar-ne més d'un)</p><div class="opts" id="optsPos"></div></div>
 <div class="group"><label class="eyebrow" for="file">El teu logo (no surt del teu aparell)</label><input id="file" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp"></div>
-<div class="group"><label class="eyebrow" for="name">O escriu el nom del grup</label><input id="name" type="text" maxlength="14" placeholder="mufi"></div>
+<div class="group"><label class="eyebrow" for="name">O escriu el nom del grup</label><input id="name" type="text" maxlength="14" placeholder="MUFIK"></div>
 <div class="group"><label class="eyebrow" for="size">Mida</label><div class="tria-mida" id="triaMida" hidden></div><input id="size" type="range" min="60" max="140" step="1" value="100"></div>
 <div class="group"><div class="row"><button type="button" class="btn solid" id="aplica">Aplica el logo</button></div><p class="nota" id="labMsg" role="status">Puja el logo o escriu el nom i prem «Aplica el logo».</p></div>
 <div class="group" id="demanaPressupost"><p class="nota">T'agrada com queda? Demana'ns un pressupost sense compromís amb aquesta peça i el teu logo. Et diem el preu i ho concretem amb tu.</p><div class="row"><button type="button" class="btn solid" id="obreProva" data-clic="Pressupost sense compromís (laboratori)">Demana pressupost sense compromís</button></div>
@@ -232,17 +257,19 @@ footer svg { width:78px; height:auto; color:var(--ink); }
 <label>Quantes peces, més o menys? (mínim 10)<input type="number" name="unitats" min="10" max="10000" inputmode="numeric" required></label>
 <label class="wide">Alguna cosa més? (opcional)<textarea name="notes" rows="2" maxlength="2000" placeholder="Per exemple: talles, colors o per quan ho necessiteu"></textarea></label>
 <div class="trampa" aria-hidden="true"><input type="text" name="lloc" tabindex="-1" autocomplete="off"></div>
-<label class="wide consent"><input type="checkbox" name="consentiment" required><span>He llegit i accepto la <a href="privacitat.html" target="_blank">política de privacitat</a>.</span></label>
+<label class="wide consent"><input type="checkbox" name="consentiment" required><span>He llegit i accepto la <a href="/privacitat.html" target="_blank">política de privacitat</a>.</span></label>
 <div class="wide"><button type="submit" class="btn solid" id="enviaProva">Enviar la petició</button><p class="nota" id="msgProva" role="status"></p></div>
-<p class="nota wide">Ja ho tens clar, amb talles i tot? <a href="compte.html#comanda" style="text-decoration:underline" data-clic="Comanda completa (laboratori)">Fes la comanda completa</a>.</p>
+<p class="nota wide">Ja ho tens clar, amb talles i tot? <a href="/compte.html#comanda" style="text-decoration:underline" data-clic="Comanda completa (laboratori)">Fes la comanda completa</a>.</p>
 </form></div>
 </div>
 </div>
 </section>
 
+<section class="que pad"><h2>Què fem</h2><ul class="llista"><li><a href="/roba-escoles-ball/"><h3>Roba per a escoles de ball</h3><p>Dessuadores, samarretes, pantalons i gorres amb el logo de la vostra escola. El vostre nom és el protagonista; el nostre queda a l'etiqueta.</p></a></li><li><a href="/dessuadores-personalitzades/"><h3>Dessuadores personalitzades per a grups</h3><p>Una dessuadora ampla i gruixuda, amb el vostre logo brodat o estampat. Per escalfar, per viatjar i per portar-la també fora de l'aula.</p></a></li><li><a href="/samarretes-personalitzades/"><h3>Samarretes personalitzades per a grups i escoles</h3><p>Tres talls per triar, tots de cotó, amb el logo del vostre grup. Per a classe, per al festival o per a tot l'equip d'un esdeveniment.</p></a></li><li><a href="/xandalls-ball/"><h3>Xandalls i pantalons de ball</h3><p>Pantalons còmodes per moure-s'hi de debò, sols o en conjunt amb la dessuadora, amb el logo del vostre grup.</p></a></li><li><a href="/equipacions-competicio-ball/"><h3>Equipacions per a grups de competició</h3><p>La roba que porteu quan no sou a l'escenari: a l'escalfament, a la grada, al viatge i a la foto de grup.</p></a></li></ul></section>
+
 <section class="zoom" id="zoom">
 <div class="pin">
-<div class="shot" id="shot"><img src="img/base.jpg" alt="Dessuadora negra Mufi"><svg viewBox="0 0 345 113" fill="#F2F0EC" aria-label="Mufi"><path d="M0.00 72.61 L0.00 106.29 L13.74 106.29 L13.74 72.61Z"/><path d="M64.12 72.61 L64.12 106.29 L77.86 106.29 L77.86 72.61Z"/><path d="M127.98 72.61 L127.98 106.29 L141.72 106.29 L141.72 72.61Z"/><path d="M159.50 41.09 L159.50 72.48 L173.24 72.48 L173.24 41.09Z"/><path d="M229.28 41.09 L229.28 72.48 L243.02 72.48 L243.02 41.09Z"/><path d="M263.77 32.74 L263.77 106.29 L277.51 106.29 L277.51 32.74Z"/><path d="M296.50 13.74 L307.01 13.74 L307.01 0.00 L296.50 0.00Z"/><path d="M270.64 51.19 L303.78 51.19 L303.78 37.45 L270.64 37.45Z"/><path d="M329.51 41.09 L329.51 106.29 L343.25 106.29 L343.25 41.09Z"/><path d="M0.00 72.61 A38.93 38.93 0 0 1 77.86 72.61 L64.12 72.61 A25.19 25.19 0 0 0 13.74 72.61Z"/><path d="M64.12 72.61 A38.80 38.80 0 0 1 141.72 72.61 L127.98 72.61 A25.06 25.06 0 0 0 77.86 72.61Z"/><path d="M243.02 72.48 A41.76 41.76 0 0 1 159.50 72.48 L173.24 72.48 A28.02 28.02 0 0 0 229.28 72.48Z"/><path d="M263.77 32.74 A32.74 32.74 0 0 1 296.50 0.00 L296.50 13.74 A18.99 18.99 0 0 0 277.51 32.74Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M300.14 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M296.91 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M327.76 13.61 a8.62 8.62 0 1 0 17.24 0 a8.62 8.62 0 1 0 -17.24 0Z"/></svg></div>
+<div class="shot" id="shot"><img src="/img/base.jpg" alt="Dessuadora negra MUFIK"><svg xmlns="http://www.w3.org/2000/svg" viewBox="240.25 215.75 779.5 214" fill="none" stroke="currentColor" stroke-width="25.5" stroke-linecap="round" role="img" aria-label="MUFIK"><path d="M254 351.5L254 414 M373 351.5L373 414 M491.5 351.5L491.5 414 M550 293L550 351.25 M679.5 293L679.5 351.25 M743.5 277.5L743.5 414 M791.5 229.5L811 229.5 M743.5 299L805 299 M865.5 293L865.5 414 M932 229.5L932 414 M1002 293L932 358 M961 331L1006 414 M254.0 351.5A59.5 59.5 0 0 1 373.0 351.5 M373.0 351.5A59.25 59.25 0 0 1 491.5 351.5 M679.5 351.25A64.75 64.75 0 0 1 550.0 351.25 M743.5 277.5A48 48 0 0 1 791.5 229.5"/><circle cx="865.5" cy="242" r="16" fill="currentColor" stroke="none"/></svg></div>
 <div class="step on"><p class="eyebrow">La peça</p><h2>Cotó amb cos</h2><p>Tall ample i còmode per assajar durant hores.</p></div>
 <div class="step"><p class="eyebrow">El detall</p><h2>Un logo que no crida</h2><p>Petit, centrat, i prou.</p></div>
 <div class="step"><p class="eyebrow">L'acabat</p><h2>Brodat</h2><p>La marca es veu quan t'hi acostes.</p></div>
@@ -251,25 +278,25 @@ footer svg { width:78px; height:auto; color:var(--ink); }
 
 <section class="slide" id="colleccio">
 <div class="pin">
-<div class="head pad"><div><p class="eyebrow">Col·lecció Mufi</p><h2>El més venut.</h2></div><p>Segueix baixant i la col·lecció passa de costat.</p></div>
+<div class="head pad"><div><p class="eyebrow">Col·lecció MUFIK</p><h2>Peces de base.</h2></div><p>Segueix baixant i la col·lecció passa de costat.</p></div>
 <div class="track" id="track">
-<article class="item"><div class="frame"><img src="img/dessuadora.jpg" alt="Dessuadora negra"></div><div class="meta"><h3>Dessuadora 01</h3><p>Negre</p></div></article>
-<article class="item"><div class="frame"><img src="img/samarreta.jpg" alt="Samarreta blanca"></div><div class="meta"><h3>Samarreta 01</h3><p>Blanc trencat</p></div></article>
-<article class="item"><div class="frame"><img src="img/xandall.jpg" alt="Xandall gris"></div><div class="meta"><h3>Xandall 01</h3><p>Gris pedra</p></div></article>
-<article class="item"><div class="frame"><img src="img/hero.jpg" alt="Conjunt negre posat" style="object-position:77% 30%"></div><div class="meta"><h3>Total black</h3><p>Conjunt</p></div></article>
+<article class="item"><div class="frame"><img src="/img/dessuadora.jpg" alt="Dessuadora negra"></div><div class="meta"><h3>Dessuadora 01</h3><p>Negre</p></div></article>
+<article class="item"><div class="frame"><img src="/img/samarreta.jpg" alt="Samarreta blanca"></div><div class="meta"><h3>Samarreta 01</h3><p>Blanc trencat</p></div></article>
+<article class="item"><div class="frame"><img src="/img/xandall.jpg" alt="Xandall gris"></div><div class="meta"><h3>Xandall 01</h3><p>Gris pedra</p></div></article>
+<article class="item"><div class="frame"><img src="/img/hero.jpg" alt="Conjunt negre posat" style="object-position:77% 30%"></div><div class="meta"><h3>Total black</h3><p>Conjunt</p></div></article>
 </div>
 </div>
 </section>
 
 <section class="teams pad" id="equips">
-<div class="head"><div><p class="eyebrow">Mufi per a escoles</p><h2>El vostre nom.<br>La nostra peça.</h2></div><p>El logo del grup és el protagonista. Mufi queda a l'etiqueta. A la imatge, l'equipació de MITU Studio.</p></div>
-<div class="big" id="big"><img id="bigImg" src="img/equip-mitu.jpg" alt="Tres ballarins amb dessuadores de MITU Studio"></div>
+<div class="head"><div><p class="eyebrow">MUFIK per a escoles</p><h2>El vostre nom.<br>La nostra peça.</h2></div><p>El logo del grup és el protagonista. MUFIK queda a l'etiqueta. A la imatge, un exemple amb el logo de MITU Studio.</p></div>
+<div class="big" id="big"><img id="bigImg" src="/img/equip-mitu.jpg" alt="Tres ballarins amb dessuadores de MITU Studio"></div>
 <div class="head"><h3>Equipacions</h3><div class="arrows"><button type="button" id="prev" aria-label="Anterior">&larr;</button><button type="button" id="next" aria-label="Següent">&rarr;</button></div></div>
 <div class="carousel" id="car">
-<article class="card"><div class="frame"><img src="img/esquena-mitu.jpg" alt="Esquena amb logo MITU Studio" style="object-position:50% 25%"></div><div class="meta"><h3>Esquena</h3><p>Estampat gran</p></div></article>
-<article class="card"><div class="frame"><img src="img/equip-mitu.jpg" alt="Equip amb logo al davant"></div><div class="meta"><h3>Tot el grup</h3><p>Davant</p></div></article>
-<article class="card"><div class="frame"><img src="img/dessuadora.jpg" alt="Dessuadora Mufi"></div><div class="meta"><h3>La base</h3><p>Dessuadora 01</p></div></article>
-<article class="card"><div class="frame"><img src="img/samarreta.jpg" alt="Samarreta Mufi"></div><div class="meta"><h3>La base</h3><p>Samarreta 01</p></div></article>
+<article class="card"><div class="frame"><img src="/img/esquena-mitu.jpg" alt="Esquena amb logo MITU Studio" style="object-position:50% 25%"></div><div class="meta"><h3>Esquena</h3><p>Estampat gran</p></div></article>
+<article class="card"><div class="frame"><img src="/img/equip-mitu.jpg" alt="Equip amb logo al davant"></div><div class="meta"><h3>Tot el grup</h3><p>Davant</p></div></article>
+<article class="card"><div class="frame"><img src="/img/dessuadora.jpg" alt="Dessuadora MUFIK"></div><div class="meta"><h3>La base</h3><p>Dessuadora 01</p></div></article>
+<article class="card"><div class="frame"><img src="/img/samarreta.jpg" alt="Samarreta MUFIK"></div><div class="meta"><h3>La base</h3><p>Samarreta 01</p></div></article>
 </div>
 </section>
 
@@ -277,8 +304,10 @@ footer svg { width:78px; height:auto; color:var(--ink); }
 <section class="how pad">
 <p class="eyebrow">Equips</p>
 <h2>De la idea a l'assaig</h2>
-<ol><li><p class="eyebrow">01</p><h3>Parlem</h3><p>Ens expliqueu el grup i què necessiteu.</p></li><li><p class="eyebrow">02</p><h3>Disseny</h3><p>Us enviem la proposta i l'aproveu.</p></li><li><p class="eyebrow">03</p><h3>Talles</h3><p>Mostrari per provar i un full amb talles i noms.</p></li><li><p class="eyebrow">04</p><h3>Reserva</h3><p>Paga i senyal per confirmar la comanda.</p></li><li><p class="eyebrow">05</p><h3>Producció</h3><p>Estampat o brodat i revisió peça a peça.</p></li><li><p class="eyebrow">06</p><h3>Entrega</h3><p>Tot el grup alhora.</p></li></ol>
+<ol><li><p class="eyebrow">01</p><h3>Parlem</h3><p>Ens expliqueu el grup i què necessiteu.</p></li><li><p class="eyebrow">02</p><h3>Disseny</h3><p>Us enviem la proposta i l'aproveu.</p></li><li><p class="eyebrow">03</p><h3>Talles</h3><p>Ens passeu un full amb talles i noms.</p></li><li><p class="eyebrow">04</p><h3>Reserva</h3><p>Paga i senyal per confirmar la comanda.</p></li><li><p class="eyebrow">05</p><h3>Producció</h3><p>Estampat o brodat i revisió peça a peça.</p></li><li><p class="eyebrow">06</p><h3>Entrega</h3><p>Tot el grup alhora.</p></li></ol>
 </section>
+
+<section class="que pad"><h2>Abans d’encarregar</h2><ul class="llista"><li><a href="/guies/encarregar-roba-escola-ball/"><h3>Com encarregar la roba de la teva escola de ball</h3><p>Un mètode senzill perquè la comanda no us mengi el curs: què decidir, en quin ordre i on se solen fer els errors.</p></a></li><li><a href="/guies/samarretes-festival-fi-curs/"><h3>Samarretes per al festival de fi de curs: calendari</h3><p>Si el festival és al juny, la conversa comença al gener. Aquest és l&#x27;ordre que us estalvia les presses de maig.</p></a></li><li><a href="/guies/dtf-o-serigrafia/"><h3>DTF o serigrafia: quina triar</h3><p>Resposta curta: molts colors o poques peces, DTF. Un sol color i moltes peces, serigrafia.</p></a></li></ul><a class="btn" href="/guies/">Totes les guies</a></section>
 
 <section class="contact pad" id="contacte">
 <div class="intro">
@@ -286,11 +315,11 @@ footer svg { width:78px; height:auto; color:var(--ink); }
 <h2>Parlem del teu equip</h2>
 <p>Explica'ns quants sou i què teniu al cap. Et responem amb una proposta.</p>
 <dl>
-<div><dt class="eyebrow">Correu</dt><dd><a href="mailto:mufiroba@gmail.com">mufiroba@gmail.com</a></dd></div>
-<div><dt class="eyebrow">Instagram</dt><dd>@mufidancewear</dd></div>
+<div><dt class="eyebrow">Correu</dt><dd><a href="mailto:mufikroba@gmail.com">mufikroba@gmail.com</a></dd></div>
+<div><dt class="eyebrow">Instagram</dt><dd><a href="https://www.instagram.com/mufikroba/">@mufikroba</a></dd></div>
 </dl>
-<p>Ja treballem junts? <a href="registre.html" style="text-decoration:underline">Dona't d'alta com a client</a> amb les dades de facturació.</p>
-<p>Ja sabeu què voleu? <a href="compte.html#comanda" style="text-decoration:underline" data-clic="Comanda sense compte (contacte)">Fes la comanda sense registrar-te</a>.</p>
+<p>Ja treballem junts? <a href="/registre.html" style="text-decoration:underline">Dona't d'alta com a client</a> amb les dades de facturació.</p>
+<p>Ja sabeu què voleu? <a href="/compte.html#comanda" style="text-decoration:underline" data-clic="Comanda sense compte (contacte)">Fes la comanda sense registrar-te</a>.</p>
 </div>
 <form id="form">
 <label>Nom<input type="text" name="nom" autocomplete="name" required></label>
@@ -299,7 +328,7 @@ footer svg { width:78px; height:auto; color:var(--ink); }
 <label>Escola o grup (opcional)<input type="text" name="grup" autocomplete="organization"></label>
 <label class="wide">Missatge<textarea name="missatge" rows="3" required></textarea></label>
 <div class="trampa" aria-hidden="true"><input type="text" name="web" tabindex="-1" autocomplete="off"></div>
-<label class="wide consent"><input type="checkbox" name="consentiment" required><span>He llegit i accepto la <a href="privacitat.html" target="_blank">política de privacitat</a>.</span></label>
+<label class="wide consent"><input type="checkbox" name="consentiment" required><span>He llegit i accepto la <a href="/privacitat.html" target="_blank">política de privacitat</a>.</span></label>
 <div class="wide"><button type="submit" class="btn solid" id="ask">Enviar</button><p id="msg" role="status"></p></div>
 </form>
 </section>
@@ -307,19 +336,16 @@ footer svg { width:78px; height:auto; color:var(--ink); }
 <section class="faq pad">
 <h2>Preguntes freqüents</h2>
 <div>
-<details name="faq"><summary>Hi ha una comanda mínima?</summary><p>Depèn de la peça i de la tècnica. T'ho indiquem al pressupost, abans que decideixis res.</p></details>
-<details name="faq"><summary>Podem posar el logo de la nostra escola?</summary><p>Sí. El vostre logo és el protagonista, brodat o estampat, i Mufi queda a l'etiqueta.</p></details>
+<details name="faq"><summary>Hi ha una comanda mínima?</summary><p>Sí: 10 peces amb el mateix logo. Podeu barrejar talles, colors i models.</p></details>
+<details name="faq"><summary>Podem posar el logo de la nostra escola?</summary><p>Sí. El vostre logo és el protagonista, brodat o estampat, i MUFIK queda a l'etiqueta.</p></details>
 <details name="faq"><summary>Quant triga una comanda?</summary><p>Depèn de la quantitat i de la personalització. La data d'entrega es confirma abans de produir.</p></details>
-<details name="faq"><summary>Puc provar les talles abans?</summary><p>La idea és deixar-vos un mostrari de talles perquè tothom encerti la seva.</p></details>
 <details name="faq"><summary>Es pot posar el nom de cada ballarí?</summary><p>Sí, es pot personalitzar peça per peça. Ens passeu la llista de noms i talles.</p></details>
 </div>
 </section>
 
-<footer class="pad">
-<div class="row"><svg viewBox="0 0 345 113" fill="#F2F0EC" aria-label="Mufi"><path d="M0.00 72.61 L0.00 106.29 L13.74 106.29 L13.74 72.61Z"/><path d="M64.12 72.61 L64.12 106.29 L77.86 106.29 L77.86 72.61Z"/><path d="M127.98 72.61 L127.98 106.29 L141.72 106.29 L141.72 72.61Z"/><path d="M159.50 41.09 L159.50 72.48 L173.24 72.48 L173.24 41.09Z"/><path d="M229.28 41.09 L229.28 72.48 L243.02 72.48 L243.02 41.09Z"/><path d="M263.77 32.74 L263.77 106.29 L277.51 106.29 L277.51 32.74Z"/><path d="M296.50 13.74 L307.01 13.74 L307.01 0.00 L296.50 0.00Z"/><path d="M270.64 51.19 L303.78 51.19 L303.78 37.45 L270.64 37.45Z"/><path d="M329.51 41.09 L329.51 106.29 L343.25 106.29 L343.25 41.09Z"/><path d="M0.00 72.61 A38.93 38.93 0 0 1 77.86 72.61 L64.12 72.61 A25.19 25.19 0 0 0 13.74 72.61Z"/><path d="M64.12 72.61 A38.80 38.80 0 0 1 141.72 72.61 L127.98 72.61 A25.06 25.06 0 0 0 77.86 72.61Z"/><path d="M243.02 72.48 A41.76 41.76 0 0 1 159.50 72.48 L173.24 72.48 A28.02 28.02 0 0 0 229.28 72.48Z"/><path d="M263.77 32.74 A32.74 32.74 0 0 1 296.50 0.00 L296.50 13.74 A18.99 18.99 0 0 0 277.51 32.74Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M300.14 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M296.91 44.32 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 41.09 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M329.51 106.29 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M0.00 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M64.12 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M127.98 72.61 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M229.28 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M159.50 72.48 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M263.77 32.74 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M289.63 6.87 a6.87 6.87 0 1 0 13.74 0 a6.87 6.87 0 1 0 -13.74 0Z"/><path d="M327.76 13.61 a8.62 8.62 0 1 0 17.24 0 a8.62 8.62 0 1 0 -17.24 0Z"/></svg><p>@mufidancewear · mufi.shop · <a href="privacitat.html">Privacitat</a></p><p>Web de mostra. Imatges generades amb IA, encara no són productes reals.</p></div>
-</footer>
+<footer class="pad"><div class="row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="240.25 215.75 779.5 214" fill="none" stroke="currentColor" stroke-width="25.5" stroke-linecap="round" role="img" aria-label="MUFIK"><path d="M254 351.5L254 414 M373 351.5L373 414 M491.5 351.5L491.5 414 M550 293L550 351.25 M679.5 293L679.5 351.25 M743.5 277.5L743.5 414 M791.5 229.5L811 229.5 M743.5 299L805 299 M865.5 293L865.5 414 M932 229.5L932 414 M1002 293L932 358 M961 331L1006 414 M254.0 351.5A59.5 59.5 0 0 1 373.0 351.5 M373.0 351.5A59.25 59.25 0 0 1 491.5 351.5 M679.5 351.25A64.75 64.75 0 0 1 550.0 351.25 M743.5 277.5A48 48 0 0 1 791.5 229.5"/><circle cx="865.5" cy="242" r="16" fill="currentColor" stroke="none"/></svg><p><a href="https://www.instagram.com/mufikroba/">@mufikroba</a> · <a href="/com-funciona/">Com funciona</a> · <a href="/qui-som/">Qui som</a> · <a href="/privacitat.html">Privacitat</a></p><p>Algunes imatges d'ambient de la portada són il·lustratives i estan fetes amb IA.</p></div></footer>
 
-<script src="peces.js"></script>
+<script src="/peces.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -452,7 +478,7 @@ $("aplica").onclick = () => {
 };
 pintaLab();
 // El formulari entra directament al CRM de Mufi.
-const CRM = location.hostname === "localhost" ? "http://localhost:8788" : "https://mufi-crm.netlify.app";
+const CRM = ["localhost","127.0.0.1"].includes(location.hostname) ? "http://localhost:8788" : "https://mufi-crm.netlify.app";
 // Pressupost sense compromís des del laboratori: arriba al CRM com a «Pressupost de prova» amb la peça, el color, els llocs i el logo.
 $("obreProva").onclick = () => { $("formProva").hidden = false; $("formProva").nom.focus(); };
 const midaNom = f => (f < 0.85 ? "petit" : f > 1.15 ? "gran" : "mitja");
@@ -493,7 +519,7 @@ $("formProva").onsubmit = async e => {
     msg.textContent = "";
     $("demanaPressupost").querySelector(".nota").textContent = "Rebut! Et preparem el pressupost i et diem alguna cosa aviat per correu o per telèfon.";
   } catch (err) {
-    msg.textContent = (err.name === "Error" && err.message) || "No s'ha pogut enviar. Escriu-nos a mufiroba@gmail.com.";
+    msg.textContent = (err.name === "Error" && err.message) || "No s'ha pogut enviar. Escriu-nos a mufikroba@gmail.com.";
   }
   $("enviaProva").disabled = false;
 };
@@ -509,7 +535,7 @@ $("form").onsubmit = async e => {
     f.reset();
     $("msg").textContent = "Rebut. Et responem aviat.";
   } catch (err) {
-    $("msg").textContent = (err.name === "Error" && err.message) || "No s'ha pogut enviar. Escriu-nos a mufiroba@gmail.com.";
+    $("msg").textContent = (err.name === "Error" && err.message) || "No s'ha pogut enviar. Escriu-nos a mufikroba@gmail.com.";
   }
   $("ask").disabled = false;
 };
