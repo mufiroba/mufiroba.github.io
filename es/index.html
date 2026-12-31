@@ -332,7 +332,7 @@ $("formProva").onsubmit = async e => {
     }
     const peca = { model: lab.peca, color: lab.color, posicions: lab.pos, mides: Object.fromEntries(lab.pos.map(k => [k, midaNom(escalaDe(k))])), talles: { "Per decidir": unitats }, logo_id: lab.logo ? -1 : null };
     const r = await fetch(CRM + "/api/publica/comanda", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
-      tipus: "prova", client: { nom, grup: f.grup.value.trim(), correu, telefon }, consentiment: true, lloc: f.lloc.value, logos,
+      idioma: "es", tipus: "prova", client: { nom, grup: f.grup.value.trim(), correu, telefon }, consentiment: true, lloc: f.lloc.value, logos,
       text_logo: lab.logo ? "" : text, peces: [peca], notes: f.notes.value.trim() }) });
     if (!r.ok) throw new Error(TR((await r.json().catch(() => ({}))).error));
     f.reset(); f.hidden = true;
@@ -348,7 +348,7 @@ $("formProva").onsubmit = async e => {
 $("form").onsubmit = async e => {
   e.preventDefault();
   const f = e.target, data = Object.fromEntries(new FormData(f));
-  data.consentiment = f.consentiment.checked;
+  data.consentiment = f.consentiment.checked; data.idioma = "es";
   $("ask").disabled = true;
   $("msg").textContent = "Enviando…";
   try {

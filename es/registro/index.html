@@ -184,8 +184,6 @@ const TR = t => {
 };
 const MESOS_ES = { gener: "enero", febrer: "febrero", març: "marzo", abril: "abril", maig: "mayo", juny: "junio", juliol: "julio", agost: "agosto", setembre: "septiembre", octubre: "octubre", novembre: "noviembre", desembre: "diciembre" };
 const TITOL = t => { const m = /^Comanda (?:del compte · )?(\d+) (?:de |d[’'])(\p{L}+)$/u.exec(t || ""); return m && MESOS_ES[m[2]] ? `Pedido ${m[1]} de ${MESOS_ES[m[2]]}` : t || "Pedido"; };
-// Al CRM es veu que aquest client ve de la web en castellà.
-const NOTA = t => ["[Web en castellà: respon-li en castellà]", t].filter(Boolean).join("\n");
 const error = t => { msg.textContent = t; msg.className = "error"; };
 f.onsubmit = async e => {
   e.preventDefault();
@@ -195,7 +193,7 @@ f.onsubmit = async e => {
   if (f.contrasenya.value.length < 10) { f.contrasenya.focus(); return error("La contraseña debe tener al menos 10 caracteres."); }
   if (f.contrasenya.value !== f.contrasenya2.value) { f.contrasenya2.focus(); return error("Las dos contraseñas no coinciden."); }
   const dades = Object.fromEntries(new FormData(f));
-  delete dades.contrasenya2; dades.comentari = NOTA(dades.comentari || "");
+  delete dades.contrasenya2; dades.idioma = "es";
   dades.consentiment = f.consentiment.checked;
   boto.disabled = true;
   msg.className = "";

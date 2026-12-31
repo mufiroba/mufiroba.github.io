@@ -393,8 +393,6 @@ const TR = t => {
 };
 const MESOS_ES = { gener: "enero", febrer: "febrero", març: "marzo", abril: "abril", maig: "mayo", juny: "junio", juliol: "julio", agost: "agosto", setembre: "septiembre", octubre: "octubre", novembre: "noviembre", desembre: "diciembre" };
 const TITOL = t => { const m = /^Comanda (?:del compte · )?(\d+) (?:de |d[’'])(\p{L}+)$/u.exec(t || ""); return m && MESOS_ES[m[2]] ? `Pedido ${m[1]} de ${MESOS_ES[m[2]]}` : t || "Pedido"; };
-// Al CRM es veu que aquest client ve de la web en castellà.
-const NOTA = t => ["[Web en castellà: respon-li en castellà]", t].filter(Boolean).join("\n");
 let token = localStorage.getItem("mufi-compte") || "";
 
 async function crida(accio, cos) {
@@ -938,7 +936,7 @@ $("envia").onclick = async () => {
   if (!entrega) return;
   $("envia").disabled = true; msg.className = ""; msg.textContent = "Enviando…";
   try {
-    await crida("comanda", { peces: triades.map(pecaEnviar), notes: NOTA($("notes").value.trim()), cupo: $("cupo").value.trim(), entrega });
+    await crida("comanda", { peces: triades.map(pecaEnviar), notes: $("notes").value.trim(), idioma: "es", cupo: $("cupo").value.trim(), entrega });
     triades.forEach(t => t.tanca3d && t.tanca3d()); triades = [];
     await mostraCompte();
     $("avisFeta").replaceChildren(el("div", { className: "feta", role: "status" }, el("h2", {}, "Pedido enviado"),
@@ -967,7 +965,7 @@ async function enviaConvidat() {
   try {
     const r = await fetch(CRM + "/api/publica/comanda", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
       client: { nom, grup: $("cGrup").value.trim(), correu, telefon, rao_social: $("cRao").value.trim(), nif: $("cNif").value.trim() }, consentiment: true, lloc: $("cLloc").value, logos,
-      peces: triades.map(pecaEnviar), notes: NOTA($("notes").value.trim()), cupo: $("cupo").value.trim(), entrega }) });
+      peces: triades.map(pecaEnviar), notes: $("notes").value.trim(), idioma: "es", cupo: $("cupo").value.trim(), entrega }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(TR(d.error) || "No se ha podido enviar. Vuelve a intentarlo.");
     triades.forEach(t => t.tanca3d && t.tanca3d()); triades = []; convidat = false; LOGOS = [];

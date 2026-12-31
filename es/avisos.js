@@ -15,5 +15,3 @@ const TR = t => {
 };
 const MESOS_ES = { gener: "enero", febrer: "febrero", març: "marzo", abril: "abril", maig: "mayo", juny: "junio", juliol: "julio", agost: "agosto", setembre: "septiembre", octubre: "octubre", novembre: "noviembre", desembre: "diciembre" };
 const TITOL = t => { const m = /^Comanda (?:del compte · )?(\d+) (?:de |d[’'])(\p{L}+)$/u.exec(t || ""); return m && MESOS_ES[m[2]] ? `Pedido ${m[1]} de ${MESOS_ES[m[2]]}` : t || "Pedido"; };
-// Al CRM es veu que aquest client ve de la web en castellà.
-const NOTA = t => ["[Web en castellà: respon-li en castellà]", t].filter(Boolean).join("\n");

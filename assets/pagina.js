@@ -10,7 +10,7 @@
     d.consentiment = f.consentiment.checked;
     b.disabled = true; m.textContent = es ? "Enviando…" : "Enviant…";
     try {
-      const r = await fetch(CRM + "/api/publica/contacte", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) });
+      const r = await fetch(CRM + "/api/publica/contacte", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...d, idioma: document.documentElement.lang === "es" ? "es" : "ca" }) });
       if (!r.ok) throw 0;
       f.reset(); m.textContent = es ? "Recibido. Te respondemos pronto." : "Rebut. Et responem aviat.";
     } catch { m.textContent = es ? "No se ha podido enviar. Escríbenos a mufikroba@gmail.com." : "No s'ha pogut enviar. Escriu-nos a mufikroba@gmail.com."; }
