@@ -92,15 +92,15 @@
 
   const posicions = (model, llista) => (Array.isArray(llista) ? llista : String(llista || '').split(',')).filter((k) => PECES[model] && PECES[model].posicions[k]);
   // Mida del logo a cada lloc: «centre:petit,esquena:gran» o { centre: 'petit' }. Sense mida, el normal (mitjà).
-  const MIDES = { petit: { nom: 'Petit', f: 0.7 }, mitja: { nom: 'Mitjà', f: 1 }, gran: { nom: 'Gran', f: 1.35 } };
+  const MIDES = { petit: { nom: 'Pequeño', f: 0.7 }, mitja: { nom: 'Mediano', f: 1 }, gran: { nom: 'Grande', f: 1.35 } };
   const midaDe = (mides) => (mides && typeof mides === 'object' ? mides
     : Object.fromEntries(String(mides || '').split(',').filter(Boolean).map((x) => x.split(':'))));
   // Tècniques per marcar el logo (han de coincidir amb TECNIQUES de src/index.js) i què vol dir cada mida.
   const TECNIQUES = {
-    estampat: { nom: 'Estampat', text: 'Impressió directa a tot color. Ideal per a logos amb degradats o fotos.', mides: { petit: '10 × 10 cm', mitja: '25 × 25 cm', gran: '30 × 40 cm' } },
-    brodat: { nom: 'Brodat', text: 'Fil cosit a la peça: queda en relleu i dura per sempre. Per a logos senzills.', mides: { petit: 'fins a 8 cm', mitja: 'fins a 12 cm', gran: 'fins a 20 cm' } },
-    transfer: { nom: 'Transfer', text: 'Làmina termoenganxada a tot color. Colors molt vius, també sobre peces fosques.', mides: { petit: '10 × 10 cm', mitja: '25 × 25 cm', gran: '30 × 40 cm' } },
-    serigrafia: { nom: 'Serigrafia', text: 'Tinta plana d’un sol color. Surt a compte en comandes grans.', mides: { petit: '1 color', mitja: '1 color', gran: '1 color' } },
+    estampat: { nom: 'Estampado', text: 'Impresión directa a todo color. Ideal para logos con degradados o fotos.', mides: { petit: '10 × 10 cm', mitja: '25 × 25 cm', gran: '30 × 40 cm' } },
+    brodat: { nom: 'Bordado', text: 'Hilo cosido a la prenda: queda en relieve y dura para siempre. Para logos sencillos.', mides: { petit: 'hasta 8 cm', mitja: 'hasta 12 cm', gran: 'hasta 20 cm' } },
+    transfer: { nom: 'Transfer', text: 'Lámina termopegada a todo color. Colores muy vivos, también sobre prendas oscuras.', mides: { petit: '10 × 10 cm', mitja: '25 × 25 cm', gran: '30 × 40 cm' } },
+    serigrafia: { nom: 'Serigrafía', text: 'Tinta plana de un solo color. Sale a cuenta en pedidos grandes.', mides: { petit: '1 color', mitja: '1 color', gran: '1 color' } },
   };
   // Mida més gran que hi cap a cada lloc (al pit o a la màniga no hi cap un logo gran).
   const MIDA_MAX = { centre: 'gran', esquena: 'gran' };
@@ -109,9 +109,9 @@
   const tecniquesDe = (model, lloc) => (model === 'gorra' ? ['brodat'] : model === 'pantalo' ? ['transfer', 'brodat']
     : model === 'dessuadora' || lloc === 'maniga' || lloc === 'manigad' ? ['transfer', 'brodat', 'serigrafia'] : ['estampat', 'transfer', 'brodat', 'serigrafia']);
   // Mida que deixa el proveïdor en alguns llocs, més petita que la general de la tècnica.
-  const midaText = (model, lloc, tec, mida) => (tec === 'transfer' && model === 'pantalo' ? 'fins a 6 × 6 cm'
-    : tec === 'transfer' && (lloc === 'maniga' || lloc === 'manigad') ? 'fins a 8 × 9 cm'
-    : tec === 'brodat' && model === 'gorra' ? 'fins a 9 × 5 cm' : TECNIQUES[tec].mides[mida]);
+  const midaText = (model, lloc, tec, mida) => (tec === 'transfer' && model === 'pantalo' ? 'hasta 6 × 6 cm'
+    : tec === 'transfer' && (lloc === 'maniga' || lloc === 'manigad') ? 'hasta 8 × 9 cm'
+    : tec === 'brodat' && model === 'gorra' ? 'hasta 9 × 5 cm' : TECNIQUES[tec].mides[mida]);
   const midesDe = (lloc) => Object.keys(MIDES).slice(0, Object.keys(MIDES).indexOf(MIDA_MAX[lloc] || 'petit') + 1);
   // Noms dels llocs; amb la tècnica i la mida, «Esquena (brodat gran)».
   const nomPosicions = (model, llista, mides, tecniques) => {
