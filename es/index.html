@@ -22,190 +22,7 @@
 <link rel="apple-touch-icon" href="/img/icona.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mufik.es/#org", "name": "MUFIK", "url": "https://mufik.es/", "logo": "https://mufik.es/img/icona.png", "email": "mufikroba@gmail.com", "sameAs": ["https://www.instagram.com/mufikroba/"]}, {"@type": "WebSite", "@id": "https://mufik.es/#web", "name": "MUFIK", "url": "https://mufik.es/", "inLanguage": ["ca", "es"], "publisher": {"@id": "https://mufik.es/#org"}}]}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=DM+Sans:wght@300;400;500&display=swap">
-<style>
-:root { --bg:#08090A; --panel:#101214; --ink:#F2F0EC; --soft:#9C9B98; --line:rgba(242,240,236,.16); --glow:#7CF7C8; color-scheme:dark; }
-* { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; }
-body { background:var(--bg); color:var(--ink); font:300 17px/1.6 'DM Sans', Arial, sans-serif; overflow-x:clip; }
-h1,h2,h3 { font-family:'Tenor Sans', Georgia, serif; font-weight:400; line-height:1.05; text-wrap:balance; }
-h1 { font-size:clamp(46px,8.4vw,128px); letter-spacing:-.01em; }
-h2 { font-size:clamp(34px,5.4vw,76px); }
-h3 { font-size:clamp(20px,2vw,28px); }
-img { display:block; max-width:100%; }
-a { color:inherit; text-decoration:none; }
-:focus-visible { outline:2px solid var(--glow); outline-offset:3px; }
-.eyebrow { font-size:12px; letter-spacing:.36em; text-transform:uppercase; color:var(--soft); }
-.pad { padding-left:clamp(20px,6vw,96px); padding-right:clamp(20px,6vw,96px); }
-
-header { position:fixed; inset:0 0 auto 0; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:18px clamp(20px,6vw,96px); background:rgba(8,9,10,.55); backdrop-filter:blur(14px); border-bottom:1px solid var(--line); }
-header svg { width:78px; height:auto; display:block; }
-.btn.registre { padding:11px 18px; font-size:12px; }
-.compte-link { margin-left:auto; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); white-space:nowrap; }
-.compte-link:hover { color:var(--glow); }
-header nav + .compte-link { margin-left:0; }
-nav { display:flex; gap:32px; font-size:13px; letter-spacing:.18em; text-transform:uppercase; }
-nav a:hover { color:var(--glow); }
-.progress { position:absolute; left:0; bottom:-1px; height:1px; width:100%; background:var(--glow); transform-origin:left; transform:scaleX(0); }
-
-.btn { display:inline-block; font:400 13px 'DM Sans', Arial, sans-serif; letter-spacing:.2em; text-transform:uppercase; padding:17px 30px; border:1px solid var(--ink); background:transparent; color:var(--ink); cursor:pointer; transition:background .25s,color .25s; }
-.btn:hover, .btn.solid { background:var(--ink); color:var(--bg); }
-.btn.solid:hover { background:var(--glow); border-color:var(--glow); }
-
-.hero { height:210vh; position:relative; }
-.pin { position:sticky; top:0; height:100vh; height:100svh; overflow:hidden; }
-.hero .pin { background:#0b0c0f; }
-.hero img { position:absolute; left:0; right:0; bottom:0; top:72px; width:100%; height:calc(100% - 72px); object-fit:cover; object-position:76% 0%; transform-origin:75% 10%; will-change:transform; }
-.hero .shade { position:absolute; inset:0; background:linear-gradient(90deg,rgba(8,9,10,.85),rgba(8,9,10,.2) 60%,transparent); }
-.hero .copy { position:absolute; left:clamp(20px,6vw,96px); right:20px; bottom:11vh; display:flex; flex-direction:column; gap:26px; align-items:flex-start; max-width:860px; will-change:transform,opacity; }
-.hero .row { display:flex; flex-wrap:wrap; gap:12px; }
-
-.ticker { overflow:hidden; border-block:1px solid var(--line); padding:18px 0; white-space:nowrap; }
-.ticker div { display:inline-block; font-family:'Tenor Sans', serif; font-size:clamp(20px,2.6vw,34px); letter-spacing:.14em; animation:run 32s linear infinite; }
-.ticker span { margin:0 28px; color:var(--soft); }
-@keyframes run { to { transform:translateX(-50%); } }
-
-.zoom { height:340vh; position:relative; }
-.zoom .pin { background:#2c2c2d; display:flex; align-items:center; justify-content:center; }
-.shot { position:relative; height:92%; aspect-ratio:2/3; flex:none; transform-origin:50% 38.1%; }
-.shot img { width:100%; height:100%; -webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent); mask-image:radial-gradient(closest-side,#000 82%,transparent); }
-.shot svg { position:absolute; left:46.65%; top:37.5%; width:6.7%; height:auto; }
-.step { position:absolute; left:clamp(20px,6vw,96px); bottom:9vh; max-width:min(420px,80vw); opacity:0; transition:opacity .35s, transform .35s; transform:translateY(16px); text-shadow:0 2px 18px #000; display:flex; flex-direction:column; gap:12px; }
-.step.on { opacity:1; transform:none; }
-
-.slide { position:relative; }
-.slide .pin { display:flex; flex-direction:column; justify-content:center; gap:4vh; padding-top:70px; }
-.track { display:flex; gap:24px; width:max-content; padding:0 clamp(20px,6vw,96px); will-change:transform; }
-.item { width:min(32vw,44vh); min-width:240px; display:flex; flex-direction:column; gap:14px; }
-.item .frame, .card .frame { overflow:hidden; background:var(--panel); }
-.item img { width:100%; height:60vh; object-fit:cover; transition:transform .7s; }
-.item:hover img, .card:hover img { transform:scale(1.07); }
-.meta { display:flex; justify-content:space-between; gap:12px; border-top:1px solid var(--line); padding-top:12px; }
-.meta p { color:var(--soft); font-size:14px; }
-
-.teams { padding-top:120px; padding-bottom:120px; display:flex; flex-direction:column; gap:48px; }
-.head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px; }
-.head p { max-width:44ch; color:var(--soft); }
-.big { overflow:hidden; aspect-ratio:3/2; }
-.big img { width:100%; height:100%; object-fit:cover; will-change:transform; }
-.carousel { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
-.carousel::-webkit-scrollbar { display:none; }
-.card { flex:0 0 min(78%,520px); scroll-snap-align:start; display:flex; flex-direction:column; gap:14px; min-width:0; }
-.card img { width:100%; height:520px; object-fit:cover; transition:transform .7s; }
-.arrows { display:flex; gap:10px; }
-.arrows button { width:52px; height:52px; border:1px solid var(--line); background:transparent; color:var(--ink); font-size:20px; cursor:pointer; }
-.arrows button:hover { border-color:var(--ink); }
-
-.lab { background:var(--panel); padding-top:120px; padding-bottom:120px; }
-.lab .wrap { display:flex; flex-wrap:wrap; gap:56px; align-items:flex-start; margin-top:48px; }
-.canvas { flex:1 1 340px; max-width:560px; position:relative; container-type:inline-size; }
-.vistes { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.vistes figure, .canvas .video { margin:0; text-align:center; }
-.vistes canvas, .canvas .video canvas { display:block; width:100%; height:auto; background:#fff; }
-.canvas .video { margin-top:12px; }
-/* Visor 3D del laboratori (per defecte): es gira amb el dit o el ratolí. */
-.vista-tria { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; }
-.vista-tria button { font:inherit; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:7px 14px; border:1px solid var(--line, #2a2b2e); background:transparent; color:inherit; border-radius:999px; cursor:pointer; }
-.vista-tria button[aria-pressed="true"] { background:var(--ink, #f2f0ea); color:var(--bg, #0b0c0e); border-color:transparent; }
-.vista3d { position:relative; aspect-ratio:1; width:100%; background:#fff; overflow:hidden; touch-action:pan-y; }
-.vista3d .peca3d-canvas { display:block; width:100%; height:100%; cursor:grab; }
-.vista3d .peca3d-canvas:active { cursor:grabbing; }
-.vista3d .pista { position:absolute; left:0; right:0; bottom:10px; margin:0; text-align:center; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8a877f; pointer-events:none; }
-.vista3d .carregant { position:absolute; inset:0; display:grid; place-items:center; font-size:12px; letter-spacing:.1em; color:#8a877f; }
-.chip .mostra { display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:8px; vertical-align:-1px; border:1px solid rgba(255,255,255,.35); }
-[hidden] { display:none !important; }
-.lab .nota { color:var(--soft); font-size:14px; margin:0; }
-.lab .row { display:flex; flex-wrap:wrap; gap:10px; }
-.vistes figcaption { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); margin-top:8px; }
-.canvas .desc { color:var(--soft); font-size:15px; margin-top:14px; }
-.panel { flex:1 1 300px; display:flex; flex-direction:column; gap:28px; }
-.group { display:flex; flex-direction:column; gap:10px; }
-.opts { display:flex; flex-wrap:wrap; gap:8px; }
-.chip { font:inherit; font-size:14px; padding:10px 20px; background:transparent; color:var(--ink); border:1px solid var(--line); cursor:pointer; }
-.chip[aria-pressed="true"] { background:var(--ink); color:var(--bg); border-color:var(--ink); }
-input[type=text], input[type=file] { font:inherit; color:var(--ink); background:transparent; border:0; border-bottom:1px solid var(--line); padding:10px 0; width:100%; }
-input[type=range] { width:100%; accent-color:var(--ink); }
-.tria-mida { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; font-size:14px; margin:2px 0 12px; }
-.tria-mida > span { width:100%; color:var(--soft); font-size:13px; }
-.tria-mida label { display:flex; align-items:center; gap:7px; cursor:pointer; }
-.tria-mida input { width:16px; height:16px; accent-color:var(--ink); margin:0; }
-
-.how { padding-top:120px; padding-bottom:120px; }
-.how ol { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:48px; }
-.how li { background:var(--bg); padding:34px 28px; display:flex; flex-direction:column; gap:10px; transition:background .3s; }
-.how li:hover { background:var(--panel); }
-.how li p { color:var(--soft); font-size:15px; }
-
-.contact { background:var(--panel); padding-top:120px; padding-bottom:120px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:64px; scroll-margin-top:0; }
-.intro { display:flex; flex-direction:column; gap:20px; }
-.intro > p:not(.eyebrow) { max-width:38ch; color:var(--soft); }
-.intro dl { display:flex; flex-direction:column; gap:18px; margin-top:20px; }
-#formProva { margin-top:8px; }
-#formProva[hidden] { display:none; }
-#form, #formProva { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:26px 24px; align-content:start; }
-#form label, #formProva label { display:flex; flex-direction:column; gap:4px; font-size:13px; color:var(--soft); }
-#form .wide, #formProva .wide { grid-column:1 / -1; }
-#form input, #formProva input, textarea { font:inherit; font-size:17px; color:var(--ink); background:transparent; border:0; border-bottom:1px solid var(--line); border-radius:0; padding:10px 0; width:100%; resize:vertical; }
-#form input:focus, #formProva input:focus, textarea:focus { border-bottom-color:var(--ink); }
-#msg { margin-top:14px; color:var(--soft); font-size:14px; }
-#form .consent, #formProva .consent { flex-direction:row; align-items:flex-start; gap:12px; line-height:1.5; }
-#form .consent input, #formProva .consent input { width:18px; height:18px; flex:none; margin-top:1px; accent-color:var(--ink); }
-#form .consent a, #formProva .consent a { color:var(--ink); text-decoration:underline; }
-#form .trampa, #formProva .trampa { position:absolute; left:-9999px; }
-
-.faq { padding-top:120px; padding-bottom:120px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:48px 64px; align-items:start; }
-.faq h2 { font-size:clamp(28px,3.4vw,46px); }
-.faq details { border-bottom:1px solid var(--line); }
-.faq details:first-child { border-top:1px solid var(--line); }
-.faq summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:22px 0; }
-.faq summary::-webkit-details-marker { display:none; }
-.faq summary::after { content:"+"; font-size:22px; color:var(--soft); }
-.faq details[open] summary::after { content:"−"; }
-.faq details p { color:var(--soft); font-size:15px; padding-bottom:22px; max-width:52ch; }
-
-footer { border-top:1px solid var(--line); padding-top:40px; padding-bottom:40px; }
-footer .row { display:flex; flex-wrap:wrap; gap:24px; justify-content:space-between; align-items:center; color:var(--soft); font-size:13px; }
-footer svg { width:78px; height:auto; color:var(--ink); }
-
-@media (max-width:760px) {
-  nav { display:none; }
-  header { padding:12px 18px; gap:12px; }
-  header svg { width:54px; }
-  .compte-link { font-size:10px; letter-spacing:.14em; }
-  .btn.registre { padding:7px 11px; font-size:10px; letter-spacing:.14em; }
-  .hero img { top:52px; height:calc(100% - 52px); }
-  .item { width:76vw; }
-  .item img { height:56vh; }
-  .card img { height:420px; }
-}
-@media (prefers-reduced-motion:reduce) {
-  html { scroll-behavior:auto; }
-  .ticker div { animation:none; }
-  .hero { height:auto; }
-  .hero .pin { position:relative; }
-  .zoom { height:100vh; }
-}
-
-h1.eyebrow { font-family:inherit; font-size:15px; letter-spacing:.02em; text-transform:none; line-height:1.4; color:var(--ink); }
-.lema { font-family:'Tenor Sans', Georgia, serif; font-size:clamp(46px,8.4vw,128px); line-height:1.05; letter-spacing:-.01em; }
-.menu { display:none; }
-.idioma { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--soft); white-space:nowrap; } .idioma:hover { color:var(--glow); }
-.que { padding-top:120px; padding-bottom:120px; }
-.llista { list-style:none; margin-top:40px; }
-.llista a { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:6px 40px; padding:24px 0; border-top:1px solid var(--line); }
-.llista li:last-child a { border-bottom:1px solid var(--line); }
-.llista a:hover h3 { color:var(--glow); } .llista p { color:var(--soft); font-size:16px; }
-.que > .btn { margin-top:36px; }
-@media (max-width:1100px) {
-  header nav { display:none; }
-  header > a[aria-label^="MUFIK"] { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); }
-  .menu { display:block; position:relative; } .menu summary { list-style:none; cursor:pointer; font-size:13px; padding:6px 0; } .menu summary::-webkit-details-marker { display:none; }
-  .menu div { position:absolute; left:0; top:calc(100% + 14px); width:min(270px,82vw); background:var(--panel); border:1px solid var(--line); padding:8px 0; }
-  .menu div a { display:block; padding:12px 20px; font-size:15px; }
-  header .compte-link { display:none; } header .idioma { margin-left:auto; }
-}
-@media (max-width:760px) { header .idioma { margin-left:4px; } header .btn { margin-left:auto !important; } }
-@media (max-width:620px) { .llista a { grid-template-columns:1fr; } }
-</style>
+<link rel="stylesheet" href="/assets/model.css">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
@@ -220,7 +37,7 @@ h1.eyebrow { font-family:inherit; font-size:15px; letter-spacing:.02em; text-tra
 
 <section class="hero" id="top">
 <div class="pin">
-<img id="heroImg" src="/img/hero.jpg" alt="Bailarina con sudadera negra MUFIK">
+<img alt="Bailarina con sudadera y pantalón anchos negros de MUFIK" width="1536" height="1024" id="heroImg" src="/img/conjunt-dessuadora-pantalo-negre-mufik.webp">
 <div class="shade"></div>
 <div class="copy" id="heroCopy">
 <h1 class="eyebrow">Ropa personalizada para escuelas y grupos de baile</h1>
@@ -266,11 +83,11 @@ h1.eyebrow { font-family:inherit; font-size:15px; letter-spacing:.02em; text-tra
 </div>
 </section>
 
-<section class="que pad"><h2>Qué hacemos</h2><ul class="llista"><li><a href="/es/ropa-escuelas-baile/"><h3>Ropa para escuelas de baile</h3><p>Sudaderas, camisetas, pantalones y gorras con el logo de vuestra escuela. Vuestro nombre es el protagonista; el nuestro queda en la etiqueta.</p></a></li><li><a href="/es/sudaderas-personalizadas/"><h3>Sudaderas personalizadas para grupos</h3><p>Una sudadera amplia y gruesa, con vuestro logo bordado o estampado. Para calentar, para viajar y para llevarla también fuera del aula.</p></a></li><li><a href="/es/camisetas-personalizadas/"><h3>Camisetas personalizadas para grupos y escuelas</h3><p>Tres cortes para elegir, todos de algodón, con el logo de vuestro grupo. Para clase, para el festival o para todo el equipo de un evento.</p></a></li><li><a href="/es/chandal-baile/"><h3>Chándal y pantalones de baile</h3><p>Pantalones cómodos para moverse de verdad, solos o en conjunto con la sudadera, con el logo de vuestro grupo.</p></a></li><li><a href="/es/ropa-grupos-competicion-baile/"><h3>Equipaciones para grupos de competición</h3><p>La ropa que lleváis cuando no estáis en el escenario: en el calentamiento, en la grada, en el viaje y en la foto de grupo.</p></a></li></ul></section>
+<section class="entrades pad"><h2>Qué hacemos</h2><ul><li><a href="/es/sudaderas-personalizadas/"><div class="frame"><img alt="Sudadera negra con el logo de MUFIK" width="820" height="1230" src="/img/dessuadora-negra-mufik.webp" style="object-position:50% 24%" loading="lazy"></div><h3>Sudaderas</h3></a></li><li><a href="/es/camisetas-personalizadas/"><div class="frame"><img alt="Camiseta oversize de color crudo sobre fondo azul" width="1024" height="1536" src="/img/samarreta-personalitzada-oversize.webp" style="object-position:50% 38%" loading="lazy"></div><h3>Camisetas</h3></a></li><li><a href="/es/chandal-baile/"><div class="frame"><img alt="Bailarina con sudadera y pantalón jogger negros" width="1536" height="1024" src="/img/xandall-ball-negre.webp" style="object-position:78% 0%" loading="lazy"></div><h3>Chándales</h3></a></li><li><a href="/es/ropa-escuelas-baile/"><div class="frame"><img alt="Dos bailarines con la misma sudadera negra" width="900" height="1600" src="/img/roba-escola-ball-dessuadores.webp" style="object-position:50% 22%" loading="lazy"></div><h3>Escuelas de baile</h3></a></li><li><a href="/es/ropa-grupos-competicion-baile/"><div class="frame"><img alt="Sudadera negra con el logo grande en la espalda" width="900" height="1350" src="/img/dessuadora-logo-esquena.webp" style="object-position:50% 12%" loading="lazy"></div><h3>Competición</h3></a></li></ul></section>
 
 <section class="zoom" id="zoom">
 <div class="pin">
-<div class="shot" id="shot"><img src="/img/base.jpg" alt="Sudadera negra MUFIK"><svg xmlns="http://www.w3.org/2000/svg" viewBox="240.25 215.75 835 214" fill="none" stroke="currentColor" stroke-width="25.5" stroke-linecap="round" role="img" aria-label="MUFIK"><path d="M254 351.5L254 414 M373 351.5L373 414 M491.5 351.5L491.5 414 M550 293L550 351.25 M679.5 293L679.5 351.25 M743.5 277.5L743.5 414 M791.5 229.5L811 229.5 M743.5 299L805 299 M865.5 293L865.5 414 M932 229.5L932 414 M1055 293L932 366 M978 339L995.5 339 M1061.5 405L1061.5 414 M254.0 351.5A59.5 59.5 0 0 1 373.0 351.5 M373.0 351.5A59.25 59.25 0 0 1 491.5 351.5 M679.5 351.25A64.75 64.75 0 0 1 550.0 351.25 M743.5 277.5A48 48 0 0 1 791.5 229.5 M995.5 339.0A66 66 0 0 1 1061.5 405.0"/><circle cx="865.5" cy="242" r="16" fill="currentColor" stroke="none"/></svg></div>
+<div class="shot" id="shot"><img alt="Sudadera negra oversize con capucha" width="1024" height="1536" src="/img/dessuadora-personalitzada-negra.webp"><svg xmlns="http://www.w3.org/2000/svg" viewBox="240.25 215.75 835 214" fill="none" stroke="currentColor" stroke-width="25.5" stroke-linecap="round" role="img" aria-label="MUFIK"><path d="M254 351.5L254 414 M373 351.5L373 414 M491.5 351.5L491.5 414 M550 293L550 351.25 M679.5 293L679.5 351.25 M743.5 277.5L743.5 414 M791.5 229.5L811 229.5 M743.5 299L805 299 M865.5 293L865.5 414 M932 229.5L932 414 M1055 293L932 366 M978 339L995.5 339 M1061.5 405L1061.5 414 M254.0 351.5A59.5 59.5 0 0 1 373.0 351.5 M373.0 351.5A59.25 59.25 0 0 1 491.5 351.5 M679.5 351.25A64.75 64.75 0 0 1 550.0 351.25 M743.5 277.5A48 48 0 0 1 791.5 229.5 M995.5 339.0A66 66 0 0 1 1061.5 405.0"/><circle cx="865.5" cy="242" r="16" fill="currentColor" stroke="none"/></svg></div>
 <div class="step on"><p class="eyebrow">La prenda</p><h2>Algodón con cuerpo</h2><p>Corte amplio y cómodo para ensayar durante horas.</p></div>
 <div class="step"><p class="eyebrow">El detalle</p><h2>Un logo que no grita</h2><p>Pequeño, centrado, y ya está.</p></div>
 <div class="step"><p class="eyebrow">El acabado</p><h2>Bordado</h2><p>La marca se ve cuando te acercas.</p></div>
@@ -281,23 +98,23 @@ h1.eyebrow { font-family:inherit; font-size:15px; letter-spacing:.02em; text-tra
 <div class="pin">
 <div class="head pad"><div><p class="eyebrow">Colección MUFIK</p><h2>Prendas de base.</h2></div><p>Sigue bajando y la colección pasa de lado.</p></div>
 <div class="track" id="track">
-<article class="item"><div class="frame"><img src="/img/dessuadora.jpg" alt="Sudadera negra"></div><div class="meta"><h3>Sudadera 01</h3><p>Negro</p></div></article>
-<article class="item"><div class="frame"><img src="/img/samarreta.jpg" alt="Camiseta blanca"></div><div class="meta"><h3>Camiseta 01</h3><p>Blanco roto</p></div></article>
-<article class="item"><div class="frame"><img src="/img/xandall.jpg" alt="Chándal gris"></div><div class="meta"><h3>Chándal 01</h3><p>Gris piedra</p></div></article>
-<article class="item"><div class="frame"><img src="/img/hero.jpg" alt="Conjunto negro puesto" style="object-position:77% 30%"></div><div class="meta"><h3>Total black</h3><p>Conjunto</p></div></article>
+<article class="item"><div class="frame"><img alt="Sudadera negra con el logo de MUFIK" width="820" height="1230" src="/img/dessuadora-negra-mufik.webp"></div><div class="meta"><h3>Sudadera 01</h3><p>Negro</p></div></article>
+<article class="item"><div class="frame"><img alt="Camiseta oversize de color crudo con el logo de MUFIK" width="820" height="1230" src="/img/samarreta-oversize-crua-mufik.webp"></div><div class="meta"><h3>Camiseta 01</h3><p>Blanco roto</p></div></article>
+<article class="item"><div class="frame"><img alt="Conjunto de chándal gris de MUFIK" width="820" height="1230" src="/img/xandall-gris-mufik.webp"></div><div class="meta"><h3>Chándal 01</h3><p>Gris piedra</p></div></article>
+<article class="item"><div class="frame"><img alt="Bailarina con sudadera y pantalón anchos negros de MUFIK" width="1536" height="1024" src="/img/conjunt-dessuadora-pantalo-negre-mufik.webp" style="object-position:77% 30%"></div><div class="meta"><h3>Total black</h3><p>Conjunto</p></div></article>
 </div>
 </div>
 </section>
 
 <section class="teams pad" id="equips">
 <div class="head"><div><p class="eyebrow">MUFIK para escuelas</p><h2>Vuestro nombre.<br>Nuestra prenda.</h2></div><p>El logo del grupo es el protagonista. MUFIK queda en la etiqueta. En la imagen, un ejemplo con el logo de MITU Studio.</p></div>
-<div class="big" id="big"><img id="bigImg" src="/img/equip-mitu.jpg" alt="Tres bailarines con sudaderas de MITU Studio"></div>
+<div class="big" id="big"><img alt="Tres bailarines con sudaderas negras y el logo de su escuela delante" width="1536" height="1024" id="bigImg" src="/img/equip-ball-dessuadores-logo.webp"></div>
 <div class="head"><h3>Equipaciones</h3><div class="arrows"><button type="button" id="prev" aria-label="Anterior">&larr;</button><button type="button" id="next" aria-label="Siguiente">&rarr;</button></div></div>
 <div class="carousel" id="car">
-<article class="card"><div class="frame"><img src="/img/esquena-mitu.jpg" alt="Espalda con logo MITU Studio" style="object-position:50% 25%"></div><div class="meta"><h3>Espalda</h3><p>Estampado grande</p></div></article>
-<article class="card"><div class="frame"><img src="/img/equip-mitu.jpg" alt="Equipo con logo delante"></div><div class="meta"><h3>Todo el grupo</h3><p>Delante</p></div></article>
-<article class="card"><div class="frame"><img src="/img/dessuadora.jpg" alt="Sudadera MUFIK"></div><div class="meta"><h3>La base</h3><p>Sudadera 01</p></div></article>
-<article class="card"><div class="frame"><img src="/img/samarreta.jpg" alt="Camiseta MUFIK"></div><div class="meta"><h3>La base</h3><p>Camiseta 01</p></div></article>
+<article class="card"><div class="frame"><img alt="Sudadera negra con el logo grande en la espalda" width="900" height="1350" src="/img/dessuadora-logo-esquena.webp" style="object-position:50% 25%"></div><div class="meta"><h3>Espalda</h3><p>Estampado grande</p></div></article>
+<article class="card"><div class="frame"><img alt="Tres bailarines con sudaderas negras y el logo de su escuela delante" width="1536" height="1024" src="/img/equip-ball-dessuadores-logo.webp"></div><div class="meta"><h3>Todo el grupo</h3><p>Delante</p></div></article>
+<article class="card"><div class="frame"><img alt="Sudadera negra con el logo de MUFIK" width="820" height="1230" src="/img/dessuadora-negra-mufik.webp"></div><div class="meta"><h3>La base</h3><p>Sudadera 01</p></div></article>
+<article class="card"><div class="frame"><img alt="Camiseta oversize de color crudo con el logo de MUFIK" width="820" height="1230" src="/img/samarreta-oversize-crua-mufik.webp"></div><div class="meta"><h3>La base</h3><p>Camiseta 01</p></div></article>
 </div>
 </section>
 
@@ -308,7 +125,7 @@ h1.eyebrow { font-family:inherit; font-size:15px; letter-spacing:.02em; text-tra
 <ol><li><p class="eyebrow">01</p><h3>Hablamos</h3><p>Nos contáis el grupo y qué necesitáis.</p></li><li><p class="eyebrow">02</p><h3>Diseño</h3><p>Os enviamos la propuesta y la aprobáis.</p></li><li><p class="eyebrow">03</p><h3>Tallas</h3><p>Nos pasáis una hoja con tallas y nombres.</p></li><li><p class="eyebrow">04</p><h3>Reserva</h3><p>Paga y señal para confirmar el pedido.</p></li><li><p class="eyebrow">05</p><h3>Producción</h3><p>Estampado o bordado y revisión prenda a prenda.</p></li><li><p class="eyebrow">06</p><h3>Entrega</h3><p>Todo el grupo a la vez.</p></li></ol>
 </section>
 
-<section class="que pad"><h2>Antes de encargar</h2><ul class="llista"><li><a href="/es/guias/encargar-ropa-escuela-baile/"><h3>Uniforme para escuela de baile: cómo encargarlo paso a paso</h3><p>Un método sencillo para que el pedido no os coma el curso: qué decidir, en qué orden y dónde se suelen cometer los errores.</p></a></li><li><a href="/es/guias/camisetas-festival-fin-curso/"><h3>Camisetas para el festival de fin de curso: calendario</h3><p>Si el festival es en junio, la conversación empieza en enero. Este es el orden que os ahorra las prisas de mayo.</p></a></li><li><a href="/es/guias/serigrafia-o-dtf/"><h3>Serigrafía o DTF: cuál elegir</h3><p>Respuesta corta: muchos colores o pocas prendas, DTF. Un solo color y muchas prendas, serigrafía.</p></a></li></ul><a class="btn" href="/es/guias/">Todas las guías</a></section>
+<section class="que pad"><h2>Antes de encargar</h2><ul class="graella"><li><a href="/es/guias/encargar-ropa-escuela-baile/"><div class="frame"><img alt="Tres bailarines con sudaderas negras y el logo de su escuela delante" width="1536" height="1024" src="/img/equip-ball-dessuadores-logo.webp" style="object-position:50% 20%" loading="lazy"></div><h3>Uniforme para escuela de baile: cómo encargarlo paso a paso</h3></a></li><li><a href="/es/guias/tallas-ropa-grupo/"><div class="frame"><img alt="Bailarín con una sudadera negra oversize" width="900" height="1600" src="/img/talla-dessuadora-oversize.webp" style="object-position:50% 25%" loading="lazy"></div><h3>Qué tallas pedir para todo el grupo</h3></a></li><li><a href="/es/guias/camisetas-festival-fin-curso/"><span class="frame estudi"><img src="/peces/6690_60_1.webp" alt="Camiseta clásica color rojo" width="600" height="600" loading="lazy"><img src="/peces/6690_98_1.webp" alt="Camiseta clásica color menta" width="600" height="600" loading="lazy"><img src="/peces/6690_132_1.webp" alt="Camiseta clásica color vainilla" width="600" height="600" loading="lazy"></span><h3>Camisetas para el festival de fin de curso: calendario</h3></a></li></ul><a class="btn" href="/es/guias/">Todas las guías</a></section>
 
 <section class="contact pad" id="contacte">
 <div class="intro">
@@ -344,7 +161,10 @@ h1.eyebrow { font-family:inherit; font-size:15px; letter-spacing:.02em; text-tra
 </div>
 </section>
 
-<footer class="pad"><div class="row"><svg xmlns="http://www.w3.org/2000/svg" viewBox="240.25 215.75 835 214" fill="none" stroke="currentColor" stroke-width="25.5" stroke-linecap="round" role="img" aria-label="MUFIK"><path d="M254 351.5L254 414 M373 351.5L373 414 M491.5 351.5L491.5 414 M550 293L550 351.25 M679.5 293L679.5 351.25 M743.5 277.5L743.5 414 M791.5 229.5L811 229.5 M743.5 299L805 299 M865.5 293L865.5 414 M932 229.5L932 414 M1055 293L932 366 M978 339L995.5 339 M1061.5 405L1061.5 414 M254.0 351.5A59.5 59.5 0 0 1 373.0 351.5 M373.0 351.5A59.25 59.25 0 0 1 491.5 351.5 M679.5 351.25A64.75 64.75 0 0 1 550.0 351.25 M743.5 277.5A48 48 0 0 1 791.5 229.5 M995.5 339.0A66 66 0 0 1 1061.5 405.0"/><circle cx="865.5" cy="242" r="16" fill="currentColor" stroke="none"/></svg><p><a href="https://www.instagram.com/mufikroba/">@mufikroba</a> · <a href="/es/como-funciona/">Cómo funciona</a> · <a href="/es/quienes-somos/">Quiénes somos</a> · <a href="/privacitat.html">Privacidad (en catalán)</a></p><p>Algunas imágenes de ambiente de la portada son ilustrativas y están hechas con IA.</p></div></footer>
+<section class="fi pad"><div><h2>Haced el pedido<br>de vuestro grupo</h2><p>Elegid prenda, colores y tallas. Os confirmamos el precio antes de hacer nada.</p></div><div class="row"><a class="btn solid" href="/compte.html#comanda">Haz el pedido</a><a class="btn" href="/es/contacto/">Pide presupuesto</a></div></section>
+<footer class="pad"><div class="peu"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="240.25 215.75 835 214" fill="none" stroke="currentColor" stroke-width="25.5" stroke-linecap="round" role="img" aria-label="MUFIK"><path d="M254 351.5L254 414 M373 351.5L373 414 M491.5 351.5L491.5 414 M550 293L550 351.25 M679.5 293L679.5 351.25 M743.5 277.5L743.5 414 M791.5 229.5L811 229.5 M743.5 299L805 299 M865.5 293L865.5 414 M932 229.5L932 414 M1055 293L932 366 M978 339L995.5 339 M1061.5 405L1061.5 414 M254.0 351.5A59.5 59.5 0 0 1 373.0 351.5 M373.0 351.5A59.25 59.25 0 0 1 491.5 351.5 M679.5 351.25A64.75 64.75 0 0 1 550.0 351.25 M743.5 277.5A48 48 0 0 1 791.5 229.5 M995.5 339.0A66 66 0 0 1 1061.5 405.0"/><circle cx="865.5" cy="242" r="16" fill="currentColor" stroke="none"/></svg><p>Ropa de baile para escuelas, grupos y equipos.</p><p class="peu-com"><a class="btn" href="/compte.html#comanda">Haz el pedido</a></p></div>
+<div><h2>Qué hacemos</h2><ul><li><a href="/es/ropa-escuelas-baile/">Escuelas de baile</a></li><li><a href="/es/sudaderas-personalizadas/">Sudaderas</a></li><li><a href="/es/camisetas-personalizadas/">Camisetas</a></li><li><a href="/es/chandal-baile/">Chándales</a></li><li><a href="/es/ropa-grupos-competicion-baile/">Competición</a></li></ul></div><div class="doble"><h2><a href="/es/guias/">Guías</a></h2><ul><li><a href="/es/guias/serigrafia-o-dtf/">Serigrafía o DTF: cuál elegir</a></li><li><a href="/es/guias/bordado-o-serigrafia/">Bordado o serigrafía: cuál queda mejor</a></li><li><a href="/es/guias/encargar-ropa-escuela-baile/">Uniforme para escuela de baile: cómo encargarlo paso a paso</a></li><li><a href="/es/guias/tallas-ropa-grupo/">Qué tallas pedir para todo el grupo</a></li><li><a href="/es/guias/que-ropa-llevar-clase-baile/">Qué ropa llevar a una clase de baile</a></li><li><a href="/es/guias/ropa-baile-urbano/">Ropa de baile urbano y hip-hop</a></li><li><a href="/es/guias/camisetas-festival-fin-curso/">Camisetas para el festival de fin de curso: calendario</a></li><li><a href="/es/guias/vender-ropa-escuela-alumnos/">Vender ropa de la escuela a los alumnos: cómo organizarlo</a></li><li><a href="/es/guias/donde-poner-el-logo/">Dónde poner el logo y los nombres</a></li><li><a href="/es/guias/preparar-logo-estampar/">Cómo preparar el logo para estampar camisetas</a></li><li><a href="/es/guias/lavar-ropa-estampada/">Cómo lavar camisetas estampadas y ropa bordada</a></li><li><a href="/es/guias/ropa-salsa-bachata/">Ropa para bailar salsa y bachata</a></li></ul></div>
+<div><h2>MUFIK</h2><ul><li><a href="/es/como-funciona/">Cómo funciona</a></li><li><a href="/es/quienes-somos/">Quiénes somos</a></li><li><a href="/es/contacto/">Contacto</a></li><li><a href="https://www.instagram.com/mufikroba/">Instagram</a></li><li><a href="/compte.html">Mi cuenta (en catalán)</a></li><li><a href="/privacitat.html">Privacidad (en catalán)</a></li></ul></div></div><p class="lletra">Algunas imágenes de ambiente de la web son ilustrativas y están hechas con IA.</p></footer>
 
 <script src="/es/peces.js"></script>
 <script>

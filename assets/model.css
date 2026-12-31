@@ -288,6 +288,14 @@ nav a[aria-current] { color:var(--glow); }
 .p-hero.solid h1, .p-hero.solid .copy p { text-shadow:none; } .p-hero.solid .eyebrow { color:inherit; }
 .p-hero.solid.fosc .copy { color:#141414; } .p-hero.solid.fosc .btn { border-color:#141414; color:#141414; } .p-hero.solid.fosc .btn.solid, .p-hero.solid.fosc .btn:hover { background:#141414; color:#F2F0EC; }
 .p-hero.samarreta { background:#2E56B2; } .p-hero.samarreta .shade { background:none; }
+/* entrades de la portada, destí de les guies i peu complet */
+.entrades { padding-top:120px; padding-bottom:120px; } .entrades h2 { margin-bottom:44px; } .entrades ul { list-style:none; display:grid; grid-template-columns:repeat(6,1fr); gap:34px 20px; }
+.entrades li { grid-column:span 2; } .entrades li:nth-child(-n+2) { grid-column:span 3; } .entrades .frame { overflow:hidden; background:var(--panel); aspect-ratio:4/3; } .entrades li:nth-child(-n+2) .frame { aspect-ratio:3/2; }
+.entrades img { width:100%; height:100%; object-fit:cover; transition:transform .7s; } .entrades a:hover img { transform:scale(1.05); } .entrades h3 { margin-top:16px; font-size:clamp(20px,1.9vw,27px); } .entrades a:hover h3 { color:var(--glow); }
+.que .graella { padding:0; margin-top:44px; }
+.desti { display:grid; grid-template-columns:1fr 1fr; align-items:center; background:var(--panel); } .desti > a { overflow:hidden; } .desti img { width:100%; height:min(64vh,560px); object-fit:cover; } .desti h2 { font-size:clamp(30px,3.8vw,58px); } .desti p { color:var(--soft); margin:16px 0 28px; max-width:38ch; } .desti .row, .fi .row { display:flex; flex-wrap:wrap; gap:12px; }
+.fi p { margin-top:14px; max-width:44ch; color:#3b3b3a; } .fi .btn:not(.solid) { background:transparent; color:var(--bg); } .fi .btn:not(.solid):hover { background:#2b2d30; color:var(--ink); }
+.peu { grid-template-columns:1.15fr .8fr 2.1fr .8fr; } .peu .doble ul { grid-template-columns:1fr 1fr; gap:9px 28px; } .peu .peu-com { margin-top:22px; } .peu .btn:hover { color:var(--bg); }
 @media (max-width:1000px) { .graella { grid-template-columns:1fr 1fr; } .how.curt ol { grid-template-columns:1fr 1fr; } .parla { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:760px) {
   .p-hero.ple img.fons { top:52px; height:calc(100% - 52px); } .p-hero.samarreta .foto { right:auto; left:-25vw; top:0; }
@@ -299,3 +307,5 @@ nav a[aria-current] { color:var(--glow); }
   .graella { gap:30px 12px; } .graella h3 { font-size:17px; } .cos .fotos, .dins .fotos { grid-template-columns:1fr 1fr; }
   .ampla img { height:auto; aspect-ratio:4/5; } .parla { padding-top:110px; padding-bottom:80px; } .how.curt { padding-top:64px; padding-bottom:72px; } .how.curt ol { grid-template-columns:1fr; } .llegir { padding-bottom:72px; }
 }
+@media (max-width:1000px) { .peu { grid-template-columns:1fr 1fr; } .peu .doble { grid-column:1/-1; order:3; } }
+@media (max-width:760px) { .entrades { padding-top:80px; padding-bottom:80px; } .entrades ul { gap:26px 12px; } .entrades li, .entrades li:nth-child(-n+2) { grid-column:span 3; } .entrades li:last-child { grid-column:1/-1; } .entrades .frame, .entrades li:nth-child(-n+2) .frame { aspect-ratio:1; } .entrades li:last-child .frame { aspect-ratio:3/2; } .desti { grid-template-columns:1fr; } .desti .pad { padding-top:40px; padding-bottom:64px; } .desti img { height:auto; aspect-ratio:4/3; } }
