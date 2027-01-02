@@ -350,8 +350,15 @@ nav a[aria-current] { color:var(--glow); }
 .r-foto img { display:block; width:100%; height:min(62vw,860px); object-fit:cover; }
 .r-llista { padding-top:110px; padding-bottom:110px; } .r-llista .idees { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:36px 36px; margin-top:56px; } .r-llista .idees li { border-top:1px solid var(--line); padding-top:22px; } .r-llista > p { margin-top:48px; color:#D3D1CB; }
 .r-ample .text a { text-decoration:underline; text-underline-offset:3px; }
+/* peces del catàleg en fila sobre un sol fons, sense requadres */
+.r-fila { background:#E4E1DC; color:#141414; padding-top:110px; padding-bottom:90px; } .r-fila .tx { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px 64px; align-items:start; }
+.r-fila h2 { font-size:clamp(30px,3.8vw,56px); line-height:1.1; text-wrap:balance; } .r-fila .cos { max-width:58ch; } .r-fila .cos p { color:#45443F; } .r-fila .cos strong { color:#141414; font-weight:500; } .r-fila .cos a { color:#141414; text-decoration:underline; text-underline-offset:3px; }
+.peces-fila { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,2vw,32px); margin-top:56px; } .peces-fila.n4 { grid-template-columns:repeat(4,minmax(0,1fr)); } .peces-fila img { display:block; width:100%; height:auto; mix-blend-mode:multiply; }
+/* preguntes freqüents, per grups */
+.saber.pf { background:none; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:20px 64px; border-top:1px solid var(--line); padding-top:56px; padding-bottom:56px; } .pf h2 { font-size:clamp(26px,2.6vw,38px); line-height:1.15; } .pf a { text-decoration:underline; text-underline-offset:3px; }
 @media (max-width:1000px) { .r-llista .idees { grid-template-columns:1fr 1fr; } .r-duo { grid-template-columns:1fr 1fr; } }
 @media (max-width:760px) {
+  .r-fila { padding-top:72px; padding-bottom:56px; } .r-fila .tx, .saber.pf { grid-template-columns:minmax(0,1fr); } .peces-fila { margin-top:28px; } .peces-fila.n4 { grid-template-columns:1fr 1fr; } .saber.pf { padding-top:36px; padding-bottom:36px; }
   .r-ample { display:block; min-height:0; } .r-ample img { position:static; height:auto; aspect-ratio:1/1; } .r-ample .text { width:100%; padding-top:36px; padding-bottom:64px; }
   .cap-r, .r-final { grid-template-columns:minmax(0,1fr); }
   .r-meitat { grid-template-columns:1fr; } .r-meitat .im { min-height:0; aspect-ratio:5/4; } .r-meitat .tx { padding:48px clamp(20px,6vw,96px) 64px; }
